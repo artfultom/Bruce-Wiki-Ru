@@ -1,5 +1,5 @@
 ---
-title: SD Card Module
+title: Модуль SD-карты
 ---
 # Модуль SD-карты
 

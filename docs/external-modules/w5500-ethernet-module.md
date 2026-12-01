@@ -1,5 +1,5 @@
 ---
-title: W5500 Ethernet Module
+title: Ethernet-модуль W5500
 ---
 # Ethernet-модуль W5500
 
