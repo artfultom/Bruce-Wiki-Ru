@@ -1,28 +1,41 @@
-name: Deploy
+name: Publish documentation
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      branch:
-        description: "Branch to run on"
-        required: true
-        default: "main"
+
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Create CNAME
-        run: echo "wiki.bruce.computer" > docs/CNAME
-      - name: Deploy
-        run: mkdocs gh-deploy --force --verbose
+          python-version: '3.x'
+
+      - run: pip install -r requirements.txt
+
+      - run: mkdocs build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
