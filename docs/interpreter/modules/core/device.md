@@ -2,17 +2,17 @@
 
 The Device module provides access to system information, hardware status, and device capabilities. These functions are available globally and provide essential information about the Bruce firmware and underlying hardware.
 
-## Device Information
+## Сведения об устройстве
 
 ### `device.getName()`
 
 Returns the device name configured for WiFi AP mode.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `string` - Device name (defaults to "Bruce" if not configured)
+**Возвращает:** `string` - Device name (defaults to "Bruce" if not configured)
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -31,11 +31,11 @@ if (deviceName === "BruceNet") {
 
 Returns the board/hardware model identifier.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `string` - Board identifier (e.g., "M5StickC-Plus", "ESP32-Dev", etc.)
+**Возвращает:** `string` - Board identifier (e.g., "M5StickC-Plus", "ESP32-Dev", etc.)
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -59,11 +59,11 @@ switch (board) {
 
 Returns the current Bruce firmware version.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `string` - Firmware version string
+**Возвращает:** `string` - Firmware version string
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -92,17 +92,17 @@ while (true) {
 }
 ```
 
-## Battery and Power Management
+## Батарея и управление питанием
 
 ### `device.getBatteryCharge()`
 
 Returns the current battery percentage.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `number` - Battery percentage (0-100)
+**Возвращает:** `number` - Battery percentage (0-100)
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -121,13 +121,13 @@ if (batteryLevel < 15) {
 
 Returns comprehensive battery and power information (if supported by hardware).
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Detailed battery information object
+**Возвращает:** `object` - Detailed battery information object
 
-**Object Properties:**
+**Свойства объекта:**
 
-| Property              | Type      | Description                                            |
+| Свойство | Тип | Описание |
 | --------------------- | --------- | ------------------------------------------------------ |
 | `battery_percent`     | `number`  | Battery percentage (0-100)                             |
 | `remaining_capacity`  | `number`  | Remaining capacity in mAh (if supported)               |
@@ -146,7 +146,7 @@ Returns comprehensive battery and power information (if supported by hardware).
 
 **Note:** Advanced properties are only available on hardware with BQ27220 battery management IC.
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -190,19 +190,19 @@ function checkBatteryHealth() {
 }
 ```
 
-## Memory Management
+## Управление памятью
 
 ### `device.getFreeHeapSize()`
 
 Returns detailed memory usage information.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Memory information object
+**Возвращает:** `object` - Memory information object
 
-**Object Properties:**
+**Свойства объекта:**
 
-| Property                  | Type     | Description                               |
+| Свойство | Тип | Описание |
 | ------------------------- | -------- | ----------------------------------------- |
 | `ram_free`                | `number` | Free RAM in bytes                         |
 | `ram_min_free`            | `number` | Minimum free RAM since boot in bytes      |
@@ -211,7 +211,7 @@ Returns detailed memory usage information.
 | `psram_free`              | `number` | Free PSRAM in bytes                       |
 | `psram_size`              | `number` | Total PSRAM size in bytes                 |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -290,11 +290,11 @@ while (true) {
 
 Returns the EEPROM size available for configuration storage.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `number` - EEPROM size in bytes
+**Возвращает:** `number` - EEPROM size in bytes
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var device = require("device");
@@ -326,9 +326,9 @@ console.log("- RAM: " + (storageInfo.ram / 1024).toFixed(0) + " KB (runtime)");
 console.log("- PSRAM: " + (storageInfo.psram / 1024).toFixed(0) + " KB (extended)");
 ```
 
-## System Information Applications
+## Приложения со сведениями о системе
 
-### Device Status Display
+### Отображение состояния устройства
 
 ```javascript linenums="1"
 var device = require("device");
@@ -377,7 +377,7 @@ while (true) {
 ```
 
 
-### Hardware Compatibility Check
+### Проверка совместимости оборудования
 
 ```javascript linenums="1"
 var device = require("device");

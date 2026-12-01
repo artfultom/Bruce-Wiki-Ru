@@ -2,11 +2,11 @@
 
 The Storage module provides file system operations and data persistence.
 
-## Path Object
+## Объект Path
 
-Represents a file path along with its storage location.
+Представляет путь к файлу вместе с местом его хранения.
 
-### Example
+### Пример
 
 ```js linenums="1"
 var dialog = require("dialog");
@@ -14,41 +14,41 @@ var dialog = require("dialog");
 dialog.pickFile({ fs: "user", path: "/" });
 ```
 
-### Properties
+### Свойства
 
-| Property | Type                              | Description                                      |
+| Свойство | Тип | Описание |
 | -------- | --------------------------------- | ------------------------------------------------ |
-| `fs`     | [`FileSystem`](#filesystem-type)  | The storage medium where the file is located     |
+| `fs`     | [`FileSystem`](#тип-filesystem)  | Носитель, на котором находится файл |
 | `path`   | `string`                          | The file path within the selected storage medium |
 
-## FileSystem Type
+## Тип FileSystem
 
 ```ts
 type FileSystem = "sd" | "littlefs" | null;
 ```
 
-Represents the storage medium where a file is located.
+Представляет носитель, на котором находится файл.
 
 * `'sd'` - File stored on SD card.
 * `'littlefs'` - File stored on LittleFS.
 * `null` - Automatically choose between SD card (if available) and LittleFS as a fallback.
 
-## File Operations
+## Операции с файлами
 
 ### `storage.read(path, binary)`
 
 Reads file contents.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description                                   |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | --------------------------------------------- |
 | `path`    | `string/object`  | File path or path object with filesystem info |
 | `binary`  | `boolean`        | Read as binary data if true                   |
 
-**Returns:** `string/Uint8Array` - File contents
+**Возвращает:** `string/Uint8Array` - File contents
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var storage = require("storage");
@@ -65,18 +65,18 @@ console.log("File size:", data.length);
 
 Writes data to a file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type                  | Description                                    |
+| Параметр | Тип | Описание |
 | ---------- | --------------------- | ---------------------------------------------- |
 | `path`     | `string/object`       | File path                                      |
 | `data`     | `string/Uint8Array`   | Data to write                                  |
 | `mode`     | `string`              | Write mode ("w" for overwrite, "a" for append) |
 | `position` | `number`              | Write position in file                         |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Write text file
@@ -90,22 +90,22 @@ const config = { setting1: true, value: 42 };
 storage.write("/config.json", JSON.stringify(config, null, 2));
 ```
 
-## Directory Operations
+## Операции с каталогами
 
 ### `storage.readdir(path, options)`
 
 Lists directory contents.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description           |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | --------------------- |
 | `path`    | `string/object`  | Directory path        |
 | `options` | `object`         | Options for listing   |
 
-**Returns:** `array` - Array of file/directory entries
+**Возвращает:** `array` - Array of file/directory entries
 
-**Example:**
+**Пример:**
 
 ```javascript
 const files = storage.readdir("/");
@@ -118,15 +118,15 @@ files.forEach(file => {
 
 Creates a directory.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description               |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | ------------------------- |
 | `path`    | `string/object`  | Directory path to create  |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var storage = require("storage");
@@ -138,38 +138,38 @@ if (storage.mkdir("/data")) {
 
 ### `storage.rmdir(path)`
 
-Removes an empty directory.
+Удаляет пустой каталог.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description               |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | ------------------------- |
 | `path`    | `string/object`  | Directory path to remove  |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 storage.rmdir("/temp");
 ```
 
-## File Management
+## Работа с файлами
 
 ### `storage.rename(oldPath, newPath)`
 
 Renames or moves a file/directory.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description  |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | ------------ |
 | `oldPath` | `string/object`  | Current path |
 | `newPath` | `string/object`  | New path     |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Rename file
@@ -183,15 +183,15 @@ storage.rename("/temp/file.txt", "/data/file.txt");
 
 Deletes a file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description           |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | --------------------- |
 | `path`    | `string/object`  | File path to delete   |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var storage = require("storage");
@@ -201,17 +201,17 @@ if (storage.remove("/unwanted.tmp")) {
 }
 ```
 
-## Storage Information
+## Сведения о хранилище
 
 ### `storage.spaceLittleFS()`
 
 Returns LittleFS filesystem space information.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Space usage information
+**Возвращает:** `object` - Space usage information
 
-**Example:**
+**Пример:**
 
 ```javascript
 const space = storage.spaceLittleFS();
@@ -224,11 +224,11 @@ console.log(`Total: ${space.total} bytes`);
 
 Returns SD card space information.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Space usage information
+**Возвращает:** `object` - Space usage information
 
-**Example:**
+**Пример:**
 
 ```javascript
 const sdSpace = storage.spaceSDCard();
@@ -239,7 +239,7 @@ if (sdSpace) {
 }
 ```
 
-## Path Objects
+## Объекты Path
 
 Many storage functions accept path objects for filesystem specification:
 
@@ -252,7 +252,7 @@ const pathObj = {
 storage.read(pathObj);
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 var storage = require("storage");

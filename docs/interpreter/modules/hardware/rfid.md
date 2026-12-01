@@ -2,21 +2,21 @@
 
 The RFID module provides functionality for reading, writing, and managing RFID/NFC tags.
 
-## Standard RFID Functions
+## Стандартные функции RFID
 
 ### `rfid.read(timeout)`
 
 Reads RFID tag data.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description             |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ----------------------- |
-| `timeout` | `number, default: 10` | Read timeout in seconds |
+| `timeout` | `number, default: 10` | Таймаут чтения в секундах |
 
-**Returns:** `object` - Tag data including UID, type, and content
+**Возвращает:** `object` - Tag data including UID, type, and content
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -33,15 +33,15 @@ if (tag) {
 
 Reads only the UID of an RFID tag.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                 | Description             |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ----------------------- |
 | `timeout` | `number, default: 5` | Read timeout in seconds |
 
-**Returns:** `string` - Tag UID in hexadecimal format
+**Возвращает:** `string` - Tag UID in hexadecimal format
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -56,16 +56,16 @@ if (uid) {
 
 Writes data to an RFID tag.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description              |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ------------------------ |
 | `data`    | `object/string`       | Data to write to the tag |
-| `timeout` | `number, default: 10` | Write timeout in seconds |
+| `timeout` | `number, default: 10` | Таймаут записи в секундах |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -84,15 +84,15 @@ if (success) {
 
 Saves current tag data to a file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description                |
+| Параметр | Тип | Описание |
 | ---------- | -------- | -------------------------- |
 | `filename` | `string` | File path to save tag data |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -108,15 +108,15 @@ if (tag) {
 
 Loads tag data from a file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description                       |
+| Параметр | Тип | Описание |
 | ---------- | -------- | --------------------------------- |
 | `filename` | `string` | File path to load tag data from   |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -130,11 +130,11 @@ if (rfid.load("/rfid/card.rfid")) {
 
 Clears the currently loaded tag data.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -147,11 +147,11 @@ console.log("Tag data cleared");
 
 Clones the currently loaded tag to a new tag.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var rfid = require("rfid");
@@ -165,21 +165,21 @@ if (rfid.clone()) {
 }
 ```
 
-## MIFARE Key Management
+## Управление ключами MIFARE
 
 ### `rfid.AddMifareKey(key)`
 
 Adds a MIFARE authentication key.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                        |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------- |
 | `key`     | `string` | 6-byte key in hexadecimal format   |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Add default MIFARE key
@@ -189,7 +189,7 @@ rfid.AddMifareKey("FFFFFFFFFFFF");
 rfid.AddMifareKey("A1B2C3D4E5F6");
 ```
 
-## SRIX Functions
+## Функции SRIX
 
 SRIX (ST SRI512/SRIX4K) specific functions for special tag types.
 
@@ -197,73 +197,73 @@ SRIX (ST SRI512/SRIX4K) specific functions for special tag types.
 
 Reads SRIX tag data.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description             |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ----------------------- |
-| `timeout` | `number, default: 10` | Read timeout in seconds |
+| `timeout` | `number, default: 10` | Таймаут чтения в секундах |
 
-**Returns:** `object` - SRIX tag data
+**Возвращает:** `object` - SRIX tag data
 
 ### `srix.write(data, timeout)`
 
 Writes data to SRIX tag.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description              |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ------------------------ |
 | `data`    | `object`              | Data to write            |
-| `timeout` | `number, default: 10` | Write timeout in seconds |
+| `timeout` | `number, default: 10` | Таймаут записи в секундах |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
 ### `srix.save(filename)`
 
 Saves SRIX tag data to file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ----------- |
-| `filename` | `string` | File path   |
+| `filename` | `string` | Путь к файлу |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
 ### `srix.load(filename)`
 
 Loads SRIX tag data from file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ----------- |
-| `filename` | `string` | File path   |
+| `filename` | `string` | Путь к файлу |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
 ### `srix.clear()`
 
 Clears SRIX tag data.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
 ### `srix.writeBlock(block, data)`
 
 Writes data to a specific SRIX block.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------- |
 | `block`   | `number` | Block number                  |
 | `data`    | `string` | Hexadecimal data to write     |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 // RFID Tag Reader

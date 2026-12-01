@@ -1,32 +1,32 @@
-# Help with Bruce Development
+# Помощь в разработке Bruce
 
-## Prerequisites
+## Что понадобится
 
-First you need to clone the repository and build Bruce from sources.
+Для начала нужно склонировать репозиторий и собрать Bruce из исходников.
 
-You will find the documentation here:
+Документация здесь:
 
-1. [optional] but recommended: Work from a [Python virtualenv](https://github.com/pyenv/pyenv-virtualenv){target="_blank" rel="noopener"}
-    * This is not required if using VSCode and PlatformIO
-2. [Build Firmware](building-from-source.md)
-3. [Install Firmware](../how-to-install.md#manual-flashing)
-
-
-## Add Support for More Devices
-
-More information [here](porting-to-devices.md).
+1. [необязательно], но рекомендуется: работа в [виртуальном окружении Python](https://github.com/pyenv/pyenv-virtualenv){target="_blank" rel="noopener"}
+    * Это не нужно, если вы используете VSCode и PlatformIO
+2. [Сборка прошивки](building-from-source.md)
+3. [Установка прошивки](../how-to-install.md#ручная-прошивка)
 
 
-## Bruce Structure
+## Добавление поддержки новых устройств
 
-Main code in `src/core` and modules in `src/modules`.
-
-In `module` repository, we have one folder for each category. Don't hesitate to ask on the Bruce Discord where to add files for your module.
+Подробнее [здесь](porting-to-devices.md).
 
 
-### Example
+## Структура Bruce
 
-If we want to create a LoRa menu and module we create a new directory and new files:
+Основной код — в `src/core`, модули — в `src/modules`.
+
+В репозитории `module` на каждую категорию отведена своя папка. Если сомневаетесь, куда положить файлы своего модуля, спросите в Bruce Discord.
+
+
+### Пример
+
+Если мы хотим создать меню и модуль LoRa, создаём новый каталог и новые файлы:
 
 ```
 .
@@ -43,18 +43,18 @@ If we want to create a LoRa menu and module we create a new directory and new fi
 ```
 
 
-## Dependencies
+## Зависимости
 
-If you need to install a new library, you have two choices:
+Если нужно подключить новую библиотеку, есть два варианта:
 
-1. Use `pio` package manager
-2. `lib_deps` in `platformio.ini`
-3. Add your custom library in `lib/`
+1. Использовать менеджер пакетов `pio`
+2. Прописать `lib_deps` в `platformio.ini`
+3. Положить свою библиотеку в `lib/`
 
 
-### PIO Package Manager
+### Менеджер пакетов PIO
 
-To install install librairies you can search or install them:
+Найти и установить библиотеки можно так:
 
 ```bash
 pio pkg search mylib
@@ -63,38 +63,38 @@ pio pkg install -l mylib
 
 !!! warning
 
-    Do not commit the `platform.io` auto generated file. Instead add your lib in the adequate section of the file. Or ask on the Discord where to write it.
+    Не коммитьте автоматически созданный файл `platform.io`. Вместо этого добавьте библиотеку в нужный раздел файла. Или спросите в Discord, куда её прописать.
 
 
-### Custom Libraries
+### Свои библиотеки
 
-Put your library in `lib/mylib'. Then you can import it with:
+Положите библиотеку в `lib/mylib`. Затем её можно подключить так:
 
 ```C
 #include "../lib/mylib/mylib.h"
 ```
 
 
-## Development Example
+## Пример разработки
 
-As an example, we will see how to add a LoRa module in Bruce. This is a 868 MHz RF module with dedicated protocol. But we are not interested in how LoRa works, it's just for an example.
+Для примера посмотрим, как добавить в Bruce модуль LoRa. Это RF-модуль на 868 МГц со своим протоколом. Но как именно работает LoRa, нас не интересует — это просто пример.
 
-You can either add to an existing existing menu, or create a new item in the main menu.
+Можно либо дополнить существующее меню, либо создать новый пункт в главном меню.
 
 
-### Add New Main Menu Item
+### Добавление нового пункта главного меню
 
-Register item by creating 2 files:
+Пункт регистрируется созданием двух файлов:
 
 * `src/core/menu_items/LoRaMenu.h`
 * `src/core/menu_items/LoRaMenu.cpp`
 
-In `LoRaMenu.h, we declare the menu object with the mandatory methods:
+В `LoRaMenu.h` объявляем объект меню с обязательными методами:
 
-* `optionsMenu()` --> declare the menu options
-* `drawIcon()` --> draw the icon
+* `optionsMenu()` --> объявляет пункты меню
+* `drawIcon()` --> рисует значок
 
-It looks like this:
+Выглядит это так:
 
 ```C
 #ifndef __LORA_MENU_H__
@@ -117,7 +117,7 @@ private:
 #endif
 ```
 
-In `LoRaMenu.cpp` declare the methods needed. Their contents will be explained later in this example.
+В `LoRaMenu.cpp` объявляем нужные методы. Что в них писать — разберём ниже в этом примере.
 
 ```C
 #include "LoRaMenu.h"
@@ -125,44 +125,44 @@ In `LoRaMenu.cpp` declare the methods needed. Their contents will be explained l
 #include "modules/lora/lora.h"
 
 void LoRaMenu::optionsMenu() {
-    // We will use this later
+    // Пригодится позже
 
     delay(200);
     loopOptions(options,false,true,"LoRa");
 }
 
 void LoRaMenu::drawIcon() {
-    // We will use this later
+    // Пригодится позже
 }
 ```
 
-We're done for the register part. Now, we need to develop the content of the 2 methods previously declared:
+С регистрацией всё. Теперь нужно написать содержимое двух объявленных методов:
 
-1. `LoRaMenu::optionsMenu()` --> the declaration of the menu when the main item is selected
-2. `LoRaMenu::drawIcon()` --> the icon that will be draw on screen
+1. `LoRaMenu::optionsMenu()` --> описание меню, открывающегося при выборе главного пункта
+2. `LoRaMenu::drawIcon()` --> значок, который рисуется на экране
 
 
-#### Draw Icon
+#### Рисуем значок
 
-![Main Menu](help-with-bruce-development-example-lora-menu.png)
+![Главное меню](help-with-bruce-development-example-lora-menu.png)
 
 **drawIcon()**
-With this function, you can draw your own icon. To be able to draw, you can use the following functions:
+Эта функция позволяет нарисовать свой значок. Для рисования доступны такие функции:
 
-| Function | Description |
+| Функция | Описание |
 | ------------ | --------------- |
-| `tft.drawLine()` | Draw a simple line |
-| `tft.drawRect()` | Draw a rectangle |
-| `tft.drawRoundRect()` | Draw a rounded border rectangle |
-| `tft.drawCentreString()` | Display a screen center on coordinates |
-| `tft.drawCircle()` | Draw a circle |
-| `tft.drawArc()` | Draw an arc |
-| `tft.fillRect()` | Draw and fill a rectangle |
-| `tft.fillRoundRect()` | Draw and fill a rounded border rectangle |
-| `tft.fillCircle()` | Draw and fill a circle |
-| `tft.fillScreen()` | Fill the whole screen |
+| `tft.drawLine()` | Нарисовать простую линию |
+| `tft.drawRect()` | Нарисовать прямоугольник |
+| `tft.drawRoundRect()` | Нарисовать прямоугольник со скруглёнными углами |
+| `tft.drawCentreString()` | Вывести текст по центру экрана |
+| `tft.drawCircle()` | Нарисовать окружность |
+| `tft.drawArc()` | Нарисовать дугу |
+| `tft.fillRect()` | Нарисовать и залить прямоугольник |
+| `tft.fillRoundRect()` | Нарисовать и залить прямоугольник со скруглёнными углами |
+| `tft.fillCircle()` | Нарисовать и залить окружность |
+| `tft.fillScreen()` | Залить весь экран |
 
-Here is an example of the definition in `src/core/menu_items/LoRaMenu.cpp`:
+Вот пример реализации в `src/core/menu_items/LoRaMenu.cpp`:
 
 ```C
 void LoRaMenu::drawIcon() {
@@ -176,17 +176,17 @@ void LoRaMenu::drawIcon() {
 ```
 
 
-#### Options Menu
+#### Меню пунктов
 
-![Options Menu](help-with-bruce-development-example-lora-options-menu.png)
+![Меню пунктов](help-with-bruce-development-example-lora-options-menu.png)
 
 ##### LoRaMenu::optionsMenu()
 
-We need to declare the options, like we started in `src/core/menu_items/LoRaMenu.cpp`. For this we use the `loopOptions()` function.
+Нужно объявить пункты — так, как мы начали в `src/core/menu_items/LoRaMenu.cpp`. Для этого используется функция `loopOptions()`.
 
-This function takes as an argument an `options` object. In parameter, the `*_run` are functions called when the option will be selected by the user. For now, those functions do not exist.
+Она принимает объект `options`. Элементы `*_run` — это функции, которые вызываются при выборе пункта пользователем. Пока таких функций нет.
 
-Here is an example:
+Вот пример:
 
 ```C
 void LoRaMenu::optionsMenu() {
@@ -201,38 +201,38 @@ void LoRaMenu::optionsMenu() {
 }
 ```
 
-##### Return to the main menu
+##### Возврат в главное меню
 
-Use the `backToMenu()` call. It's only switching a global boolean: `returnToMenu`. This way you can implement a main menu return like this:
+Используйте вызов `backToMenu()`. Он всего лишь переключает глобальный boolean `returnToMenu`. Так можно реализовать возврат в главное меню:
 
 ```C
 if (!returnToMenu) {
-  // Run you stuff
+  // ваш код
 }
 
-// Will return to main menu after you last call
+// после последнего вызова управление вернётся в главное меню
 ```
 
 
-### Add or Modify Sub-Menus
+### Добавление и изменение подменю
 
-![Sub Menu](help-with-bruce-development-example-lora-sub-menu.png)
+![Подменю](help-with-bruce-development-example-lora-sub-menu.png)
 
-You may want to draw a sub-menu, for example if you want to scan the nework ids, the user selects the desired option, then a sub-menu appears with the found results. For this you can do the exact same thing as a simple menu, it will automatically detect you'are in a sub-menu. Moreover, you can dynamically generate your sub-menu options like this.
+Может понадобиться нарисовать подменю: например, при сканировании сети пользователь выбирает нужный пункт, а затем появляется подменю с найденными результатами. Делается это точно так же, как обычное меню, — система сама определит, что вы находитесь в подменю. Более того, пункты подменю можно создавать динамически, например так.
 
-This is a module specific feature, so the declaration will be in `src/modules/lora/lora.h`:
+Это особенность конкретного модуля, поэтому объявление будет в `src/modules/lora/lora.h`:
 
 ```C
 void lora_scan_run();
 ```
 
-Here is an example of a dumb scan with dynamic options, in `src/modules/lora.cpp`:
+Вот пример простого сканирования с динамическими пунктами в `src/modules/lora.cpp`:
 
 ```C
 void lora_scan_run() {
   char number[1];
 
-  // Display a banner while scanning runs in the background
+  // Показываем баннер, пока сканирование идёт в фоне
   displayRedStripe("Scanning..", TFT_WHITE, FGCOLOR);
   delay(2000);
 
@@ -250,9 +250,9 @@ void lora_scan_run() {
 ```
 
 
-### Module Functions
+### Функции модуля
 
-You can now start to code the main functions of your module. Here we already made a call for `lora_gw_run()` and `lora_msg_run()`. Start to declare them in `src/modules/lora/lora.h`:
+Теперь можно приниматься за основные функции модуля. Выше мы уже вызвали `lora_gw_run()` и `lora_msg_run()`. Объявите их в `src/modules/lora/lora.h`:
 
 ```C
 void lora_scan_run();
@@ -260,21 +260,21 @@ void lora_gw_run();
 void lora_msg_run();
 ```
 
-Then code the functions in `src/modules/lora/lora.cpp`:
+Затем напишите сами функции в `src/modules/lora/lora.cpp`:
 
 ```C
 #include "lora.h"
 
-// Important imports to play with buttons, keyboard, screen etc.
+// Важные подключения для работы с кнопками, клавиатурой, экраном и т. д.
 #include "core/globals.h"
 #include "core/display.h"
 #include "core/mykeyboard.h"
 
 void lora_gw_run() {
-  // Do some stuff
+  // Здесь что-то делаем
 }
 
 void lora_msg_run() {
-  // Do some stuff
+  // Здесь что-то делаем
 }
 ```

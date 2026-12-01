@@ -5,13 +5,13 @@ todo: Properly document each menu feature
 ---
 # NRF24
 
-![NRF24 Main Menu](nrf24-main-menu.png)
+![Главное меню NRF24](nrf24-main-menu.png)
 
-Use an NRF24 (or GT24) module to jam 2.4GHz signals and view the spectrum.
+С модулем NRF24 (или GT24) можно глушить сигналы в диапазоне 2,4 ГГц и просматривать спектр.
 
 ![NRF24](nrf24.png)
 
 
-## Module
+## Модуль
 
-You will need a [NRF24](../external-modules/nrf24.md) module to use these features, some devices do include a built in NRF24.
+Для этих функций понадобится модуль [NRF24](../external-modules/nrf24.md); в некоторые устройства NRF24 уже встроен.

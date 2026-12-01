@@ -2,22 +2,22 @@
 
 The Infrared module provides infrared signal transmission and reception functionality for remote control and communication.
 
-## Signal Transmission
+## Передача сигналов
 
 ### `ir.transmitFile(filename, hideUI)`
 
 Transmits IR commands from a file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                               |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | ----------------------------------------- |
 | `filename`| `string`            | Path to IR file containing signal data    |
 | `hideUI`  | `boolean, optional` | Hide user interface during transmission   |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var ir = require("ir");
@@ -36,17 +36,17 @@ ir.transmitFile("/ir/ac_on.ir", true);
 
 Transmits IR data with specified protocol.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type                    | Description                      |
+| Параметр | Тип | Описание |
 | ---------- | ----------------------- | -------------------------------- |
 | `data`     | `number/string`         | IR data to transmit (hex value)  |
 | `protocol` | `string, default: "NEC"`| IR protocol to use               |
 | `bits`     | `number, default: 32`   | Number of data bits              |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var ir = require("ir");
@@ -61,21 +61,21 @@ ir.transmit(0x12345, "SONY", 20);
 ir.transmit("0xFF00FF00", "RAW");
 ```
 
-## Signal Reception
+## Приём сигналов
 
 ### `ir.read(timeout)`
 
 Captures IR signal for specified timeout.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description         |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ------------------- |
-| `timeout` | `number, default: 10` | Timeout in seconds  |
+| `timeout` | `number, default: 10` | Таймаут в секундах |
 
-**Returns:** `string` - Generated IR file content, or empty string if no signal
+**Возвращает:** `string` - Generated IR file content, or empty string if no signal
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var ir = require("ir");
@@ -100,15 +100,15 @@ if (signal) {
 
 Captures raw IR signal data.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                  | Description         |
+| Параметр | Тип | Описание |
 | --------- | --------------------- | ------------------- |
-| `timeout` | `number, default: 10` | Timeout in seconds  |
+| `timeout` | `number, default: 10` | Таймаут в секундах |
 
-**Returns:** `string` - Raw signal data, or empty string if no signal
+**Возвращает:** `string` - Raw signal data, or empty string if no signal
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var ir = require("ir");
@@ -125,7 +125,7 @@ if (rawData) {
 }
 ```
 
-## Supported IR Protocols
+## Поддерживаемые ИК-протоколы
 
 | Protocol  | Description           | Typical Use            |
 | --------- | --------------------- | ---------------------- |
@@ -138,7 +138,7 @@ if (rawData) {
 | Panasonic | Panasonic protocol    | Panasonic devices      |
 | RAW       | Raw timing data       | Custom/unknown signals |
 
-## Usage Examples
+## Примеры использования
 
 ```javascript linenums="1"
 var ir = require("ir");
@@ -604,7 +604,7 @@ function organizeSignals() {
 }
 ```
 
-## IR File Format
+## Формат IR-файлов
 
 IR files typically contain:
 

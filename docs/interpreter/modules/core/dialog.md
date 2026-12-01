@@ -2,22 +2,22 @@
 
 The Dialog module provides user interface dialogs and file operations for user interaction.
 
-## Message Dialogs
+## Диалоги сообщений
 
 ### `dialog.message(msg, buttons)`
 
 Shows a message dialog with customizable buttons.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                                                              |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------------------------------------ |
 | `msg`     | `string` | Message text to display                                                  |
 | `buttons` | `object` | Button configuration with optional `left`, `center`, `right` properties  |
 
-**Returns:** `string` - Name of the pressed button
+**Возвращает:** `string` - Name of the pressed button
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -40,16 +40,16 @@ if (result === "Save") {
 
 Shows an information dialog.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                      |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | -------------------------------- |
 | `msg`     | `string`            | Information message              |
-| `wait`    | `boolean, optional` | Whether to wait for user input   |
+| `wait` | `boolean, optional` | Ожидать ли ввода пользователя |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -62,16 +62,16 @@ dialog.info("Processing...", false); // Non-blocking
 
 Shows a success dialog with success styling.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                      |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | -------------------------------- |
 | `msg`     | `string`            | Success message                  |
-| `wait`    | `boolean, optional` | Whether to wait for user input   |
+| `wait` | `boolean, optional` | Ожидать ли ввода пользователя |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -83,16 +83,16 @@ dialog.success("File saved successfully!");
 
 Shows a warning dialog with warning styling.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                      |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | -------------------------------- |
 | `msg`     | `string`            | Warning message                  |
-| `wait`    | `boolean, optional` | Whether to wait for user input   |
+| `wait` | `boolean, optional` | Ожидать ли ввода пользователя |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -104,16 +104,16 @@ dialog.warning("Low battery detected");
 
 Shows an error dialog with error styling.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                      |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | -------------------------------- |
 | `msg`     | `string`            | Error message                    |
-| `wait`    | `boolean, optional` | Whether to wait for user input   |
+| `wait` | `boolean, optional` | Ожидать ли ввода пользователя |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -121,21 +121,21 @@ var dialog = require("dialog");
 dialog.error("Failed to connect to WiFi");
 ```
 
-## Selection Dialogs
+## Диалоги выбора
 
 ### `dialog.choice(options)`
 
 Shows a multi-choice selection dialog.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type    | Description               |
+| Параметр | Тип | Описание |
 | --------- | ------- | ------------------------- |
 | `options` | `array` | Array of choice strings   |
 
-**Returns:** `number` - Index of selected option (0-based), or -1 if cancelled
+**Возвращает:** `number` - Index of selected option (0-based), or -1 if cancelled
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -168,17 +168,17 @@ switch (choice) {
 
 Text input prompt (uses keyboard module functionality).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter     | Type                | Description                          |
+| Параметр | Тип | Описание |
 | ------------- | ------------------- | ------------------------------------ |
 | `defaultValue`| `string, optional`  | Default input value (default empty)  |
 | `maxLength`   | `number, optional`  | Maximum input length                 |
 | `title`       | `string, optional`  | Prompt title                         |
 
-**Returns:** `string` - User input text
+**Возвращает:** `string` - User input text
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -189,22 +189,22 @@ if (name) {
 }
 ```
 
-## File Operations
+## Операции с файлами
 
 ### `dialog.pickFile(title, filter)`
 
 Shows a file picker dialog.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                                 |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ------------------------------------------- |
 | `title`   | `string`           | Dialog title                                |
 | `filter`  | `string, optional` | File extension filter (e.g., ".txt", ".js") |
 
-**Returns:** `string` - Selected file path, or empty string if cancelled
+**Возвращает:** `string` - Selected file path, or empty string if cancelled
 
-**Example:**
+**Пример:**
 
 ```javascript
 var dialog = require("dialog");
@@ -227,16 +227,16 @@ if (logFile) {
 
 Displays the contents of a file in a scrollable viewer.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type               | Description                |
+| Параметр | Тип | Описание |
 | ---------- | ------------------ | -------------------------- |
 | `filename` | `string`           | Path to file to display    |
 | `title`    | `string, optional` | Dialog title               |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 dialog.viewFile("/config.txt", "Configuration File");
@@ -247,16 +247,16 @@ dialog.viewFile("/logs/system.log");
 
 Displays text content in a scrollable viewer.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `text`    | `string`           | Text content to display      |
 | `title`   | `string, optional` | Dialog title                 |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 const systemInfo = `Device: ${device.getName()}
@@ -267,22 +267,22 @@ Memory: ${JSON.stringify(device.getFreeHeapSize())}`;
 dialog.viewText(systemInfo, "System Information");
 ```
 
-## TextViewer Class
+## Класс TextViewer
 
 ### `dialog.createTextViewer(title, text)`
 
 Creates a scrollable text viewer instance with advanced functionality.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------- |
 | `title`   | `string` | Viewer title                 |
 | `text`    | `string` | Text content to display      |
 
-**Returns:** `object` - TextViewer instance
+**Возвращает:** `object` - TextViewer instance
 
-**TextViewer Methods:**
+**Методы TextViewer:**
 
 #### `viewer.draw()`
 
@@ -300,9 +300,9 @@ Scrolls down one line.
 
 Scrolls to a specific line number.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------- |
 | `line`    | `number` | Line number to scroll to     |
 
@@ -310,25 +310,25 @@ Scrolls to a specific line number.
 
 Gets the text of a specific line.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
 | `index`   | `number` | Line index  |
 
-**Returns:** `string` - Line text
+**Возвращает:** `string` - Line text
 
 #### `viewer.getMaxLines()`
 
 Returns the total number of lines.
 
-**Returns:** `number` - Total line count
+**Возвращает:** `number` - Total line count
 
 #### `viewer.getVisibleText()`
 
 Returns the currently visible text.
 
-**Returns:** `string` - Visible text
+**Возвращает:** `string` - Visible text
 
 #### `viewer.clear()`
 
@@ -338,7 +338,7 @@ Clears all content.
 
 Closes the viewer and frees resources.
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Create a log viewer
@@ -365,27 +365,27 @@ while (true) {
 viewer.close();
 ```
 
-## Status Bar
+## Строка состояния
 
 ### `dialog.drawStatusBar(text)`
 
 Draws a status bar with the specified text.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------- |
 | `text`    | `string` | Status text to display     |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 dialog.drawStatusBar("Processing... 75%");
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 // Configuration wizard

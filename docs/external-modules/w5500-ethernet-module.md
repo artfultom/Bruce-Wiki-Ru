@@ -1,37 +1,37 @@
 ---
 title: W5500 Ethernet Module
 ---
-# W5500 Ethernet Module
+# Ethernet-модуль W5500
 
-Used to add Ethernet support to devices.
+Добавляет устройствам поддержку Ethernet.
 
 
-## Modules
+## Модули
 
 ### W5500
 
-[Find on AliExpress](https://www.aliexpress.com/w/wholesale-W5500-Ethernet-Module.html){target="_blank" rel="noopener"}
+[Найти на AliExpress](https://www.aliexpress.com/w/wholesale-W5500-Ethernet-Module.html){target="_blank" rel="noopener"}
 
-![W5500 Ethernet Module](w5500-ethernet-module.png){ width="200" }
+![Ethernet-модуль W5500](w5500-ethernet-module.png){ width="200" }
 
-![W5500 Mini Ethernet Module](w5500-mini-ethernet-module.png){ width="200" }
-
-
-## Devices/Wiring Diagrams
-
-### [M5Stack StickC - W5500](../wiring-diagrams/m5stickc/w5500.md)
+![Ethernet-модуль W5500 Mini](w5500-mini-ethernet-module.png){ width="200" }
 
 
-### [M5StickS3 - W5500](../wiring-diagrams/m5sticks3/w5500.md)
+## Устройства и схемы подключения
+
+### [M5Stack StickC — W5500](../wiring-diagrams/m5stickc/w5500.md)
 
 
-### [Cardputer - W5500](../wiring-diagrams/cardputer/w5500.md)
+### [M5StickS3 — W5500](../wiring-diagrams/m5sticks3/w5500.md)
 
 
-### [Cardputer Adv - W5500](../wiring-diagrams/cardputer-adv/w5500.md)
+### [Cardputer — W5500](../wiring-diagrams/cardputer/w5500.md)
 
 
-### [T-Embed - W5500](../wiring-diagrams/t-embed/w5500.md)
+### [Cardputer Adv — W5500](../wiring-diagrams/cardputer-adv/w5500.md)
 
 
-### [CYD - W5500](../wiring-diagrams/cyd/w5500.md)
+### [T-Embed — W5500](../wiring-diagrams/t-embed/w5500.md)
+
+
+### [CYD — W5500](../wiring-diagrams/cyd/w5500.md)

@@ -5,96 +5,96 @@ todo: Check all menu features match documentation
 ---
 # RF
 
-![RF Main Menu](rf-main-menu.png)
+![Главное меню RF](rf-main-menu.png)
 
-Using a CC1101 module many RF features can be used like listening for RF signals, playing back saved signals and viewing the spectrum.
+С модулем CC1101 доступно много RF-функций: прослушивание эфира, воспроизведение сохранённых сигналов и просмотр спектра.
 
 ![RF](rf.png)
 
 
-## Module
+## Модуль
 
-You will need a [CC1101](../external-modules/cc1101.md) module to use these features, some devices do include a built in CC1101.
+Для этих функций понадобится модуль [CC1101](../external-modules/cc1101.md); в некоторые устройства он уже встроен.
 
 
 ## Scan/Copy
 
-Scan and copy RF signals in ASK/OOK modulation. It will start with the default frequency (433Mhz, common for M5 RF433R and FS1000A modules).
+Поиск и копирование RF-сигналов с модуляцией ASK/OOK. Сканирование начинается с частоты по умолчанию (433 МГц — обычная частота для модулей M5 RF433R и FS1000A).
 
 
 ### Mode
 
-* **Decode**: Tries to decode the signal with RCSwitch decoder.
-* **RAW**: Will display RAW signals obtained from RCSwitch library.
+* **Decode**: пытается декодировать сигнал декодером RCSwitch.
+* **RAW**: показывает «сырые» сигналы, полученные через библиотеку RCSwitch.
 
 
 ### Filter
 
-* **Code**: In Decode mode, it will only display decoded signals. More reliable in noisy environments.
-* **All**: Capture Decoded and RAW signals.
+* **Code**: в режиме Decode показываются только декодированные сигналы. Надёжнее в зашумлённой обстановке.
+* **All**: захватываются и декодированные, и RAW-сигналы.
 
 
 ### Replay
 
-Send the last signal captured by Bruce.
+Отправляет последний сигнал, принятый Bruce.
 
 
 ### Save
 
-Stores the signal into the `./BruceRF` folder as a `.sub` file on LittleFS or SD card (if available)
+Сохраняет сигнал в папку `./BruceRF` в виде `.sub`-файла в LittleFS или на SD-карте (если она есть).
 
 
-### CC1101 only menu
+### Меню только для CC1101
 
 #### Range
 
-Choose the frequency to scan or a range to detect the frequency.
+Выбор частоты для сканирования или диапазона для поиска частоты.
 
 
 #### Threshold
 
-Choose the sensitivity of the scanner.
+Выбор чувствительности сканера.
 
-* -60 to a more strict error frequency (more precise)
-* -80 to a more broad frequency (greater error, less precise)
+* -60 — более строгий порог ошибки (точнее)
+* -80 — более широкий порог (больше ошибок, менее точно)
 
 
 ## Record Raw
 
-Records RAW signal using ESP32 RMT driver, displaying the raw signal obtained.
+Записывает RAW-сигнал драйвером RMT в ESP32 и показывает полученные данные.
 
-The recording will start once it detects a minimum signal on the input.
+Запись начинается, когда на входе появляется сигнал минимального уровня.
 
-If using CC1101, you can choose the frequency you want to record.
+При использовании CC1101 можно выбрать частоту записи.
 
-In this function you can Save and replay signals.
+В этой функции сигналы можно сохранять и воспроизводить.
 
 
-## Custom SubGhz (limited compatibility)
+## Custom SubGhz (ограниченная совместимость)
 
-* Transmits signals stored in `.sub` files, they can be ones saved by Bruce in the BruceRF folder or others downloaded from internet.
+* Передаёт сигналы из `.sub`-файлов: это могут быть как файлы, сохранённые Bruce в папке BruceRF, так и скачанные из интернета.
 
-* **Supports Decode of Keeloq**.
+* **Поддерживается декодирование Keeloq**.
 
 
 ## Spectrum
 
-Displays waveform signals if RF frequencies are detected.
+Отображает форму сигналов, если в эфире обнаружены RF-частоты.
 
 
 ## RSSI Spectrum
 
-Displays RSSI spectrum on a moving graph.
+Показывает спектр RSSI в виде движущегося графика.
 
 
 ## SquareWave Spectrum
 
-When signals are detected, it displays a squarewave based on the timings of the signal.
+При обнаружении сигналов отображает прямоугольный сигнал, построенный по его таймингам.
 
 
 ## Spectogram
 
-Shows the waterfall spectogram for the specified frequency range.
+Показывает водопадную спектрограмму для заданного диапазона частот.
 
 
 ## Listen
@@ -109,91 +109,91 @@ TODO
 
 ## Jammer Intermittent
 
-Starts a PWM signal on the output, jamming the signal, not harming the transmitter, if listening to the frequency with a radio, you will be able to hear a "weeeoooooiiiiiioooooeeee" sound!
+Подаёт на выход PWM-сигнал и глушит эфир, не повреждая передатчик. Если слушать эту частоту на радио, вы услышите «уииииууууУУУУууууииии»!
 
 
 ## Jammer Full
 
-Starts a full square signal on the output, jamming the RF spectrum in the 433Mhz area, or in the **RF Frequecy** set in the Config Menu (if using CC1101).
+Подаёт на выход полный прямоугольный сигнал и глушит RF-спектр в районе 433 МГц — либо на частоте из параметра **RF Frequency** в меню Config (если используется CC1101).
 
 
 ## Config
 
-### RF TX Pin and RF RX Pin
+### RF TX Pin и RF RX Pin
 
-If using M5Stack, FS1000A or other single pin module to transmit the signal, here is where you can choose the pin.
+Если сигнал передаётся через M5Stack, FS1000A или другой однопроводный модуль, вывод выбирается здесь.
 
 ### RF Module
 
 #### M5 RF433T/R
 
-M5 RF433T/R modules or unofficial modules.
+Модули M5 RF433T/R или неофициальные модули.
 
 
 #### CC1101
 
-If you are using a StickCPlus (1.1 or 2), you will be presented to two options for CC1101.
+На StickCPlus (1.1 или 2) будет предложено два варианта для CC1101.
 
 ##### CC1101 (legacy)
 
-This setup is designed to use only the CC1101 in the bus, using [this setup](https://github.com/BruceDevices/firmware/blob/main/media/connections/cc1101_stick.jpg){target="_blank" rel="noopener"}.
+Этот вариант рассчитан на то, что CC1101 — единственное устройство на шине; используется [такая схема](https://github.com/BruceDevices/firmware/blob/main/media/connections/cc1101_stick.jpg){target="_blank" rel="noopener"}.
 
 ##### CC1101 (Shared SPI)
 
-This setup is designed to share the SPI bus with the SD Card, but in this case you ned to add a transistor into the circuit, using [this setup](https://github.com/BruceDevices/firmware/blob/main/media/connections/cc1101_stick_SDCard.jpg){target="_blank" rel="noopener"}.
+Этот вариант позволяет разделить SPI-шину с SD-картой, но в этом случае в схему нужно добавить транзистор — [такая схема](https://github.com/BruceDevices/firmware/blob/main/media/connections/cc1101_stick_SDCard.jpg){target="_blank" rel="noopener"}.
 
 
-## Supported Modules
+## Поддерживаемые модули
 
-### Official Modules
+### Официальные модули
 
-* **[M5Stack RF433R](https://docs.M5Stack.com/en/unit/rf433_r){target="_blank" rel="noopener"}** and **[RF433T](https://docs.M5Stack.com/en/unit/rf433_t){target="_blank" rel="noopener"}**
-    * **Frequency**: Fixed at 433MHz
-    * **Modulation**: Only ASK/OOK
-    * **Connection**: Easier to connect
+* **[M5Stack RF433R](https://docs.M5Stack.com/en/unit/rf433_r){target="_blank" rel="noopener"}** и **[RF433T](https://docs.M5Stack.com/en/unit/rf433_t){target="_blank" rel="noopener"}**
+    * **Частота**: фиксированная, 433 МГц
+    * **Модуляция**: только ASK/OOK
+    * **Подключение**: самое простое
 
-* **[CC1101 SPI Module](../external-modules/cc1101.md)**
-    * **Frequency Range**: Supports multiple frequencies and modulations
-    * **Connection**: More complicated, can be tested with exti/o2 from M5Stack
+* **[Модуль CC1101 SPI](../external-modules/cc1101.md)**
+    * **Диапазон частот**: поддерживает разные частоты и виды модуляции
+    * **Подключение**: сложнее; можно проверить с модулем exti/o2 от M5Stack
 
-### Unofficial Modules
+### Неофициальные модули
 
-* **[FS1000A Transmitter + XY-MK-5V Receiver](https://components101.com/modules/433-mhz-rf-transmitter-module){target="_blank" rel="noopener"}**
-    * **Frequency**: Fixed (usually 433MHz)
-    * **Modulation**: Only ASK/OOK
+* **[Передатчик FS1000A + приёмник XY-MK-5V](https://components101.com/modules/433-mhz-rf-transmitter-module){target="_blank" rel="noopener"}**
+    * **Частота**: фиксированная (обычно 433 МГц)
+    * **Модуляция**: только ASK/OOK
 
 !!! info
 
-    The FS1000A and XY-MK-5V can be sold under various names
+    Модули FS1000A и XY-MK-5V могут продаваться под разными названиями
 
-* **Other Single-Pinned Modules**
-    * [Comparison of Cheap RF Modules](http://x311.blogspot.com/2017/10/comparison-of-cheap-rf-modules-with-ask.html){target="_blank" rel="noopener"}
+* **Другие однопроводные модули**
+    * [Сравнение дешёвых RF-модулей](http://x311.blogspot.com/2017/10/comparison-of-cheap-rf-modules-with-ask.html){target="_blank" rel="noopener"}
 
-![RF-Pins](rf-stick-pins.png)
+![Выводы RF](rf-stick-pins.png)
 
 !!! warning
 
-    Some modules may have poor range; modifying the antenna can improve performance.
+    У некоторых модулей слабая дальность; доработка антенны может её улучшить.
 
-### Default Pins
+### Выводы по умолчанию
 
 * `Tx = GROVE_SDA`
 * `Rx = GROVE_SCL`
 
-## Unsupported/Not Working
+## Не поддерживается / не работает
 
 * HC-11
 * HC-12
-* LoRa modules
+* Модули LoRa
 
 
-## Replay Payloads Like Flipper
+## Воспроизведение пейлоадов как на Flipper
 
-Bruce can now send raw formats similar to those supported in [this repository](https://github.com/Zero-Sploit/FlipperZero-Subghz-DB/tree/main/subghz){target="_blank" rel="noopener"}.
+Bruce умеет отправлять raw-форматы, близкие к тем, что поддерживаются в [этом репозитории](https://github.com/Zero-Sploit/FlipperZero-Subghz-DB/tree/main/subghz){target="_blank" rel="noopener"}.
 
-## Methods to Transmit `.sub` Files
+## Способы отправки `.sub`-файлов
 
-1. **Custom SubGhz App** in the **RF** menu
-2. **SDCard/LittleFS File Manager** in the **Files** menu
-3. **[WebUI](../controlling-device/webui.md#features)** by clicking the :material-play: icon
-4. **Serial Command**: For example, use `subghz tx_from_file OpenGate.sub` for further details, refer to the [Serial Command Guide](../controlling-device/serial.md)
+1. **Приложение Custom SubGhz** в меню **RF**
+2. **Файловый менеджер SDCard/LittleFS** в меню **Files**
+3. **[WebUI](../controlling-device/webui.md#возможности)** — нажмите значок :material-play:
+4. **Serial-команда**: например, `subghz tx_from_file OpenGate.sub`; подробнее в [руководстве по serial-командам](../controlling-device/serial.md)

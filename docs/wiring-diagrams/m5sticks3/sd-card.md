@@ -1,16 +1,16 @@
 ---
-title: SD Card
+title: SD-карта
 ---
-# M5StickS3 - SD Card
+# M5StickS3 — SD-карта
 
-## Items Needed
+## Что понадобится
 
-* [SD Card Module](../../external-modules/sd-card-module.md#modules)
+* [Модуль SD-карты](../../external-modules/sd-card-module.md#модули)
 
 
-## Pins
+## Выводы
 
-| SD Card Module | M5StickS3 |
+| Модуль SD-карты | M5StickS3 |
 | -: | - |
 | 3V3 - 1 | 3V3 |
 | CS - 2 | G7 |
@@ -20,8 +20,8 @@ title: SD Card
 | GND - 6 | GND |
 
 
-## Wiring Diagram
+## Схема подключения
 
-[View on Cirkit Designer](https://app.cirkitdesigner.com/project/9ca03ade-2c3d-4bd4-9a22-3689bc822359){target="_blank" rel="noopener"}
+[Открыть в Cirkit Designer](https://app.cirkitdesigner.com/project/9ca03ade-2c3d-4bd4-9a22-3689bc822359){target="_blank" rel="noopener"}
 
-![M5StickS3 - SD Card](m5sticks3-sd-card.png){ width="400" }
+![M5StickS3 — SD Card](m5sticks3-sd-card.png){ width="400" }

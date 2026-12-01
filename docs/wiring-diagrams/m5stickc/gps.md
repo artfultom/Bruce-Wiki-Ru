@@ -1,20 +1,20 @@
 ---
 title: GPS
 ---
-# M5StickC - GPS
+# M5StickC — GPS
 
-## Configuration 
+## Настройка
 
-More information GPS modules can be found [here](../../external-modules/gps.md).
+Подробнее о GPS-модулях — [здесь](../../external-modules/gps.md).
 
-**Default Pins:** RX=33 TX=32
+**Выводы по умолчанию:** RX=33 TX=32
 
-## Items Needed
+## Что понадобится
 
-* [GPS Module](../../external-modules/gps.md#modules)
+* [GPS-модуль](../../external-modules/gps.md#модули)
 
 
-## Pins
+## Выводы
 
 | GPS | M5StickC |
 | -: | - |
@@ -24,10 +24,10 @@ More information GPS modules can be found [here](../../external-modules/gps.md).
 | GND - 4 | GND |
 
 
-## Wiring Diagram
+## Схема подключения
 
-[View on Cirkit Designer](https://app.cirkitdesigner.com/project/02059b54-0813-4747-a074-ce20b39c8701){target="_blank" rel="noopener"}
+[Открыть в Cirkit Designer](https://app.cirkitdesigner.com/project/02059b54-0813-4747-a074-ce20b39c8701){target="_blank" rel="noopener"}
 
-![M5StickC - GPS](m5stack-stick-gps.png){ width="400" }
+![M5StickC — GPS](m5stack-stick-gps.png){ width="400" }
 
-![M5StickC - GPS](m5stack-stick-gps.jpg){ width="400" }
+![M5StickC — GPS](m5stack-stick-gps.jpg){ width="400" }

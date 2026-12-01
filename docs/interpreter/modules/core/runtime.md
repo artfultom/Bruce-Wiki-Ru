@@ -2,21 +2,21 @@
 
 The Runtime module provides control over JavaScript script execution, environment management, and runtime behavior configuration.
 
-## Functions
+## Функции
 
 ### `runtime.exit([code])`
 
 Exits the current JavaScript script with an optional exit code.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description               |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ------------------------- |
-| `code`    | `number, optional` | Exit code (default: 0)    |
+| `code` | `number, optional` | Код выхода (по умолчанию 0) |
 
-**Returns:** Does not return (terminates script)
+**Возвращает:** Does not return (terminates script)
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var runtime = require("runtime");
@@ -38,15 +38,15 @@ if (someCondition) {
 
 Executes another JavaScript file from the current script.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter    | Type     | Description                            |
+| Параметр | Тип | Описание |
 | ------------ | -------- | -------------------------------------- |
 | `scriptPath` | `string` | Path to the JavaScript file to execute |
 
-**Returns:** `boolean` - True if script executed successfully, false otherwise
+**Возвращает:** `boolean` - True if script executed successfully, false otherwise
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var runtime = require("runtime");
@@ -73,9 +73,9 @@ for (var i = 0; i < scripts.length; i++) {
 }
 ```
 
-## Script Management System
+## Система управления скриптами
 
-### Script Launcher
+### Лаунчер скриптов
 
 ```javascript linenums="1"
 var runtime = require("runtime");
@@ -251,7 +251,7 @@ function runRecentScripts() {
 }
 ```
 
-### Script Creation and Editing
+### Создание и редактирование скриптов
 
 ```javascript
 function createNewScript() {
@@ -443,7 +443,7 @@ function validateScriptSyntax(code) {
 }
 ```
 
-### Runtime Environment Management
+### Управление средой выполнения
 
 ```javascript
 function showRuntimeInfo() {
@@ -583,7 +583,7 @@ function testErrorHandling() {
 }
 ```
 
-### Process Control System
+### Система управления процессами
 
 ```javascript
 class ScriptManager {
@@ -845,7 +845,7 @@ function showExecutionHistory() {
 }
 ```
 
-## Error Handling and Debugging
+## Обработка ошибок и отладка
 
 ```javascript
 function createDebugScript(scriptPath) {

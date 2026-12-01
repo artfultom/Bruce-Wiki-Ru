@@ -1,83 +1,83 @@
 # Config
 
-![Config Main Menu](config-main-menu.png)
+![Главное меню Config](config-main-menu.png)
 
-The config menu contains many settings, some relating to the device and some relating to features.
+В меню Config собрано множество настроек: часть относится к самому устройству, часть — к отдельным функциям.
 
 ![Config](config.png)
 
-## Menu Items
+## Пункты меню
 
-### Display & UI
+### Экран и интерфейс
 
-* **Brightness** - Adjust screen brightness
+* **Brightness** — яркость экрана
     * 100%
     * 75%
     * 50%
     * 25%
     * 1%
-* **Dim Time** - Set time before screen dims
-    * 10 seconds
-    * 20 seconds
-    * 30 seconds
-    * 60 seconds
-    * Disabled
-* **Orientation** - Set screen orientation
-    * Default
-    * Landscape (180°)
-    * Portrait (+90°)
-    * Portrait (-90°)
-* **UI Color** - Choose UI color
-    * Range of build in colour schemes
-    * Custom color - Choose custom [RGB565](https://rgbcolorpicker.com/565){target="_blank" rel="noopener"} values for:
-        * Primary
-        * Secondary
-        * Background
-    * Invert color
-* **UI Theme** - Choose [theme](../customize-ui/themes.md)
-    * **SD Card** - Load from SD Card
-    * **LittleFS** - Load from LittleFS
-    * **Default** - Restore default theme
+* **Dim Time** — через сколько экран приглушается
+    * 10 секунд
+    * 20 секунд
+    * 30 секунд
+    * 60 секунд
+    * Выключено
+* **Orientation** — ориентация экрана
+    * По умолчанию (Default)
+    * Альбомная, 180° (Landscape)
+    * Портретная, +90° (Portrait)
+    * Портретная, -90° (Portrait)
+* **UI Color** — цвет интерфейса
+    * Набор встроенных цветовых схем
+    * Свой цвет — задайте собственные значения [RGB565](https://rgbcolorpicker.com/565){target="_blank" rel="noopener"} для:
+        * основного цвета (Primary)
+        * второстепенного (Secondary)
+        * фона (Background)
+    * Инверсия цветов
+* **UI Theme** — выбор [темы](../customize-ui/themes.md)
+    * **SD Card** — загрузить с SD-карты
+    * **LittleFS** — загрузить из LittleFS
+    * **Default** — вернуть тему по умолчанию
 
 
-### LED Config
+### Настройки LED
 
-* **LED Color** - Choose LED color
-    * Range of build in colours
-    * Custom color - Choose custom [RGB](https://rgbcolorpicker.com/){target="_blank" rel="noopener"} colour
-* **LED Effect** - Choose LED effect
-    * **Solid Color** - Constant on
-    * **Breathe** - Smooth fade in and out
-    * **Color Cycle** - Cycle through colors
-    * **Color Wheel** - Rotate through color wheel
-    * **Chase** - One LED chases around
-    * **Chase Tail** - One LED with fading tail chases around
-    * **Config - Speed** - Adjust speed of effect
-        * 1 (slow) to 10 (fast)
-        * Sync To Encoder - Movement of the encoder will animate the effect
-    * **Config - Direction** - Set direction of effect
-        * Clockwise
-        * Anti-Clockwise
-* **LED Brightness** - Adjust LED brightness
-    * Off
+* **LED Color** — цвет подсветки
+    * Набор встроенных цветов
+    * Свой цвет — задайте произвольный [RGB](https://rgbcolorpicker.com/){target="_blank" rel="noopener"}-цвет
+* **LED Effect** — эффект подсветки
+    * **Solid Color** — ровное свечение
+    * **Breathe** — плавное затухание и разгорание
+    * **Color Cycle** — перебор цветов
+    * **Color Wheel** — вращение по цветовому кругу
+    * **Chase** — один светодиод «бежит» по кругу
+    * **Chase Tail** — «бегущий» светодиод с затухающим хвостом
+    * **Config - Speed** — скорость эффекта
+        * от 1 (медленно) до 10 (быстро)
+        * Sync To Encoder — эффект анимируется при вращении энкодера
+    * **Config - Direction** — направление эффекта
+        * по часовой стрелке (Clockwise)
+        * против часовой стрелки (Anti-Clockwise)
+* **LED Brightness** — яркость подсветки
+    * Выключено
     * 10%
     * 25%
     * 50%
     * 75%
     * 100%
-* **LED Blink On/Off** - Toggle LED blinking for some notifications
+* **LED Blink On/Off** — включает и выключает мигание подсветки при некоторых уведомлениях
 
-### Audio Config
+### Настройки звука
 
-* **Sound On/Off** - Toggle sound
-* **Volume** - Adjust volume level
+* **Sound On/Off** — включение и выключение звука
+* **Volume** — уровень громкости
 
 
-### System Config
+### Настройки системы
 
-* **InstaBoot On/Off** - Toggles instant bootup, skipping the splash screen and start up sound
-* **WiFi Startup On/Off** - Toggles automatic WiFi connection on startup to a known network if credentials are saved
-* **Startup App** - Choose an app to launch on startup from:
+* **InstaBoot On/Off** — мгновенная загрузка: пропускает заставку и звук запуска
+* **WiFi Startup On/Off** — автоматическое подключение к известной сети при старте, если сохранены учётные данные
+* **Startup App** — приложение, запускаемое при старте:
     * None
     * Brucegotchi
     * Clock
@@ -90,67 +90,67 @@ The config menu contains many settings, some relating to the device and some rel
     * Sniffer
     * Wardriving
     * WebUI
-* **Hide/Show Apps** - Choose which apps to show in the main menu
-* **Clock** - Set system clock
-    * **Via NTP Set Timezone** - Select timezone for NTP time sync which happens when connected to WiFi
-    * **Set Time Manually** - Set date and time manually
-    * **Daylight Savings On/Off** - Toggle daylight savings time
-    * **12/24 Hour Format** - Choose between 12 hour (AM/PM) or 24 hour time format
-* **Advanced** - Opens advanced configuration options:
-    * **Toggle BLE API** - Toggle on BLE API
-    * **Network creds** - Configure AP Mode SSID and Password
+* **Hide/Show Apps** — выбор приложений, отображаемых в главном меню
+* **Clock** — системные часы
+    * **Via NTP Set Timezone** — часовой пояс для синхронизации по NTP, которая происходит при подключении к WiFi
+    * **Set Time Manually** — установка даты и времени вручную
+    * **Daylight Savings On/Off** — переход на летнее время
+    * **12/24 Hour Format** — 12-часовой (AM/PM) или 24-часовой формат
+* **Advanced** — дополнительные настройки:
+    * **Toggle BLE API** — включение BLE API
+    * **Network creds** — настройка SSID и пароля для режима точки доступа
         * WiFi AP Creds
             * SSID
             * Password
-    * **BadUSB/BLE** - Configure BadUSB/BLE settings
-        * **Keyboard Layout** - Select keyboard layout
-        * **Key Delay** - Set delay between keystrokes (in ms)
-        * **Show Output** - Toggle showing output withint the BadUSB/BLE app
-    * **Factory Reset** - Reset device to factory settings (all configuration data will be reset).
+    * **BadUSB/BLE** — настройки BadUSB/BLE
+        * **Keyboard Layout** — раскладка клавиатуры
+        * **Key Delay** — задержка между нажатиями (в мс)
+        * **Show Output** — показывать вывод в приложении BadUSB/BLE
+    * **Factory Reset** — сброс устройства к заводским настройкам (все данные конфигурации будут сброшены).
 
-### Power
+### Питание
 
-This menu contains power-related options:
+В этом меню собраны опции, связанные с питанием:
 
-* **Deep Sleep** - Put the device into deep sleep mode to conserve battery.
-* **Sleep** - Put the device into sleep mode.
-* **Restart** - Restart the device.
-* **Power Off** - Turn off the device.
+* **Deep Sleep** — глубокий сон для экономии заряда батареи.
+* **Sleep** — обычный сон.
+* **Restart** — перезагрузка устройства.
+* **Power Off** — выключение устройства.
 
-### Install App Store
+### Установка App Store
 
-If the App Store is not installed, this option will allow you to install it, you must be connected to WiFi for this to work.
+Если App Store не установлен, этот пункт позволит его установить — для этого нужно подключение к WiFi.
 
-Once intalled you can find the App Store by going to `JS Interpreter -> Tools`.
+После установки App Store доступен по пути `JS Interpreter -> Tools`.
 
-### Dev Mode
+### Режим разработчика
 
-This is a special menu for developers and advanced users. It contains options to configure hardware interfaces and switch serial modes.
+Это отдельное меню для разработчиков и продвинутых пользователей: здесь настраиваются аппаратные интерфейсы и переключаются режимы serial.
 
 !!! info
-    To activate Dev Mode scroll through the main menu 5 times.
+    Чтобы включить режим разработчика, пролистайте главное меню 5 раз.
 
-* **I2C Finder** - Scan and display connected I2C device addresses
-* **CC1101 Pins** - Display/edit CC1101 module pin configuration
-* **NRF24 Pins** - Display/edit NRF24 module pin configuration
-* **LoRa Pins** - Display/edit LoRa module pin configuration
-* **W5500 Pins** - Display/edit W5500 Ethernet module pin configuration
-* **SD Card Pins** - Display/edit SD Card module pin configuration
-* **I2C Pins** - Display/edit I2C bus pin configuration
-* **UART Pins** - Display/edit UART pin configuration
-* **GPS Pins** - Display/edit GPS module pin configuration
-* **Serial USB** - Switch to Serial over USB
-* **Serial UART** - Switch to Serial over UART
-* **Disable DevMode** - Disable Dev Mode and hide this menu
+* **I2C Finder** — поиск и отображение адресов подключённых I2C-устройств
+* **CC1101 Pins** — просмотр и изменение выводов модуля CC1101
+* **NRF24 Pins** — просмотр и изменение выводов модуля NRF24
+* **LoRa Pins** — просмотр и изменение выводов модуля LoRa
+* **W5500 Pins** — просмотр и изменение выводов Ethernet-модуля W5500
+* **SD Card Pins** — просмотр и изменение выводов модуля SD-карты
+* **I2C Pins** — просмотр и изменение выводов шины I2C
+* **UART Pins** — просмотр и изменение выводов UART
+* **GPS Pins** — просмотр и изменение выводов GPS-модуля
+* **Serial USB** — переключение на serial через USB
+* **Serial UART** — переключение на serial через UART
+* **Disable DevMode** — выключить режим разработчика и скрыть это меню
 
-### About
+### Об устройстве
 
-Displays information about the device, including:
+Показывает сведения об устройстве, в том числе:
 
-* Firmware Version
-* Memory
-* Network
-* Storage
-* Screen
+* версию прошивки
+* память
+* сеть
+* накопители
+* экран
 * GPIO
-* Battery
+* батарею

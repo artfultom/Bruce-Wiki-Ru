@@ -1,19 +1,19 @@
 # Connect
 
-![Connect Main Menu](connect-main-menu.png)
+![Главное меню Connect](connect-main-menu.png)
 
-Communication between Bruce devices over WiFi.
+Обмен данными между устройствами Bruce по WiFi.
 
 ![Connect](connect.png)
 
-## Send/Receive File
+## Отправка и приём файлов
 
-You can send/receive files between two Bruce devices over WiFi.
+Между двумя устройствами Bruce можно передавать файлы по WiFi.
 
-Put one device into `Receive` mode, then on the other send a file.
+Переведите одно устройство в режим `Receive`, а со второго отправьте файл.
 
-## Send/Receive Command
+## Отправка и приём команд
 
-You can send/receive serial commands between two Bruce devices over WiFi.
+Между двумя устройствами Bruce можно передавать последовательные (serial) команды по WiFi.
 
-Put one device into `Receive` mode, then on the other send a command, more information on serial commands [here](../controlling-device/serial.md).
+Переведите одно устройство в режим `Receive`, а со второго отправьте команду. Подробнее о serial-командах — [здесь](../controlling-device/serial.md).

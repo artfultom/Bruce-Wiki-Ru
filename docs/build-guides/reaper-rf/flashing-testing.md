@@ -1,75 +1,75 @@
-# Flashing and Testing
+# Прошивка и тестирование
 
-Your Reaper RF is now fully assembled and ready for the antennas and firmware.
+Reaper RF полностью собран — осталось поставить антенны и прошить прошивку.
 
-## Install the Antennas
+## Установка антенн
 
-You can now fit the antennas.
+Теперь можно установить антенны.
 
-> **Final check:** Make sure each antenna is connected to the correct SMA connector. The **centre antenna is the Sub-GHz antenna**, while the **two outer antennas are the 2.4 GHz antennas**.
+> **Финальная проверка:** убедитесь, что каждая антенна подключена к правильному SMA-разъёму. **Центральная антенна — Sub-GHz**, а **две внешние — антенны 2,4 ГГц**.
 
-Double-check the connections before powering on the device.
+Проверьте подключения ещё раз перед включением устройства.
 
-![Final](images/51-final.jpg){ width="400" }
+![Итог](images/51-final.jpg){ width="400" }
 
-![Final Full](images/52-final-full.jpg){ width="400" }
+![Итог, полный вид](images/52-final-full.jpg){ width="400" }
 
-## Install the SD Card
+## Установка SD-карты
 
-The SD card can be installed in the slot on the left underneath the screen.
+SD-карта вставляется в слот слева под экраном.
 
-A **32 GB or smaller** SD card is recommended. For the best reliability, use a reputable manufacturer such as SanDisk.
+Рекомендуется карта на **32 ГБ и меньше**. Для максимальной надёжности берите карту известного производителя, например SanDisk.
 
-> **Tip:** If you experience problems with the SD card, try a different card from a reputable manufacturer. Avoid very large-capacity cards.
+> **Совет:** если возникают проблемы с SD-картой, попробуйте другую карту известного производителя. Карты очень большой ёмкости лучше не использовать.
 
-## Flashing the Firmware
+## Прошивка
 
-The Reaper RF may already be pre-flashed with Bruce. However, it is recommended that you flash the latest stable version of the firmware to ensure you have the latest features and bug fixes.
+Возможно, Reaper RF уже пришёл с прошитым Bruce. Тем не менее рекомендуется прошить последнюю стабильную версию прошивки, чтобы получить свежие возможности и исправления ошибок.
 
-1. Go to the [Bruce Flasher](https://bruce.computer/flasher).
-2. Select the latest stable version of Bruce.
-3. Connect the Reaper RF to your computer using a USB-C cable.
-4. While connecting the USB cable, **hold down the centre button** to put the device into flashing mode.
-5. If the device has a battery installed, you may need to press the **reset button** above the screen while continuing to hold the centre button.
-6. Select **Bruce Boards**.
-7. Select **Reaper RF**.
-8. Click **Flash** and follow the on-screen instructions.
+1. Откройте [Bruce Flasher](https://bruce.computer/flasher).
+2. Выберите последнюю стабильную версию Bruce.
+3. Подключите Reaper RF к компьютеру кабелем USB-C.
+4. Во время подключения USB-кабеля **держите нажатой центральную кнопку**, чтобы устройство вошло в режим прошивки.
+5. Если в устройстве стоит аккумулятор, возможно, потребуется нажать **кнопку сброса** над экраном, продолжая удерживать центральную кнопку.
+6. Выберите **Bruce Boards**.
+7. Выберите **Reaper RF**.
+8. Нажмите **Flash** и следуйте инструкциям на экране.
 
-> **Tip:** If the flasher does not detect the Reaper RF, disconnect the USB cable and repeat the process while holding the centre button. If a battery is installed, try pressing the reset button while holding the centre button.
+> **Совет:** если прошивальщик не видит Reaper RF, отключите USB-кабель и повторите процедуру, удерживая центральную кнопку. Если стоит аккумулятор, попробуйте нажать кнопку сброса, удерживая центральную кнопку.
 
-## Testing the Device
+## Проверка устройства
 
-Once the firmware has been flashed, power on the device and perform some basic tests.
+После прошивки включите устройство и проведите несколько базовых проверок.
 
 ### Wi-Fi
 
-Connect the device to your Wi-Fi network and confirm that it can connect successfully.
+Подключите устройство к своей Wi-Fi-сети и убедитесь, что подключение проходит успешно.
 
 ### IR
 
-Use **TV-B-Gone** to test the IR transmitter.
+Проверьте ИК-передатчик с помощью **TV-B-Gone**.
 
-> **Tip:** Point the IR emitter towards a television and try several commands to confirm that the transmitter is working correctly.
+> **Совет:** направьте ИК-излучатель на телевизор и попробуйте несколько команд, чтобы убедиться, что передатчик работает правильно.
 
 ### RF
 
-Use the **Sub-GHz** and **NRF24** features to test the RF modules.
+Проверьте RF-модули с помощью функций **Sub-GHz** и **NRF24**.
 
-Check that the device can transmit and receive as expected.
+Убедитесь, что устройство передаёт и принимает как ожидается.
 
-> **Important:** Make sure the correct antennas are connected before testing the RF functions.
+> **Важно:** перед проверкой RF-функций убедитесь, что подключены правильные антенны.
 
-## Troubleshooting
+## Решение проблем
 
-If you encounter any problems, switch the device off and backtrack through the relevant sections of this guide to check the assembly steps.
+Если что-то не работает, выключите устройство и вернитесь к соответствующим разделам руководства, чтобы проверить шаги сборки.
 
-Pay particular attention to:
+Особое внимание обратите на:
 
-* The antenna connections and antenna positions.
-* The UFL cable routing and connections.
-* The GPS module and antenna.
-* The solder joints connecting the side PCBs.
-* The SD card and its installation.
-* The firmware version.
+* подключение и расположение антенн;
+* прокладку и подключение кабеля UFL;
+* GPS-модуль и его антенну;
+* пайку боковых плат;
+* SD-карту и её установку;
+* версию прошивки.
 
-If you still have problems, please ask for help in the [Bruce Discord](https://discord.gg/WJ9XF9czVT).
+Если проблемы остались, спросите в [Bruce Discord](https://discord.gg/WJ9XF9czVT).

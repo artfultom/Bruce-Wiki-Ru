@@ -1,73 +1,73 @@
-# Documentation
+# Документация
 
-Welcome to the Bruce JavaScript API documentation. This section provides comprehensive documentation for all JavaScript modules available in the Bruce firmware interpreter.
+Добро пожаловать в документацию по JavaScript API Bruce. Здесь описаны все JavaScript-модули, доступные в интерпретаторе прошивки Bruce.
 
-## Overview
+## Обзор
 
-The Bruce firmware includes a powerful JavaScript interpreter built on [MicroQuickJS](https://github.com/bellard/mquickjs){target="_blank" rel="noopener"} that provides access to device hardware and functionality through a rich set of APIs. These APIs allow you to create custom scripts for device interaction, automation, and development.
+В прошивку Bruce встроен мощный интерпретатор JavaScript на основе [MicroQuickJS](https://github.com/bellard/mquickjs){target="_blank" rel="noopener"}, который даёт доступ к аппаратуре и функциям устройства через богатый набор API. С их помощью можно писать собственные скрипты для взаимодействия с устройством, автоматизации и разработки.
 
-It allows you to create apps or even games using JavaScript.
+На JavaScript можно создавать приложения и даже игры.
 
-## Available Modules
+## Доступные модули
 
-The JavaScript API is organized into several modules, each focusing on specific device functionality:
+JavaScript API разделён на несколько модулей, каждый отвечает за свою часть функциональности устройства:
 
-### Core Modules
+### Core-модули
 
-* **[Global](modules/core/globals.md)** - Global utility functions and timers
-* **[Math](modules/core/math.md)** - Extended mathematical functions
-* **[Runtime](modules/core/runtime.md)** - Script execution control
-* **[Console](modules/core/console.md)** - Sending messages to the console/serial output
-* **[Device](modules/core/device.md)** - Device information and system status
-* **[Dialog](modules/core/dialog.md)** - User interface dialogs and prompts
-* **[Display](modules/core/display.md)** - Graphics, text rendering, and display control
-* **[Keyboard](modules/core/keyboard.md)** - On-screen keyboard input
-* **[Notification](modules/core/notification.md)** - Visual notifications and indicators
-* **[Storage](modules/core/storage.md)** - File system operations and data persistence
+* **[Global](modules/core/globals.md)** — глобальные вспомогательные функции и таймеры
+* **[Math](modules/core/math.md)** — расширенные математические функции
+* **[Runtime](modules/core/runtime.md)** — управление выполнением скрипта
+* **[Console](modules/core/console.md)** — вывод сообщений в консоль/serial
+* **[Device](modules/core/device.md)** — информация об устройстве и состоянии системы
+* **[Dialog](modules/core/dialog.md)** — диалоги и запросы к пользователю
+* **[Display](modules/core/display.md)** — графика, вывод текста и управление экраном
+* **[Keyboard](modules/core/keyboard.md)** — ввод с экранной клавиатуры
+* **[Notification](modules/core/notification.md)** — визуальные уведомления и индикация
+* **[Storage](modules/core/storage.md)** — работа с файловой системой и хранение данных
 
-### Hardware Modules
+### Аппаратные модули
 
-* **[Audio](modules/hardware/audio.md)** - Audio playback and sound generation
-* **[BadUSB](modules/hardware/badusb.md)** - USB HID keyboard emulation
-* **[GPIO](modules/hardware/gpio.md)** - General purpose input/output pin control
-* **[I2C](modules/hardware/i2c.md)** - I2C bus communication
-* **[Infrared](modules/hardware/ir.md)** - IR signal transmission and reception
-* **[Microphone](modules/hardware/mic.md)** - Audio recording functionality
-* **[RFID](modules/hardware/rfid.md)** - RFID/NFC tag operations
-* **[Serial](modules/hardware/serial.md)** - Serial communication and console output
-* **[Sub-GHz](modules/hardware/subghz.md)** - Sub-GHz radio frequency operations
-* **[WiFi](modules/hardware/wifi.md)** - WiFi connectivity and HTTP requests
+* **[Audio](modules/hardware/audio.md)** — воспроизведение звука и генерация сигналов
+* **[BadUSB](modules/hardware/badusb.md)** — эмуляция USB HID-клавиатуры
+* **[GPIO](modules/hardware/gpio.md)** — управление выводами общего назначения
+* **[I2C](modules/hardware/i2c.md)** — обмен данными по шине I2C
+* **[Infrared](modules/hardware/ir.md)** — передача и приём ИК-сигналов
+* **[Microphone](modules/hardware/mic.md)** — запись звука с микрофона
+* **[RFID](modules/hardware/rfid.md)** — работа с метками RFID/NFC
+* **[Serial](modules/hardware/serial.md)** — обмен данными по serial и вывод в консоль
+* **[Sub-GHz](modules/hardware/subghz.md)** — работа с радиоэфиром Sub-GHz
+* **[WiFi](modules/hardware/wifi.md)** — подключение к WiFi и HTTP-запросы
 
-## Getting Started
+## С чего начать
 
-1. Scripts are executed through the Bruce firmware's script runner
-2. Most modules are not loaded automatically and will need to be imported using `var moduleName = require("moduleName");`
-3. Functions are called directly on module objects (e.g., `display.drawText(...)`)
-4. Most functions return `undefined` unless explicitly documented otherwise
+1. Скрипты запускаются через раннер скриптов прошивки Bruce
+2. Большинство модулей не загружаются автоматически — их нужно подключать так: `var moduleName = require("moduleName");`
+3. Функции вызываются прямо на объекте модуля (например, `display.drawText(...)`)
+4. Большинство функций возвращают `undefined`, если в документации не указано иное
 
-## Example Usage
+## Пример использования
 
 ```javascript
-// Display hello world
+// Выводим hello world
 var display = require("display");
 display.setTextSize(2);
 display.setTextColor(display.color(255, 255, 255));
 display.drawString("Hello World!", 10, 10);
 
-// Blink LED
+// Мигаем светодиодом
 var notification = require("notification");
 notification.blink(3000);
 
-// Get device info
+// Получаем сведения об устройстве
 var device = require("device");
 const deviceName = device.getName();
 const batteryLevel = device.getBatteryCharge();
 console.log(`Device: ${deviceName}, Battery: ${batteryLevel}%`);
 ```
 
-## Error Handling
+## Обработка ошибок
 
-Most functions will throw JavaScript exceptions on error. Use try-catch blocks for error handling:
+Большинство функций при ошибке бросают JavaScript-исключения. Для обработки используйте блоки try-catch:
 
 ```javascript
 var storage = require("storage");
@@ -79,9 +79,9 @@ try {
 }
 ```
 
-## Performance Considerations
+## Производительность
 
-* The JavaScript interpreter runs on an embedded system with limited resources
-* Avoid excessive memory allocation in loops
-* Use `gc()` to trigger garbage collection when needed
-* Prefer native functions over JavaScript implementations for performance-critical code
+* Интерпретатор JavaScript работает на встраиваемой системе с ограниченными ресурсами
+* Не выделяйте память в циклах без необходимости
+* Вызывайте `gc()`, чтобы запустить сборку мусора
+* В критичных по скорости участках предпочитайте встроенные функции собственным реализациям на JavaScript

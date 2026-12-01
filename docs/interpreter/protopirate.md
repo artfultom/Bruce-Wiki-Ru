@@ -1,132 +1,133 @@
-# ProtoPirate implementation and API
+# Реализация и API ProtoPirate
 
-This documents [firmware PR #2979](https://github.com/BruceDevices/firmware/pull/2979), not a released feature. For installation and use, see [ProtoPirate](../features/protopirate.md).
+Здесь описано [PR прошивки #2979](https://github.com/BruceDevices/firmware/pull/2979), а не уже выпущенная функция. Установка и использование — в разделе [ProtoPirate](../features/protopirate.md).
 
-The PR consolidates #2961 and its #2962 main backport, then adds the ProtoPirate
-4.0 app and RX1 corrections, followed by native RF menu/shared-protocol integration. The starting commit is current upstream
-`dev`, `dc089b920aab214c32fba89ad863a45c821a1627`, not either older PR head.
-The latest dev board, platform, pins and shared-bus implementation are retained.
+PR объединяет #2961 и его основной бэкпорт #2962, затем добавляет приложение ProtoPirate
+4.0 и исправления RX1, а вслед за ними — нативное меню RF и интеграцию общего протокольного слоя.
+Стартовый коммит — актуальный апстрим `dev`, `dc089b920aab214c32fba89ad863a45c821a1627`, а не голова
+ни одного из прежних PR. Сохранены последние реализации платы, платформы, распиновки и общей шины из dev.
 
-## Shared RF integration
+## Интеграция с общим RF-слоем
 
-The full build exposes **RF → ProtoPirate** without requiring JS. `rf_protopirate.cpp` uses native `loopOptions`, `ScrollableTextArea` and filesystem helpers. It includes live reception, profile/frequency settings, file decoding, bounded history, timing analysis, save, RAW replay, encoder preview and explicit transmission.
+В полной сборке **RF → ProtoPirate** доступен без JS. `rf_protopirate.cpp` использует нативные `loopOptions`, `ScrollableTextArea` и файловые помощники. Он включает приём в реальном времени, настройку профиля и частоты, декодирование файлов, ограниченную историю, анализ таймингов, сохранение, воспроизведение RAW, предпросмотр энкодера и явную передачу.
 
-`rf_protocol_engine.*` is the single dispatch/serialization service used by RF Scan/copy, native file send/load, the native app and `protopirate_js.cpp`. The 92-entry catalogue combines 66 beta entries and 26 vendor entries without copying protocol implementations. `rf_codec.*` extracts the existing pure beta codec functions from hardware-bound RMT sources, preserving their implementations. The upstream ProtoPirate C sources remain in `lib/ProtoPirate` for pinned imports and attribution.
+`rf_protocol_engine.*` — единая служба диспетчеризации и сериализации для RF Scan/copy, нативной отправки и загрузки файлов, нативного приложения и `protopirate_js.cpp`. Каталог из 92 записей объединяет 66 beta-записей и 26 записей вендора, не копируя реализации протоколов. `rf_codec.*` выносит существующие «чистые» функции beta-кодеков из исходников, привязанных к аппаратному RMT, сохраняя их реализацию. Исходники ProtoPirate на C остаются в `lib/ProtoPirate` — для закреплённых импортов и указания авторства.
 
-Extended vehicle records retain their complete serialized `.sub` and display text in `RfCodes`, avoiding the legacy 64-bit Key / 16-bit Counter limits. Native callbacks receive all existing fields, including Serial for CAME_Twee. The ten existing stub encoder callbacks are registered as receive-only. Native frames return `fieldEditing:false`: changing their decoded Button/Counter alone would not regenerate the Key. The established KeeLoq counter flow is retained. Supported vendor encoders retain their field-editing behavior.
+Расширенные записи автомобилей хранят полностью сериализованный `.sub` и текст для экрана в `RfCodes`, обходя прежние ограничения (64-битный Key / 16-битный Counter). Нативные колбэки получают все существующие поля, включая Serial для CAME_Twee. Десять существующих заглушек-энкодеров зарегистрированы как «только приём». Нативные кадры возвращают `fieldEditing:false`: изменение только декодированных Button/Counter не пересоберёт Key. Привычный сценарий счётчика KeeLoq сохранён. Поддерживаемые вендорские энкодеры по-прежнему позволяют редактировать поля.
 
-Full PSRAM builds capture up to 8192 RMT symbols in native Scan/copy too; retained capture payloads are bounded to 200 kB. LITE retains beta-only dispatch and its smaller Scan/copy capture buffer. Protocol lookup, decode and encode do not transmit. `rf_protocol_radio.cpp` provides the shared checked RAW transmit boundary and propagates actual success/failure.
+Полные сборки с PSRAM захватывают до 8192 символов RMT и в нативном Scan/copy; сохраняемые данные захвата ограничены 200 кБ. В LITE остаются только beta-диспетчеризация и меньший буфер захвата Scan/copy. Поиск протокола, декодирование и кодирование ничего не передают. `rf_protocol_radio.cpp` задаёт общую проверяемую границу RAW-передачи и возвращает фактический результат — успех или ошибку.
 
-The integration passed 55 ASan/UBSan API checks (92 unique entries; ten protocol round trips; Chrysler 80-bit save preservation; malformed input rejection), native frontend host compilation/send/cancel/history flows, and the existing 12 JS UI scenarios. Full firmware and physical verification are reported separately; old binary measurements do not describe this integration.
+Интеграция прошла 55 проверок API под ASan/UBSan (92 уникальные записи; десять круговых проходов протоколов; сохранение 80-битных записей Chrysler; отбраковка некорректного ввода), нативную компиляцию фронтенда и сценарии отправки, отмены и истории, а также существующие 12 сценариев JS-интерфейса. Полная сборка прошивки и проверка на железе описаны отдельно; старые измерения бинарников к этой интеграции не относятся.
 
-## Change map
+## Карта изменений
 
-| Area / files | Problem and resulting behavior |
+| Область / файлы | Проблема и итоговое поведение |
 | --- | --- |
-| `src/modules/rf/rf_utils.*` | Include the antenna-switch block for `T_EMBED_1101` as well as legacy `T_EMBED`; retain the existing CS guard and 315/433/868/915 MHz routing. Preserve an already initialized radio when setting up RX; return allocation failure instead of aborting. |
-| `src/modules/rf/protocols/rf_decoder.*` | RX sessions accept a bounded capture size. JS RAW requests 8192 RMT symbols (up to 16384 durations); normal RX remains 256 symbols. Preserve full-buffer reporting, cleanup and the existing M5 GPIO receiver behavior. |
-| `src/modules/rf/rf_scan.*`, `rf_raw_capture.h` | Apply and verify named CC1101 receive presets after initialization. Preserve signed durations without repeat normalization, split RAW lines at 512 values, report preset/register/full-buffer metadata, poll promptly, use wrap-safe timeouts and preserve Back for JS. |
-| `src/modules/rf/protocols/rf_encoder.cpp` | Derive the RMT wait from the complete waveform duration plus margin instead of cutting long transmissions off at two seconds. Bound the wait to 60 seconds. |
-| `src/modules/rfid/emv_protocol.*` | Portable bounded BER-TLV/APDU parser; discover variable-length AIDs and priorities, build dynamic PDOL, handle GPO 80/77, traverse AFL ranges, decode PAN/track-2 with padding, and handle SW61/SW6C with bounded retries. Optional cardholder/date fields do not prevent a successful read. |
-| `src/modules/rfid/emv_reader.*` | Integrate the parser with PN532 I2C/SPI. Validate normal/extended frames, lengths and checksums; use the actual ISO14443-4 target; avoid response-length truncation and fragmented I2C status handling. Add bounded cancellation, ACK abort, field shutdown, adapter cleanup, scrollable results and explicit saves. Do not automatically print card details to Serial. |
-| `lib/ProtoPirate/` | Pinned original protocol sources, compatibility layer, registry, scoped memory cleanup and JSON API. 26 decoder modules and 23 encoders; original licenses, file hashes and a reproducible local patch are included. |
-| `src/modules/bjs_interpreter/protopirate_js.cpp`, `subghz_js.*` | Add the protocol API and complete-stream RMT transmit bridge. Validate frequency/preset, duration counts, ranges and duplicate fields; return actual TX status and release the radio. Existing raw-pulse TX APIs remain available. |
-| `mqjs_stdlib.c`, `mqjs_stdlib.h`, `lib/mquickjs_headers/mqjs_stdlib.build.sha256` | Register new JS functions and regenerate the matching interpreter table/hash. Generated-header index changes account for much of that diff. |
-| `sd_files/ProtoPirate.js` | ES5 frontend using native `menu.show`, `dialog.viewText`, `dialog.createTextViewer`, messages and `dialog.pickFile` for live receive, RAW/key-file decoding, history, SD browsing/save, timing analysis, original RAW replay and emulation with button/counter editing. Emulation is available by default; transmitting is explicit and confirmation defaults to Cancel. |
-| `storage_js.cpp` | Validate arguments, accept string/typed-array data, retain bytes across path-conversion allocations/GC, and return write/flush failure rather than unconditional success. |
-| `interpreter.cpp` | Restore navigation footer labels after clearing a touch display for the script. |
-| `patch.py` | Resolve installed unified or legacy ESP32 objcopy tools and verify patch success before moving the original archive. Bound external minifier requests and fall back to original functional assets; `BRUCE_OFFLINE_WEB_ASSETS=1` allows local gzip without that service. |
-| `tools/import_protopirate.py`, `THIRD_PARTY.md`, vendor manifests/licenses | Pinned imports and reproducible attribution remain with the source. Firmware `tests/` and `docs/` additions are removed on review; usage/API/provenance documentation belongs in this Wiki. |
-| `src/modules/bjs_interpreter/menu_js.cpp` | Pass interpreter context into `loopOptions` so `menu.show` remains interactive while JS runs, instead of returning the first option immediately. |
+| `src/modules/rf/rf_utils.*` | Блок переключения антенны теперь включается и для `T_EMBED_1101`, и для старого `T_EMBED`; существующая защита CS и маршрутизация 315/433/868/915 МГц сохранены. При настройке RX уже инициализированное радио не трогается; при нехватке памяти возвращается ошибка вместо аварийного завершения. |
+| `src/modules/rf/protocols/rf_decoder.*` | Сессии приёма принимают ограниченный размер захвата. JS RAW запрашивает 8192 символа RMT (до 16384 длительностей); обычный RX по-прежнему 256 символов. Сохранены отчёт о полном буфере, очистка и прежнее поведение приёмника на GPIO у M5. |
+| `src/modules/rf/rf_scan.*`, `rf_raw_capture.h` | Именованные предустановки приёма CC1101 применяются и проверяются после инициализации. Знаковые длительности сохраняются без нормализации повторов, строки RAW разделяются по 512 значений, выводятся метаданные предустановки, регистров и полного буфера, опрос идёт своевременно, таймауты безопасны при переполнении счётчика, а кнопка Back доступна из JS. |
+| `src/modules/rf/protocols/rf_encoder.cpp` | Ожидание RMT рассчитывается по полной длительности сигнала плюс запас, а не обрывает долгие передачи на двух секундах. Ожидание ограничено 60 секундами. |
+| `src/modules/rfid/emv_protocol.*` | Переносимый парсер BER-TLV/APDU с ограничениями; находит AID и приоритеты переменной длины, строит динамический PDOL, обрабатывает GPO 80/77, проходит диапазоны AFL, декодирует PAN/track-2 с паддингом и обрабатывает SW61/SW6C с ограниченным числом повторов. Необязательные поля имени держателя и даты не мешают успешному чтению. |
+| `src/modules/rfid/emv_reader.*` | Парсер связан с PN532 по I2C/SPI. Проверяются обычные и расширенные кадры, длины и контрольные суммы; используется фактическая цель ISO14443-4; исключены обрезка длины ответа и неверная обработка фрагментированных статусов I2C. Добавлены ограниченная отмена, прерывание по ACK, отключение поля, очистка адаптера, прокручиваемые результаты и явное сохранение. Данные карты не выводятся в Serial автоматически. |
+| `lib/ProtoPirate/` | Закреплённые исходники протоколов, слой совместимости, реестр, scoped-очистка памяти и JSON API. 26 модулей-декодеров и 23 энкодера; приложены оригинальные лицензии, хеши файлов и воспроизводимый локальный патч. |
+| `src/modules/bjs_interpreter/protopirate_js.cpp`, `subghz_js.*` | Добавлены протокольный API и мост передачи полного потока через RMT. Проверяются частота и предустановка, число длительностей, диапазоны и дублирующиеся поля; возвращается фактический статус TX, а радио освобождается. Прежние API передачи сырых импульсов остаются доступны. |
+| `mqjs_stdlib.c`, `mqjs_stdlib.h`, `lib/mquickjs_headers/mqjs_stdlib.build.sha256` | Зарегистрированы новые JS-функции и пересобраны соответствующая таблица интерпретатора и хеш. Изменения индексов в сгенерированных заголовках составляют заметную часть диффа. |
+| `sd_files/ProtoPirate.js` | Фронтенд на ES5 с нативными `menu.show`, `dialog.viewText`, `dialog.createTextViewer`, сообщениями и `dialog.pickFile` — для приёма в реальном времени, декодирования RAW и файлов с ключами, истории, просмотра и сохранения на SD, анализа таймингов, воспроизведения исходного RAW и эмуляции с редактированием button/counter. Эмуляция доступна по умолчанию; передача выполняется только явно, а в подтверждении по умолчанию стоит «Отмена». |
+| `storage_js.cpp` | Проверяются аргументы, принимаются строки и типизированные массивы, байты сохраняются между выделениями памяти под преобразование путей и GC, а ошибки записи и сброса возвращаются вместо безусловного успеха. |
+| `interpreter.cpp` | После очистки сенсорного экрана для скрипта восстанавливаются подписи навигации в нижней части экрана. |
+| `patch.py` | Находятся установленные unified- или legacy-инструменты objcopy для ESP32, а успех патча проверяется до перемещения оригинального архива. Запросы к внешнему минификатору ограничены, при неудаче используются оригинальные рабочие ассеты; `BRUCE_OFFLINE_WEB_ASSETS=1` позволяет сжимать локально без этого сервиса. |
+| `tools/import_protopirate.py`, `THIRD_PARTY.md`, манифесты и лицензии вендора | Закреплённые импорты и воспроизводимое указание авторства остаются вместе с исходниками. Добавления в `tests/` и `docs/` прошивки при ревью удалены; документация по использованию, API и происхождению кода должна быть в этой Wiki. |
+| `src/modules/bjs_interpreter/menu_js.cpp` | Контекст интерпретатора передаётся в `loopOptions`, поэтому `menu.show` остаётся интерактивным, пока работает JS, и не возвращает первый пункт сразу. |
 
-## Protocol and RX1 corrections
+## Исправления протоколов и RX1
 
-Kia V1/V2 now emit their leading Manchester bit and count the seeded decoder bit
-correctly. Kia V1 retains the full 57-bit key. Direct field handling supports the
-full serial range, validates button/counter bounds and updates saved Key/CRC/
-RawCnt fields consistently. Ford V0 starts Manchester encoding in the proper
-state, reserves the needed upload capacity, validates its header/button/counter
-fields and saves the rebuilt key. Subaru's signed-shift undefined behavior is
-removed. These changes are isolated in `lib/ProtoPirate/bruce-protocol-fixes.patch`.
+Kia V1/V2 теперь выдают свой ведущий манчестерский бит и правильно считают бит засеянного
+декодера. Kia V1 сохраняет полный 57-битный ключ. Прямая работа с полями поддерживает
+полный диапазон serial, проверяет границы button/counter и согласованно обновляет сохранённые
+поля Key/CRC/RawCnt. Ford V0 начинает манчестерское кодирование в правильном
+состоянии, резервирует нужный объём буфера загрузки, проверяет поля заголовка/button/counter
+и сохраняет пересобранный ключ. У Subaru убрано неопределённое поведение
+при сдвиге знаковых значений. Все эти изменения изолированы в `lib/ProtoPirate/bruce-protocol-fixes.patch`.
 
-RX1 fixes the one-second capture timeout and the blocking result menu opened by
-the first unmatched/noise capture. A synthetic three-repeat Chrysler waveform
-lasts 2686.8 ms, before RMT's 30 ms idle completion. Auto profiles now dwell for
-12 seconds by elapsed time; locked profiles use 30-second reads. Noise does not
-advance the profile. Back stops receiving and keeps the last unmatched RAW in
-History. **Receive matching signal** loads the file's frequency/preset, disables
-hopping and begins receiving. Auto scanning is sequential and can still miss a
-signal on another profile or across a timeout boundary.
+RX1 исправляет секундный таймаут захвата и блокирующее меню результата, которое открывалось
+после первого же несовпавшего или шумового захвата. Синтетический Chrysler с тремя повторами
+длится 2686,8 мс — до завершения по простою RMT в 30 мс. Автопрофили теперь выдерживают
+12 секунд по прошедшему времени; на зафиксированных профилях чтение идёт по 30 секунд. Шум
+не переключает профиль. Back останавливает приём и сохраняет последний несовпавший RAW
+в истории. **Receive matching signal** загружает частоту и предустановку из файла, отключает
+перебор и запускает приём. Автосканирование идёт последовательно и всё ещё может пропустить
+сигнал на другом профиле или на границе таймаута.
 
-## JavaScript contract and limits
+## Контракт JavaScript API и ограничения
 
-All protocol functions are on `require('subghz')`. `protoInfo`, `protoDecode` and
-`protoEncode` return JSON strings; the frontend parses and checks `ok`. Errors
-have `ok:false` and `error`. `protoTransmit` returns a boolean.
+Все протокольные функции доступны через `require('subghz')`. `protoInfo`, `protoDecode` и
+`protoEncode` возвращают JSON-строки; фронтенд разбирает их и проверяет `ok`. У ошибок
+есть `ok:false` и `error`. `protoTransmit` возвращает boolean.
 
-| Function | Contract |
+| Функция | Контракт |
 | --- | --- |
-| `readRaw(timeoutSeconds=10, rxPreset='')` | Existing one-argument callers retain their default profile. Timeout is 1-60 seconds. Named presets require CC1101. Returns a RAW `.sub` string or an empty string. |
-| `protoInfo()` | API version 1, pinned upstream revision, development status, emulation enabled, keystore availability and per-protocol encoder availability. |
-| `protoDecode(subText)` | RAW pulse decoding or deserialization of an existing decoded key file. Returns frames with protocol, text, data, encoder, validation and optional fieldEditing, plus result-limit/serialization status. Loading a key file does not verify an over-air waveform. |
-| `protoEncode(decodedSubText)` | Generates bounded RAW and updated decoded fields without touching the radio. The frontend advances the counter for an explicit send; preview/cancel do not commit it. |
-| `protoTransmit(rawSubText)` | One complete RMT transaction across all RAW lines. Rejects full-buffer captures, unsupported presets, invalid frequencies and malformed/oversized timings. |
+| `readRaw(timeoutSeconds=10, rxPreset='')` | Вызовы с одним аргументом сохраняют профиль по умолчанию. Таймаут — от 1 до 60 секунд. Именованные предустановки требуют CC1101. Возвращает RAW-строку `.sub` или пустую строку. |
+| `protoInfo()` | Версия API 1, закреплённая ревизия апстрима, статус разработки, включённая эмуляция, доступность хранилища ключей и наличие энкодера для каждого протокола. |
+| `protoDecode(subText)` | Декодирование RAW-импульсов или десериализация существующего файла с декодированным ключом. Возвращает кадры с протоколом, текстом, данными, энкодером, результатом проверки и необязательным fieldEditing, а также статус лимита результатов и сериализации. Загрузка файла с ключом не проверяет реальную форму сигнала в эфире. |
+| `protoEncode(decodedSubText)` | Генерирует ограниченный RAW и обновлённые декодированные поля, не обращаясь к радио. Фронтенд увеличивает счётчик только при явной отправке; предпросмотр и отмена его не фиксируют. |
+| `protoTransmit(rawSubText)` | Одна полная транзакция RMT по всем строкам RAW. Отклоняет захваты с полным буфером, неподдерживаемые предустановки, недопустимые частоты и некорректные либо слишком длинные тайминги. |
 
-Decode input is limited to 256 KiB, encode input to 16 KiB, durations to 16384,
-each duration to 1,000,000 us and encoded/transmitted total time to 10 seconds.
-At most 16 unique decoded records are returned. Native protocol allocations are
-bounded to 512 active allocations / 1 MiB with C-only error unwinding and cleanup.
-The vendor scoped allocator and upload buffer are **not reentrant**. The shared service uses an atomic guard: a concurrent vendor call fails with a busy error instead of entering the allocator twice. RF hardware remains owned by the active UI operation. Reported
-validation can be `not-verified`; an encoder module is not proof of integrity or
-acceptance by a real receiver.
+Вход декодера ограничен 256 КиБ, вход энкодера — 16 КиБ, число длительностей — 16384,
+каждая длительность — 1 000 000 мкс, а общее время кодирования и передачи — 10 секундами.
+Возвращается не более 16 уникальных декодированных записей. Нативные выделения памяти под протоколы
+ограничены 512 активными выделениями / 1 МиБ, с C-размоткой ошибок и очисткой.
+Вендорский scoped-аллокатор и буфер загрузки **не реентерабельны**. Общая служба использует атомарную защиту: параллельный вызов вендорского кода завершается ошибкой «busy», а не входит в аллокатор дважды. Аппаратный RF принадлежит активной операции интерфейса. Сообщаемый
+результат проверки может быть `not-verified`; наличие модуля-энкодера не доказывает целостность
+или то, что реальный приёмник примет сигнал.
 
-The app offers AM650/AM270 and FM476/FM238 live profiles. Older Bruce firmware
-without these native functions must be upgraded with the app; the app displays
-a compatibility error. The native RF integration requires rebuilding the firmware; copying a JS file cannot add the RF menu entry. Native JS bindings retain the existing
-`LITE_VERSION` / `DISABLE_INTERPRETER` build guards.
+Приложение предлагает живые профили AM650/AM270 и FM476/FM238. Более старую прошивку Bruce
+без этих нативных функций нужно обновить вместе с приложением; иначе приложение покажет
+ошибку совместимости. Нативная интеграция RF требует пересборки прошивки; копирование JS-файла
+не добавит пункт RF в меню. Нативные JS-привязки сохраняют прежние
+сборочные ограничения `LITE_VERSION` / `DISABLE_INTERPRETER`.
 
-## Native UI review revision
+## Ревизия ревью нативного интерфейса
 
-The custom drawing, scrolling and navigation loops have been removed from the JS frontend. Native menus start at index zero, so the frontend rotates the requested default to the first position and maps the result back. Cancel remains the default for replay/emulation confirmations; preview and cancel do not commit counter changes. Native file selection checks file size before `storage.read`. Receive status uses a nonblocking native TextViewer that is closed after drawing.
+Собственные циклы отрисовки, прокрутки и навигации из JS-фронтенда удалены. Нативные меню начинаются с нулевого индекса, поэтому фронтенд переносит запрошенный пункт по умолчанию на первую позицию и сопоставляет результат обратно. Отмена остаётся действием по умолчанию в подтверждениях воспроизведения и эмуляции; предпросмотр и отмена не фиксируют изменения счётчика. Нативный выбор файлов проверяет размер файла до `storage.read`. Для статуса приёма используется неблокирующий нативный TextViewer, который закрывается после отрисовки.
 
-Twelve host-mocked UI scenarios passed: exit, picker cancel, oversized file rejection, default cancel, Back cancel, preview, explicit send, noise retry, profile scanning, file-matched receive, unknown-history save and missing-firmware handling. The unchanged engine also passed 38 Chrysler decode calls under ASan/UBSan. These checks do not establish physical RF, display or peripheral behavior. These review-stage results precede the integration build recorded below; physical native UI validation remains outstanding.
+Двенадцать сценариев интерфейса, замоканных на хосте, прошли: выход, отмена в выборе файла, отбраковка слишком большого файла, отмена по умолчанию, отмена по Back, предпросмотр, явная отправка, повтор после шума, сканирование профилей, приём по совпадению с файлом, сохранение неизвестной истории и обработка отсутствующей прошивки. Неизменённый движок также прошёл 38 вызовов декодирования Chrysler под ASan/UBSan. Эти проверки не подтверждают поведение реального RF, экрана или периферии. Результаты относятся к этапу ревью и предшествуют сборке интеграции, описанной ниже; проверка нативного интерфейса на железе ещё не выполнена.
 
-## Evidence and outstanding work
+## Доказательства и что ещё предстоит
 
-### Native RF integration build
+### Сборка интеграции нативного RF
 
-The full `lilygo-t-embed-cc1101` build at firmware commit `890fe5b7d646add2855d386b4e6e09a1b01af6da` succeeded. Application image: **4,467,952 / 4,653,056 bytes** (185,104 bytes free); static RAM: 127,160 bytes. Merged image: 4,533,488 bytes, flash address `0x0`, ESP32-S3 / 16 MB flash. Esptool validated the bootloader/application checksums and hashes; the merged bootloader, partition table and application bytes match their build outputs. Native RF ProtoPirate, the shared protocol service, NRF24 and EMV symbols are present.
+Полная сборка `lilygo-t-embed-cc1101` на коммите прошивки `890fe5b7d646add2855d386b4e6e09a1b01af6da` прошла успешно. Образ приложения: **4 467 952 / 4 653 056 байт** (185 104 байта свободно); статическая RAM: 127 160 байт. Объединённый образ: 4 533 488 байт, адрес во flash `0x0`, ESP32-S3 / 16 МБ flash. Esptool проверил контрольные суммы и хеши загрузчика и приложения; байты объединённых загрузчика, таблицы разделов и приложения совпадают с результатами сборки. Символы нативного RF ProtoPirate, общей протокольной службы, NRF24 и EMV присутствуют.
 
-Merged-image SHA-256: `1412c88b5c8b82429ea858581950fcf1736d702ca79734285e0d653dac6126b4`.
+SHA-256 объединённого образа: `1412c88b5c8b82429ea858581950fcf1736d702ca79734285e0d653dac6126b4`.
 
-Build tools: PlatformIO 6.2.0, pioarduino 55.3.39, Arduino 3.3.9, framework libraries 5.5.4+sha.735507283d; official PyPI SCons 4.11.1 and offline web assets were used locally without firmware source changes. The new native frontend also passed confirmed-send/cancel/history-save checks for both a beta protocol and Chrysler, including counter persistence only after successful send. Physical RF/NRF/EMV regression checks remain pending for this image. Existing audio-library compiler warnings remain.
+Инструменты сборки: PlatformIO 6.2.0, pioarduino 55.3.39, Arduino 3.3.9, библиотеки фреймворка 5.5.4+sha.735507283d; локально использовались официальные PyPI SCons 4.11.1 и офлайн-ассеты веб-интерфейса, без изменений исходников прошивки. Новый нативный фронтенд также прошёл проверки подтверждённой отправки, отмены и сохранения истории — и для beta-протокола, и для Chrysler, включая сохранение счётчика только после успешной отправки. Проверки регрессии на реальном RF/NRF/EMV для этого образа пока не выполнены. Прежние предупреждения компилятора из аудио-библиотеки остаются.
 
 
-- Before the native UI review revision, the full T-Embed CC1101 non-LITE build succeeded. Application: 4,431,040 bytes in a
-  4,653,056-byte partition; merged image: 4,496,576 bytes; static RAM: 127,168 bytes.
-  Image hash, offsets and required ProtoPirate/NRF/EMV symbols were checked.
-- Six synthetic protocol loopbacks pass. Kia V1/V2 and Ford V0 pass 600
-  boundary/random/edit/save/reload cycles (1806 API calls in one process).
-- Chrysler passes 38 native decode calls including paired frames, multiline RAW,
-  leading noise, 32 jitter cases and rejection of truncated/invalid frames.
-- RF tests cover five board/module configurations, RAW preset/timing preservation,
-  buffer metadata, timeout reproduction and prompt Back. EMV tests include 5000
-  malformed inputs and synthetic APDU/PN532 exchanges under ASan/UBSan.
-- Frontend tests cover four receive flows, save/reload metadata, counter editing,
-  default emulation, cancel/explicit TX and firmware compatibility. The complete
-  noise-to-Chrysler UI flow runs in actual MQuickJS 0.0.6 with a 512000-byte limit.
-- On 2026-10-15 the reporter confirmed Bruce transmission was received on their
-  Flipper running original ProtoPirate. RF antenna improvement was also previously
-  reporter-confirmed. This is evidence for the tested signal, not all protocols.
+- До ревизии ревью нативного интерфейса полная сборка T-Embed CC1101 без LITE проходила успешно. Приложение: 4 431 040 байт в разделе
+  4 653 056 байт; объединённый образ: 4 496 576 байт; статическая RAM: 127 168 байт.
+  Хеш образа, смещения и нужные символы ProtoPirate/NRF/EMV проверены.
+- Шесть синтетических круговых проходов протоколов проходят. Kia V1/V2 и Ford V0 проходят
+  600 циклов граничных значений, случайных данных, редактирования, сохранения и перезагрузки (1806 вызовов API в одном процессе).
+- Chrysler проходит 38 вызовов нативного декодирования, включая парные кадры, многострочный RAW,
+  ведущий шум, 32 случая джиттера и отбраковку усечённых и некорректных кадров.
+- Тесты RF покрывают пять конфигураций плат и модулей, сохранение предустановки и таймингов RAW,
+  метаданные буфера, воспроизведение таймаута и оперативный Back. Тесты EMV включают 5000
+  некорректных входных данных и синтетические обмены APDU/PN532 под ASan/UBSan.
+- Тесты фронтенда покрывают четыре сценария приёма, метаданные сохранения и перезагрузки, редактирование счётчика,
+  эмуляцию по умолчанию, отмену и явную отправку, а также совместимость прошивки. Полный
+  сценарий интерфейса «шум → Chrysler» выполняется в реальном MQuickJS 0.0.6 с лимитом 512000 байт.
+- 2026-10-15 автор отчёта подтвердил, что передачу из этой сборки Bruce принял его
+  Flipper с оригинальным ProtoPirate. Улучшение RF-антенны также ранее подтверждалось
+  автором отчёта. Это доказательство для проверенного сигнала, а не для всех протоколов.
 
-NRF24 implementation and board/shared-SPI defaults are inherited from this dev
-baseline. NRF24 physical switching/communication, final EMV card/bus checks and
-the full board matrix have not been independently verified here. Host tests do
-not replace physical RF or card tests. Upstream build warnings remain, including
-audio decoder bounds warnings; this PR does not claim they were fixed.
+Реализация NRF24 и значения по умолчанию для плат и общей SPI унаследованы из этой
+базовой линии dev. Физическое переключение и обмен по NRF24, финальные проверки карт и шины EMV и
+полная матрица плат здесь независимо не проверялись. Хостовые тесты
+не заменяют проверку реального RF или карт. Предупреждения сборки апстрима остаются, включая
+предупреждения о границах аудиодекодера; этот PR не утверждает, что они исправлены.
 
-Full Flipper parity is not claimed: encrypted device keystores, custom F4/Honda
-profiles, brute-force recovery, model database and remote analyzer are not ported.
-Fiat V2, Ford V3 and Scher-Khan have no encoder in the pinned upstream source.
-See the [user guide](../features/protopirate.md) for archived reproduction commands and the [build dependency manifest](protopirate-build-dependencies.json) for the original compiled dependencies. No firmware binaries or machine-specific
-PlatformIO paths are committed.
+Полное соответствие Flipper не заявляется: зашифрованные хранилища ключей устройств, пользовательские профили
+F4/Honda, восстановление перебором, база моделей и удалённый анализатор не портированы.
+У Fiat V2, Ford V3 и Scher-Khan нет энкодера в закреплённых исходниках апстрима.
+Команды воспроизведения из архива смотрите в [руководстве пользователя](../features/protopirate.md), а исходные скомпилированные зависимости — в [манифесте зависимостей сборки](protopirate-build-dependencies.json). Бинарники прошивки и машинно-зависимые
+пути PlatformIO в репозиторий не добавлялись.

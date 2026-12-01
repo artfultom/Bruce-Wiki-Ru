@@ -1,19 +1,19 @@
 # Headless Mode
 
-Headless mode can be used to use a device without a screen and buttons.
+Режим headless позволяет пользоваться устройством без экрана и кнопок.
 
 
-## Setup Headless Mode
+## Настройка headless-режима
 
-* Connect over serial to the device more information [here](serial.md#how-to-send-commands)
-* Connect to WiFi by sending command `wifi add NetworkName Password`
-* Launch the WebUI by sending command `webui`
+* Подключитесь к устройству по serial — подробнее [здесь](serial.md#как-отправлять-команды)
+* Подключитесь к WiFi, отправив команду `wifi add NetworkName Password`
+* Запустите WebUI, отправив команду `webui`
 
-If you type `info` then it will show you the IP address the device has been assigned. This IP address can be used in a web browser to connect to the [WebUI](webui.md).
+Если отправить `info`, устройство покажет выданный ему IP-адрес. Этот адрес можно открыть в браузере, чтобы попасть в [WebUI](webui.md).
 
-Other serial commands are documented [here](serial.md#reference)
+Другие serial-команды описаны [здесь](serial.md#справочник-команд)
 
-You might then want to use the [WebUI Navigator](webui.md#navigator) to enable:
+Дальше, возможно, стоит воспользоваться [навигатором WebUI](webui.md#навигатор), чтобы включить:
 
-* **WiFi at Startup** - Config -> Startup WiFi
-* **WebUI at Startup** - Config -> Startup App -> WebUI
+* **WiFi при запуске** — Config -> Startup WiFi
+* **WebUI при запуске** — Config -> Startup App -> WebUI

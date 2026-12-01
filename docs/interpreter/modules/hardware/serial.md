@@ -2,19 +2,19 @@
 
 The Serial module provides serial communication functionality for console output and command execution.
 
-## Output Functions
+## Функции вывода
 
 ### `serial.print(...args)`
 
 Prints values to serial output without a newline.
 
-**Parameters:**
+**Параметры:**
 
 - `...args` (any): Multiple arguments of any type (separated by spaces)
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Supported Types:**
+**Поддерживаемые типы:**
 
 - `undefined` → "undefined"
 - `null` → "null"
@@ -22,7 +22,7 @@ Prints values to serial output without a newline.
 - `boolean` → "true" or "false"
 - `string` → direct output
 
-**Example:**
+**Пример:**
 
 ```javascript
 var serial = require("serial");
@@ -41,15 +41,15 @@ serial.print("Values:", 1, 2, 3, true);
 
 Prints values to serial output with a newline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description                                          |
+| Параметр | Тип | Описание |
 | --------- | ------ | ---------------------------------------------------- |
 | `...args` | `any`  | Multiple arguments of any type (separated by spaces) |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var serial = require("serial");
@@ -66,29 +66,29 @@ serial.println("Sensor data:", temp, humidity, pressure);
 
 Alias for `serial.print()` - writes data without newline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description        |
+| Параметр | Тип | Описание |
 | --------- | ------ | ------------------ |
 | `...args` | `any`  | Arguments to write |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-## Input Functions
+## Функции ввода
 
 ### `serial.readln(timeout)`
 
 Reads a line from serial input with timeout.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                     | Description                |
+| Параметр | Тип | Описание |
 | --------- | ------------------------ | -------------------------- |
 | `timeout` | `number, default: 10000` | Timeout in milliseconds    |
 
-**Returns:** `string` - Read line (without newline), or empty string on timeout
+**Возвращает:** `string` - Read line (without newline), or empty string on timeout
 
-**Example:**
+**Пример:**
 
 ```javascript
 var serial = require("serial");
@@ -103,21 +103,21 @@ if (name) {
 }
 ```
 
-## Command Execution
+## Выполнение команд
 
 ### `serial.cmd(command)`
 
 Executes a serial CLI command.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------- |
 | `command` | `string` | CLI command to execute     |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var serial = require("serial");
@@ -135,7 +135,7 @@ if (serial.cmd("rfid read")) {
 }
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 // Serial Logger
@@ -494,9 +494,9 @@ function practicalExamples() {
 }
 ```
 
-## Output Formatting
+## Форматирование вывода
 
-### ANSI Escape Codes
+### ANSI-escape-последовательности
 
 ```javascript
 // Colors
@@ -515,7 +515,7 @@ serial.print("\x1b[H");         // Home cursor
 serial.print("\x1b[10;5H");     // Move cursor to row 10, col 5
 ```
 
-### Data Tables
+### Таблицы данных
 
 ```javascript
 var serial = require("serial");

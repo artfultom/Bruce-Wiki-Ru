@@ -6,37 +6,37 @@ todo: Check 'work in progress' sections
 ---
 # FM
 
-![FM Main Menu](fm-main-menu.png)
+![Главное меню FM](fm-main-menu.png)
 
-Transmit audio on `76-108 MHz` frequencies with a Si4713 module.
+Передача звука на частотах `76-108 МГц` с модулем Si4713.
 
 ![FM](fm.png)
 
 
-## Supported Modules
+## Поддерживаемые модули
 
-It needs to a Si4713. Those modules are supported and known to work:
+Нужен модуль на Si4713. Эти модули поддерживаются и проверены в работе:
 
 1. [Adafruit Si4713](https://www.adafruit.com/product/1958){target="_blank" rel="noopener"}
 2. [CJMCU-4713](https://s.click.aliexpress.com/e/_DCKYlfz){target="_blank" rel="noopener"}
 
 
-## Audio Input
+## Источник звука
 
-Currently, the audio is transmitted via the P3 cable (3.5mm jack), it is necessary for an external device connected to the P3 cable to send the audio to the FM Transmitter.
+Сейчас звук передаётся по кабелю P3 (разъём 3,5 мм): чтобы FM-передатчик что-то транслировал, к этому кабелю нужно подключить внешнее устройство.
 
-An example would be using a phone with a P3 - P3 cable, connected to the transmitter and playing some music on the phone.
+Например, можно подключить телефон кабелем P3 — P3 к передатчику и включить на телефоне музыку.
 
 
-## Wiring
+## Подключение
 
-### Schematic
+### Схема
 
 ![Grove](fm-grove.png)
 
 ![Si4713-1](fm-si4713-module.png)
 
-### Pins
+### Выводы
 
 | Si4713 | M5StickC | Cardputer |
 | --------- | ----------- | ------------------- |
@@ -46,68 +46,68 @@ An example would be using a phone with a P3 - P3 cable, connected to the transmi
 | GND | Grove G | Grove G |
 | VIN | Grove 5V | Grove 5V |
 
-> ATTENTION: It is necessary to turn on the device (StickC/Cardputer), place 1 wire on the RST pin of the FM Transmitter and quickly touch the end of the wire to GND to activate the RST, this way it is not necessary to use the SD Card Sniffer or the G0 pin of StickC.
+> ATTENTION: нужно включить устройство (StickC/Cardputer), приложить один провод к выводу RST FM-передатчика и быстро коснуться вторым концом провода GND, чтобы активировать RST. Так обойтись без SD Card Sniffer и вывода G0 у StickC.
 >
-> It is also possible to place a button or resistor for this operation, if you prefer.
+> При желании вместо провода можно поставить кнопку или резистор.
 
-[Example Video](https://www.veed.io/view/d70db376-0591-487c-88f9-bab03479010f?panel=share){target="_blank" rel="noopener"}
+[Видеопример](https://www.veed.io/view/d70db376-0591-487c-88f9-bab03479010f?panel=share){target="_blank" rel="noopener"}
 
 
-## Features
+## Возможности
 
 ### Broadcast Standard
 
-Broadcast sound from the Si4713 to the selected frequency.
+Вещание звука с Si4713 на выбранной частоте.
 
-* Select first the tens: `80`, `90` or `100` MHz.
-* Then you choose the unit: `81`, `82`, `83`, `84` MHz etc.
-* Finally the radio frequency: `81.1`, `81.2`, `81.3` MHz etc.
+* Сначала выберите десятки: `80`, `90` или `100` МГц.
+* Затем единицы: `81`, `82`, `83`, `84` МГц и т. д.
+* И наконец десятые доли: `81.1`, `81.2`, `81.3` МГц и т. д.
 
-When broadcast is started, you can leave FM radio menu and run something else. FM broadcast will run in the background.
+После запуска вещания можно выйти из меню FM и заняться чем-то другим — трансляция продолжится в фоне.
 
-Auto mode available.
+Доступен автоматический режим.
 
 
 ### Broadcast Reserved
 
 !!! danger
 
-    This could be illegal depending on your country. Educationnal purpose only.
+    В некоторых странах это может быть незаконно. Только в образовательных целях.
 
-Works the same way as [Broadcast Standard](#broadcast-standard) but on reserved frequencies, which are 76 - 87.5 MHz.
+Работает так же, как [Broadcast Standard](#broadcast-standard), но на зарезервированных частотах 76–87,5 МГц.
 
-Auto mode available.
+Доступен автоматический режим.
 
 
 ### Broadcast Stop
 
-Stop broadcasting.
+Останавливает вещание.
 
 
 ### FM Spectrum
 
-*Work in progress*.
+*В разработке.*
 
-Display noise spectrum on a given frequency.
+Показывает спектр шумов на выбранной частоте.
 
-Auto mode available.
+Доступен автоматический режим.
 
 
 ### Hijack TA
 
 !!! danger
 
-    This could be illegal depending on your country. Educationnal purpose only.
+    В некоторых странах это может быть незаконно. Только в образовательных целях.
 
 
-*Work in progress*.
+*В разработке.*
 
-Hijack a traffic announcement radio station to automatically start and set frequency of the cars around the transmitter.
-Broadcast is working and TA flag is set, but auto start and switch of car radios does not work for now.
+Перехват радиостанции с дорожными объявлениями, чтобы автоматически включать и настраивать частоту в автомобильных радиоприёмниках рядом с передатчиком.
+Вещание работает и флаг TA выставляется, но автоматическое включение и переключение автомагнитол пока не работает.
 
-Radio frequency is set to info traffic station which is `107.7 MHz`.
+Частота радиостанции задана как информационная дорожная — `107.7 МГц`.
 
 
-## Auto Mode
+## Автоматический режим
 
-In this mode, the Si4713 will listen for all frequency and select the one with minimum noise level, which represents a free radio station.
+В этом режиме Si4713 прослушивает все частоты и выбирает ту, где уровень шума минимален, — то есть свободную радиостанцию.

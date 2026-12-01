@@ -2,23 +2,23 @@
 
 The GPIO module provides general purpose input/output pin control and hardware interfacing.
 
-## Functions
+## Функции
 
 ### `gpio.pinMode(pin, mode, pull)`
 
 Sets the pin mode and pull configuration.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                                                                      |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | -------------------------------------------------------------------------------- |
 | `pin`     | `number/string`     | Pin number or name                                                               |
 | `mode`    | `string/number`     | Pin mode ("INPUT", "OUTPUT", "INPUT_PULLUP", "INPUT_PULLDOWN" or numeric values) |
 | `pull`    | `string, optional`  | Pull resistor configuration                                                      |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -29,18 +29,18 @@ gpio.pinMode(4, "INPUT_PULLUP");
 
 ### `gpio.digitalWrite(pin, value)`
 
-Writes a digital value to a pin.
+Записывает цифровое значение на вывод.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type             | Description                           |
+| Параметр | Тип | Описание |
 | --------- | ---------------- | ------------------------------------- |
 | `pin`     | `number/string`  | Pin number                            |
 | `value`   | `boolean`        | Digital value (true/false or 1/0)     |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -53,15 +53,15 @@ gpio.digitalWrite(2, false); // Set pin low
 
 Reads the digital value from a pin.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
-| `pin`     | `number` | Pin number  |
+| `pin` | `number` | Номер вывода |
 
-**Returns:** `boolean` - Pin state (true/false)
+**Возвращает:** `boolean` - Pin state (true/false)
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -74,18 +74,18 @@ if (state) {
 
 ### `gpio.analogWrite(pin, value)`
 
-Writes an analog value (PWM) to a pin.
+Записывает аналоговое значение (ШИМ) на вывод.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                        |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------- |
 | `pin`     | `number` | Pin number                         |
 | `value`   | `number` | Analog value (typically 0-255)     |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -97,15 +97,15 @@ gpio.analogWrite(5, 128); // 50% duty cycle
 
 Reads an analog value from a pin.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
-| `pin`     | `number` | Pin number  |
+| `pin` | `number` | Номер вывода |
 
-**Returns:** `number` - Analog value (0-4095 for ESP32)
+**Возвращает:** `number` - Analog value (0-4095 for ESP32)
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -118,15 +118,15 @@ console.log("Analog value:", value);
 
 Reads a capacitive touch sensor value.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------- |
 | `pin`     | `number` | Touch-capable pin number   |
 
-**Returns:** `number` - Touch value
+**Возвращает:** `number` - Touch value
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -141,16 +141,16 @@ if (touch < 40) {
 
 Writes to a Digital-to-Analog Converter pin.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description         |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------- |
 | `pin`     | `number` | DAC pin number      |
 | `value`   | `number` | DAC value (0-255)   |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -158,23 +158,23 @@ var gpio = require("gpio");
 gpio.dacWrite(25, 128); // Output ~1.65V on DAC1
 ```
 
-## LEDC (LED Control) Functions
+## Функции LEDC (управление подсветкой)
 
 ### `gpio.ledcSetup(channel, frequency, resolution)`
 
 Sets up an LEDC channel.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter    | Type     | Description              |
+| Параметр | Тип | Описание |
 | ------------ | -------- | ------------------------ |
 | `channel`    | `number` | LEDC channel (0-15)      |
 | `frequency`  | `number` | PWM frequency in Hz      |
 | `resolution` | `number` | Bit resolution (1-16)    |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var gpio = require("gpio");
@@ -186,16 +186,16 @@ gpio.ledcSetup(0, 1000, 8); // Channel 0, 1kHz, 8-bit resolution
 
 Attaches a pin to an LEDC channel.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
 | `pin`     | `number` | Pin number    |
-| `channel` | `number` | LEDC channel  |
+| `channel` | `number` | Канал LEDC |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 gpio.ledcAttachPin(2, 0); // Attach pin 2 to channel 0
@@ -205,39 +205,39 @@ gpio.ledcAttachPin(2, 0); // Attach pin 2 to channel 0
 
 Writes a value to an LEDC channel.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `channel` | `number` | LEDC channel  |
+| `channel` | `number` | Канал LEDC |
 | `value`   | `number` | PWM value     |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 gpio.ledcWrite(0, 128); // 50% duty cycle on channel 0
 ```
 
-## Utility Functions
+## Вспомогательные функции
 
 ### `gpio.pins()`
 
 Returns the pin configuration object for the current board.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Pin mapping and configuration
+**Возвращает:** `object` - Pin mapping and configuration
 
-**Example:**
+**Пример:**
 
 ```javascript
 const pins = gpio.pins();
 console.log("Available pins:", Object.keys(pins));
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 // LED control with PWM
@@ -314,7 +314,7 @@ function setupTouchPads() {
 }
 ```
 
-## Pin Mapping Notes
+## Замечания о распиновке
 
 - Pin availability varies by board model
 - Some pins have special functions (boot pins, etc.)

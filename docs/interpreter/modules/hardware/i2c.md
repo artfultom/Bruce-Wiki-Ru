@@ -2,23 +2,23 @@
 
 The I2C module provides I2C bus communication functionality for interfacing with I2C devices.
 
-## Initialization
+## Инициализация
 
 ### `i2c.begin(sda, scl, frequency)`
 
 Initializes the I2C bus with specified pins and frequency.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter   | Type     | Description                            |
+| Параметр | Тип | Описание |
 | ----------- | -------- | -------------------------------------- |
 | `sda`       | `number` | SDA (data) pin number (must be ≥ 0)    |
 | `scl`       | `number` | SCL (clock) pin number (must be ≥ 0)   |
 | `frequency` | `number` | I2C frequency in Hz (1000 to 1000000)  |
 
-**Returns:** `boolean` - True if initialization successful
+**Возвращает:** `boolean` - True if initialization successful
 
-**Example:**
+**Пример:**
 
 ```javascript
 var i2c = require("i2c");
@@ -35,17 +35,17 @@ i2c.begin(21, 22, 100000);  // Standard ESP32
 i2c.begin(4, 5, 400000);    // Alternative pins, fast mode
 ```
 
-## Device Discovery
+## Поиск устройств
 
 ### `i2c.scan()`
 
 Scans the I2C bus for connected devices.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `array` - Array of found device addresses (7-bit addresses, 1-127)
+**Возвращает:** `array` - Array of found device addresses (7-bit addresses, 1-127)
 
-**Example:**
+**Пример:**
 
 ```javascript
 var i2c = require("i2c");
@@ -70,23 +70,23 @@ if (devices.includes(OLED_ADDR)) {
 }
 ```
 
-## Data Transfer
+## Передача данных
 
 ### `i2c.write(address, data, stop)`
 
 Writes data to an I2C device.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                              |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | ---------------------------------------- |
 | `address` | `number`            | 7-bit I2C device address (1-127)         |
 | `data`    | `string/Uint8Array` | Data to write (string or byte array)     |
 | `stop`    | `boolean, optional` | Send stop condition (default: true)      |
 
-**Returns:** `number` - Error code (0 = success, non-zero = error)
+**Возвращает:** `number` - Error code (0 = success, non-zero = error)
 
-**Example:**
+**Пример:**
 
 ```javascript
 var i2c = require("i2c");
@@ -109,36 +109,36 @@ i2c.write(0x3C, new Uint8Array([0x80, 0x01]), false);
 
 ### `i2c.read(address, length)`
 
-⚠️ **Currently Not Implemented**
+⚠️ **Пока не реализовано**
 
 Reads data from an I2C device.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                      |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------- |
 | `address` | `number` | 7-bit I2C device address         |
 | `length`  | `number` | Number of bytes to read          |
 
-**Returns:** Currently throws "not implemented" error
+**Возвращает:** Currently throws "not implemented" error
 
 ### `i2c.writeRead(address, writeData, readLength)`
 
-⚠️ **Currently Not Implemented**
+⚠️ **Пока не реализовано**
 
 Performs a write followed by read operation (common I2C pattern).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter    | Type                | Description                       |
+| Параметр | Тип | Описание |
 | ------------ | ------------------- | --------------------------------- |
 | `address`    | `number`            | 7-bit I2C device address          |
 | `writeData`  | `string/Uint8Array` | Data to write first               |
 | `readLength` | `number`            | Number of bytes to read           |
 
-**Returns:** Currently throws "not implemented" error
+**Возвращает:** Currently throws "not implemented" error
 
-## Common I2C Device Addresses
+## Типовые адреса I2C-устройств
 
 | Device Type                | Typical Address | Notes              |
 | -------------------------- | --------------- | ------------------ |
@@ -149,7 +149,7 @@ Performs a write followed by read operation (common I2C pattern).
 | EEPROM (24C32)             | 0x50-0x57       | Memory             |
 | ADC (ADS1115)              | 0x48-0x4B       | Analog-to-digital  |
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 var i2c = require("i2c");
@@ -448,9 +448,9 @@ function i2cUtilities() {
 }
 ```
 
-## Common I2C Patterns
+## Типовые сценарии I2C
 
-### Device Detection
+### Обнаружение устройств
 
 ```javascript
 var i2c = require("i2c");
@@ -461,7 +461,7 @@ function isDevicePresent(address) {
 }
 ```
 
-### Register Writing
+### Запись в регистры
 
 ```javascript
 var i2c = require("i2c");
@@ -472,7 +472,7 @@ function writeRegister(deviceAddr, registerAddr, value) {
 }
 ```
 
-### Multi-byte Data
+### Многобайтные данные
 
 ```javascript
 var i2c = require("i2c");

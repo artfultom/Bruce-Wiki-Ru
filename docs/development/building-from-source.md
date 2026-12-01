@@ -3,24 +3,24 @@ tags:
   - _TODO
 todo: All build instructions need checking
 ---
-# Building From Source
+# Сборка из исходников
 
 ## VS Code
 
-> You might find that PlatformIO is not used and instead PIOArduino will be installed.
+> Возможно, PlatformIO использоваться не будет — вместо него установится PIOArduino.
 
-Clone the repository to your PC and open the project folder in Visual Studio Code with PlatformIO extension and click on "PlatformIO: Build" at the bottom.
+Склонируйте репозиторий на компьютер, откройте папку проекта в Visual Studio Code с расширением PlatformIO и нажмите «PlatformIO: Build» внизу.
 
-After compiling the project, you need to merge the bootloader, partitions and the actual firmware on a single one, for that you can run the PlatformIO Custom task named "build-firmware" to output the single combined binary.
+После компиляции проекта нужно объединить загрузчик, разделы и саму прошивку в один файл — для этого запустите пользовательскую задачу PlatformIO под названием «build-firmware», которая выдаст единый итоговый бинарник.
 
-The .bin file will be in the root folder of the project. You can use a [manual flashing](../how-to-install.md#manual-flashing) method to flash these to your device.
+Файл `.bin` появится в корневой папке проекта. Записать его на устройство можно любым способом [ручной прошивки](../how-to-install.md#ручная-прошивка).
 
 
-## Command Line Build
+## Сборка из командной строки
 
-## Docker build
+## Сборка в Docker
 
-After you have your docker setup and running, you can build using this commands
+Когда Docker настроен и запущен, собрать можно такими командами
 
 ```sh
 git clone https://github.com/BruceDevices/Firmware
@@ -28,11 +28,11 @@ cd Firmware
 docker compose run --rm platformio_build bash -c 'pio run -e lilygo-t-embed-cc1101 -t build-firmware'
 ```
 
-Choose the device you want to build after the -e flag in pio command, this example is for lilygo-t-embed-cc1101 only
+Устройство выбирается после флага -e в команде pio; в примере выше это только lilygo-t-embed-cc1101.
 
-## Linux build
+## Сборка в Linux
 
-Requirements
+Требования
 
 ```sh
 sudo apt update
@@ -46,47 +46,46 @@ git clone https://github.com/pr3y/Bruce.git
 cd Bruce
 ```
 
-For Fedora use
+Для Fedora:
 
 ```sh
 sudo dnf update
 sudo dnf install python3-pip git
 ```
 
-### Build the Project
+### Сборка проекта
 
 ```sh
 pio run --target clean
 pio run -e m5stack-cardputer
 pio run -e m5stack-cplus2
 pio run -e m5stack-cplus1_1
-# or pio run to all builds
+# или pio run для всех сборок
 # pio run
 pio run -e m5stack-cardputer -t build-firmware
 pio run -e m5stack-cplus2 -t build-firmware
 pio run -e m5stack-cplus1_1 -t build-firmware
 ```
 
-## Windows build
+## Сборка в Windows
 
-- Install Git
-- Install Python using the Microsoft Store
-- Install VSCode
-- Download the repository and extract it somewhere you want
-- Within VSCode, File>Open Folder... and select the folder of the firmware
-- If it doesn't prompt to install Platformio, click on "Extentions" (4 swares icon on the left) and install Platformio (and restart VsCode)
-- In the Status bar (down on the screen) click where is written Default (Bruce-main)
-- A little Menu will appear in the Search bar (up on screen), select your device "env"
-- Now click in the ✔️ Icon in the Status Bar (beside the cute little House), it will start building your project
-- if you want to upload directly, you can do it clicking in the "->" arrow to upload to your device
-- If you want to output a binary you can flash, use the "build-firmware" Custom task in the PlatformIO Extension Sidebar Menu named "project tasks"
+- Установите Git
+- Установите Python из Microsoft Store
+- Установите VSCode
+- Скачайте репозиторий и распакуйте его в удобное место
+- В VSCode выберите File > Open Folder... и укажите папку с прошивкой
+- Если не появилось предложение установить Platformio, откройте «Extentions» (значок из 4 квадратов слева) и установите Platformio (а затем перезапустите VsCode)
+- В строке состояния (внизу экрана) нажмите на надпись Default (Bruce-main)
+- Вверху экрана в строке поиска появится небольшое меню — выберите нужное устройство («env»)
+- Теперь нажмите на значок ✔️ в строке состояния (рядом с домиком) — начнётся сборка проекта
+- Если хотите сразу загрузить прошивку, нажмите на стрелку «->», чтобы записать её на устройство
+- Если нужен бинарник для ручной прошивки, используйте пользовательскую задачу «build-firmware» в меню расширения PlatformIO в боковой панели, раздел «project tasks»
 
-## MAC build
+## Сборка на macOS
 
-Same instructions as Linux works, but you will need to do `brew install platformio` to use `pio` commands.
+Подходят те же инструкции, что и для Linux, но для команд `pio` понадобится `brew install platformio`.
 
 ## GitHub Actions
 
-You can use the Github workflow to build the binaries for you with Actions, the last releases are available in the Artifacts, but you can fork the project and make the changes you want to this, then build on your using your own Actions.
-
+Собрать бинарники за вас можно через Github workflow и Actions: последние релизы доступны в Artifacts. Но можно форкнуть проект, внести свои изменения и собирать в собственных Actions.
 

@@ -1,22 +1,22 @@
 # Audio
 
-The Audio module provides functionality for audio playback and sound generation.
+Модуль Audio отвечает за воспроизведение звука и генерацию сигналов.
 
-## Functions
+## Функции
 
 ### `audio.playFile(filename)`
 
-Plays an audio file from storage.
+Воспроизводит аудиофайл из хранилища.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description            |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ---------------------- |
-| `filename` | `string` | Path to the audio file |
+| `filename` | `string` | Путь к аудиофайлу |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var audio = require("audio");
@@ -26,19 +26,19 @@ audio.playFile("/sounds/beep.wav");
 
 ### `audio.tone(frequency, duration, background)`
 
-Generates a tone with specified frequency and duration.
+Генерирует тон заданной частоты и длительности.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter    | Type      | Description                                 |
+| Параметр | Тип | Описание |
 | ------------ | --------- | ------------------------------------------- |
-| `frequency`  | `number`  | Frequency in Hz (default: 500)              |
-| `duration`   | `number`  | Duration in milliseconds (default: 1000)    |
-| `background` | `boolean` | Play in background if true (default: false) |
+| `frequency`  | `number`  | Частота в Гц (по умолчанию: 500) |
+| `duration`   | `number`  | Длительность в миллисекундах (по умолчанию: 1000) |
+| `background` | `boolean` | Если true — играть в фоне (по умолчанию: false) |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var audio = require("audio");

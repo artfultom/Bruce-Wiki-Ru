@@ -1,27 +1,27 @@
 # Files
 
-![Files Main Menu](files-main-menu.png)
+![Главное меню Files](files-main-menu.png)
 
-Files, WebUI and Mass Storage functions.
+Работа с файлами, WebUI и Mass Storage.
 
 ![files](files.png)
 
 ## SD
 
-Create Folders or Rename, Copy (to LittleFS also) and Delete files.
+Создание папок, переименование, копирование (в том числе в LittleFS) и удаление файлов.
 
 
 ## LittleFS
 
-Delete, Copy, Rename or Read files from LittleFS.
+Удаление, копирование, переименование и чтение файлов в LittleFS.
 
 
 ## WebUI
 
-The WebUI gives you the ability to manage your files/folders, view the device screen, run serial commands and execute payloads like IR, RF and BadUSB.
+WebUI позволяет управлять файлами и папками, видеть экран устройства, отправлять serial-команды и запускать пейлоады — IR, RF, BadUSB и другие.
 
-More detailed documentation about the WebUI can be found [here](../controlling-device/webui.md).
+Подробная документация по WebUI — [здесь](../controlling-device/webui.md).
 
 ## Mass Storage
 
-You can emulate a USB storage device and access the files of SD Card or LittleFS via USB.
+Можно эмулировать USB-накопитель и обращаться к файлам SD-карты или LittleFS по USB.

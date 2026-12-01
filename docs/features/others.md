@@ -6,79 +6,79 @@ todo: More documentation on BadUSB
 ---
 # Others
 
-![Others Main Menu](others-main-menu.png)
+![Главное меню Others](others-main-menu.png)
 
-Features that do not fit in to other menus.
+Функции, которым не нашлось места в других меню.
 
 ![Others](others.png)
 
 
 ## QRCodes
 
-Display QR codes for the Bruce AP, or any given string.
+Показывает QR-коды для точки доступа Bruce или для произвольной строки.
 
-These can be added to [bruce.conf](../configuration/bruce.conf.md).
+Их можно прописать в [bruce.conf](../configuration/bruce.conf.md).
 
 
 ## Megladon
 
-Become Bruce and eat all the fish in the ocean!
+Станьте Брюсом и съешьте всю рыбу в океане!
 
 
 ## Mic Spectrum
 
-Shows the audio spectrum being picked up by the microphone in the device.
+Показывает спектр звука, который улавливает микрофон устройства.
 
 ## Mic Record
 
-Records audio from the devices microphone and saves as a `.wav` file.
+Записывает звук с микрофона устройства и сохраняет его в файл `.wav`.
 
 
 ## BadUSB
 
-DuckyScript payloads are supported.
+Поддерживаются пейлоады DuckyScript.
 
-For more info on creating your own DuckyScripts [read here](https://docs.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/hello-world){target="_blank" rel="noopener"}.
+Подробнее о том, как писать собственные DuckyScript-скрипты, [читайте здесь](https://docs.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/hello-world){target="_blank" rel="noopener"}.
 
-### Running BadUSB Scripts
+### Запуск скриптов BadUSB
 
-* Create a payload and upload it to your device, you can use the [WebUI](../controlling-device/webui.md).
-* Once uploaded choose the BadUSB menu item and browse to the file on your device.
-* When connected to a device the playback of the script will start
-
-
-#### Other Methods
-
-1. Via the SDCard/LittleFS file manager in the "Others" menu (select a `.txt` file)
-2. Remotely via the [WebUI](../controlling-device/webui.md#features) click on the :material-play: icon to start playback
-3. Via a [serial cmd](../controlling-device/serial.md) e.g. `badusb run_from_file HelloWorld.txt`
+* Создайте пейлоад и загрузите его на устройство — можно через [WebUI](../controlling-device/webui.md).
+* После загрузки выберите в меню пункт BadUSB и найдите файл на устройстве.
+* При подключении к другому устройству воспроизведение скрипта начнётся автоматически
 
 
-### Using BadUSB on StickCs and Core/Core2 Devices
+#### Другие способы
 
-See more information here [M5StickC - CH9329](../wiring-diagrams/m5stickc/m5stickc-ch9329.png)
+1. Через файловый менеджер SDCard/LittleFS в меню «Others» (выберите `.txt`-файл)
+2. Удалённо через [WebUI](../controlling-device/webui.md#возможности): нажмите на значок :material-play:, чтобы начать воспроизведение
+3. Через [serial-команду](../controlling-device/serial.md), например `badusb run_from_file HelloWorld.txt`
+
+
+### BadUSB на StickC и устройствах Core/Core2
+
+Подробнее смотрите здесь: [M5StickC — CH9329](../wiring-diagrams/m5stickc/m5stickc-ch9329.png)
 
 
 ## USB Keyboard
 
-Use your Bruce device as a USB keyboard when connected to another device.
+Используйте устройство Bruce как USB-клавиатуру, подключив его к другому устройству.
 
 
 ## Clicker
 
-USB Mouse clicker that you can control the delay between the clicks, this is usually used to cheat in some clicker games.
+USB-кликер мышью: можно задать задержку между кликами. Обычно применяется для автоматизации в кликер-играх.
 
 
 ## iButton
 
-Read, write and copy information from an iButton.
+Чтение, запись и копирование информации с iButton.
 
 
-### Wiring
+### Схема подключения
 
-![How to](others-ibutton.png)
+![Как подключить](others-ibutton.png)
 
 
 ## Timer
 
-Simple timer that you can set the hours, minutes and seconds until the countdown sound is played and the timer closes.
+Простой таймер: задайте часы, минуты и секунды, после чего прозвучит сигнал и таймер закроется.

@@ -1,36 +1,36 @@
-# Keyboard Shortcuts
+# Сочетания клавиш
 
 !!! info
 
-    Only available on Cardputer
+    Доступно только на Cardputer
 
-## Usage
+## Использование
 
-When you are on the main menu, you can use the following keyboard shortcuts:
+Находясь в главном меню, вы можете пользоваться следующими сочетаниями клавиш:
 
-* `i` : Navigate to IR codes.
-* `r` or `s` : Navigate to RF codes.
-* `b` : Navigate to BadUSB.
-* `w` : Navigate to WebUI.
-* `f` : Start the file manager on SD card (if present).
-* `l` : Start the file manager on LittleFS.
+* `i` : переход к IR-кодам.
+* `r` или `s` : переход к RF-кодам.
+* `b` : переход к BadUSB.
+* `w` : переход к WebUI.
+* `f` : запуск файлового менеджера SD-карты (если она есть).
+* `l` : запуск файлового менеджера LittleFS.
 
-> While not on the main menu these shortcuts are disabled.
+> Вне главного меню эти сочетания не работают.
 
-In the file picker you can jump to files by pressing the first letter on the keyboard. You can also scroll whole pages with left and right.
+В окне выбора файлов можно переходить к файлам, нажимая первую букву названия на клавиатуре. Кроме того, страницы целиком пролистываются клавишами влево и вправо.
 
-## Customize Keys
+## Настройка клавиш
 
-You can customize these keys by using a `/shortcuts.json` file.
+Клавиши можно переназначить с помощью файла `/shortcuts.json`.
 
-The action string on the right can be any supported [serial command](serial.md).
+Строка действия справа может содержать любую поддерживаемую [serial-команду](serial.md).
 
-> Uppercase/lowercase letters are considered different and therefore can have different actions associated with them.
+> Заглавные и строчные буквы считаются разными, поэтому им можно назначить разные действия.
 >
-> Symbols are also supported.
+> Символы тоже поддерживаются.
 
 
-### Example
+### Пример
 
 ```js
 {

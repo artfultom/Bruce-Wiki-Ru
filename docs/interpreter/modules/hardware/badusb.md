@@ -2,17 +2,17 @@
 
 The BadUSB module provides USB HID keyboard emulation functionality for security testing and automation.
 
-## Functions
+## Функции
 
 ### `badusb.setup()`
 
 Initializes BadUSB keyboard mode.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `boolean` - True if USB HID is enabled, false otherwise
+**Возвращает:** `boolean` - True if USB HID is enabled, false otherwise
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -28,15 +28,15 @@ if (badusb.setup()) {
 
 Types text without a newline (like typing on a keyboard).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `text`    | `string` | Text to type  |
+| `text` | `string` | Текст для ввода |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -48,15 +48,15 @@ badusb.print("Hello World");
 
 Types text followed by a newline (like typing and pressing Enter).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `text`    | `string` | Text to type  |
+| `text` | `string` | Текст для ввода |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -68,15 +68,15 @@ badusb.println("Hello World");
 
 Presses and releases a key by keycode.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description      |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------- |
 | `keycode` | `number` | USB HID keycode  |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -89,15 +89,15 @@ badusb.press(0x29); // Escape key
 
 Holds down a key without releasing it.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description             |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------- |
 | `keycode` | `number` | USB HID keycode to hold |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -111,23 +111,23 @@ badusb.release(0xE0); // Release Left Control
 
 Releases a previously held key.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------- |
 | `keycode` | `number` | USB HID keycode to release |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
 ### `badusb.releaseAll()`
 
 Releases all currently held keys (safety function).
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -140,27 +140,27 @@ badusb.releaseAll();
 
 Presses and releases a raw keycode (lower-level access).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
 | `keycode` | `number` | Raw keycode |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
 ### `badusb.runFile(filename)`
 
 Executes a BadUSB script file.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description         |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ------------------- |
 | `filename` | `string` | Path to script file |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var badusb = require("badusb");
@@ -170,17 +170,17 @@ if (badusb.runFile("/badusb/script.txt")) {
 }
 ```
 
-## Common USB HID Keycodes
+## Типовые HID-коды USB
 
-### Letters (A-Z)
+### Буквы (A–Z)
 
 - `0x04` to `0x1D`: A through Z
 
-### Numbers
+### Цифры
 
 - `0x1E` to `0x27`: 1 through 9, 0
 
-### Special Keys
+### Специальные клавиши
 
 - `0x28`: Enter
 - `0x29`: Escape
@@ -189,18 +189,18 @@ if (badusb.runFile("/badusb/script.txt")) {
 - `0x2C`: Space
 - `0x39`: Caps Lock
 
-### Function Keys
+### Функциональные клавиши
 
 - `0x3A` to `0x45`: F1 through F12
 
-### Arrow Keys
+### Стрелки
 
 - `0x4F`: Right Arrow
 - `0x50`: Left Arrow
 - `0x51`: Down Arrow
 - `0x52`: Up Arrow
 
-### Modifier Keys
+### Модификаторы
 
 - `0xE0`: Left Control
 - `0xE1`: Left Shift
@@ -211,7 +211,7 @@ if (badusb.runFile("/badusb/script.txt")) {
 - `0xE6`: Right Alt
 - `0xE7`: Right GUI
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 var badusb = require("badusb");

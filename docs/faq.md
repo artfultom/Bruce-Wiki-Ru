@@ -1,63 +1,63 @@
 # FAQ
 
-## How to transfer files to/from the SD/LittleFS storage?
+## Как передать файлы в хранилище SD/LittleFS и обратно?
 
-Use the [WebUI](controlling-device/serial.md).
-
-
-## Default passwords?
-
-For AP mode the WiFi network password is `brucenet`.
-
-For the WebUI username is `admin` and password is `bruce` - these can be changed from the [WebUI Settings](controlling-device/webui.md#settings).
+Воспользуйтесь [WebUI](controlling-device/serial.md).
 
 
-## IR/RF transmitter/receiver not working?
+## Пароли по умолчанию?
 
-* [IR requires a line-of-sight between the transmitter and the receiver](https://www.quora.com/Does-an-IR-remote-need-a-line-of-sight){target="_blank" rel="noopener"}, which can be easily blocked by solid objects. Light can bounce off some surfaces and still reach the receiver, but don't rely on that too much. [Other IR light sources like the sun can also cause interferences](https://www.garagedoordoctorllc.com/can-sunlight-exposure-affect-garage-door-sensors/){target="_blank" rel="noopener"}.
-* RF signals propagate in all directions and does not require a line of sight, but can [still be blocked by solid objects](https://jemengineering.com/blog-5-ways-physical-objects-impact-rf-signals/){target="_blank" rel="noopener"}, especially if made of metal.
-* Try putting the transmitter and receiver closer (<10cm), many cheap modules have poor ranges, or may be too noisy.
-* If using unofficially supported modules, double-check that the used pins are correct. These can be [changed in the Settings](https://www.youtube.com/watch?v=i4wRNeGQJfw){target="_blank" rel="noopener"}.
-* Check if the module is active and working during transmission:
-    * For IR, you can [use a smartphone camera to check if the IR LED is blinking](https://www.youtube.com/watch?v=i4wRNeGQJfw){target="_blank" rel="noopener"}.
-    * Use a multimeter or an oscilloscope to check activity on the data pin/LED/antenna.
-    * Use another device to check and compare the signals. e.g. [rtl_433](https://github.com/merbanan/rtl_433){target="_blank" rel="noopener"} for RF, [Tasmota](https://tasmota.github.io/docs/Tasmota-IR/){target="_blank" rel="noopener"} or a [Broadlink RM4 Pro](https://www.ibroadlink.com/productinfo/762672.html){target="_blank" rel="noopener"} for both IR and RF.
-* Most RF modules only supports the 433MHz frequency with ASK/OOK modulation. Check if your `.sub` file or source signal is compatible.
-* Check the [serial log](controlling-device/serial.md) for errors, some signals may [fail to decode](https://github.com/BruceDevices/firmware/issues/216){target="_blank" rel="noopener"}.
-* Even if the signal decodes properly, some devices may use [rolling codes](https://en.m.wikipedia.org/wiki/Rolling_code){target="_blank" rel="noopener"} or other security mechanism to prevent replay attacks.
+В режиме точки доступа пароль WiFi-сети — `brucenet`.
+
+Для WebUI имя пользователя — `admin`, пароль — `bruce`. Их можно изменить в [настройках WebUI](controlling-device/webui.md#настройки).
 
 
-## Feature X is missing in my device?
+## ИК/RF передатчик или приёмник не работает?
 
-Check the Compatible Device table at the bottom of the [Bruce Homepage](https://bruce.computer){target="_blank" rel="noopener"}.
-
-e.g. BadUSB is only available on ESP32-S3-based devices.
-
-
-## My board is not supported?
-
-For unsupported boards you have to port Bruce to support your device.
-
-More info in the [Porting to Devices](development/porting-to-devices.md) documentation.
-
-
-## What kind of files can I put on the SD card?
-
-There is some file examples [here](https://github.com/BruceDevices/firmware/tree/main/sd_files){target="_blank" rel="noopener"}.
-
-Including:
-
-* [Evil Portals](https://github.com/BruceDevices/firmware/tree/main/sd_files/portals){target="_blank" rel="noopener"}
-* [NFCs](https://github.com/BruceDevices/firmware/tree/main/sd_files/nfc){target="_blank" rel="noopener"}
-* [Infrared](https://github.com/BruceDevices/firmware/tree/main/sd_files/infrared){target="_blank" rel="noopener"}
-
-There are two very useful external sources of:
-
-* [RF .sub files](https://github.com/Zero-Sploit/FlipperZero-Subghz-DB/tree/main/subghz){target="_blank" rel="noopener"}
-* [Infrared .ir files](https://github.com/Lucaslhm/Flipper-IRDB){target="_blank" rel="noopener"}
+* [ИК требует прямой видимости между передатчиком и приёмником](https://www.quora.com/Does-an-IR-remote-need-a-line-of-sight){target="_blank" rel="noopener"}, а её легко перекрыть твёрдым предметом. Свет может отражаться от некоторых поверхностей и всё же доходить до приёмника, но на это лучше не рассчитывать. [Другие источники ИК-света, например солнце, тоже создают помехи](https://www.garagedoordoctorllc.com/can-sunlight-exposure-affect-garage-door-sensors/){target="_blank" rel="noopener"}.
+* RF-сигналы распространяются во все стороны и прямой видимости не требуют, но их [тоже могут перекрывать твёрдые предметы](https://jemengineering.com/blog-5-ways-physical-objects-impact-rf-signals/){target="_blank" rel="noopener"}, особенно металлические.
+* Попробуйте сблизить передатчик и приёмник (меньше 10 см): у многих дешёвых модулей слабая дальность и высокий уровень шума.
+* Если модуль не входит в список официально поддерживаемых, ещё раз проверьте выводы. Их можно [изменить в настройках](https://www.youtube.com/watch?v=i4wRNeGQJfw){target="_blank" rel="noopener"}.
+* Проверьте, что модуль активен и работает во время передачи:
+    * для ИК можно [посмотреть на ИК-светодиод через камеру смартфона](https://www.youtube.com/watch?v=i4wRNeGQJfw){target="_blank" rel="noopener"} — он должен мигать.
+    * проверьте активность на выводе данных, светодиоде или антенне мультиметром или осциллографом.
+    * сравните сигналы с помощью другого устройства: например, [rtl_433](https://github.com/merbanan/rtl_433){target="_blank" rel="noopener"} для RF, [Tasmota](https://tasmota.github.io/docs/Tasmota-IR/){target="_blank" rel="noopener"} или [Broadlink RM4 Pro](https://www.ibroadlink.com/productinfo/762672.html){target="_blank" rel="noopener"} — для ИК и RF.
+* Большинство RF-модулей работают только на частоте 433 МГц с модуляцией ASK/OOK. Проверьте, совместим ли ваш `.sub`-файл или исходный сигнал.
+* Посмотрите [лог serial](controlling-device/serial.md) на ошибки: некоторые сигналы [не удаётся декодировать](https://github.com/BruceDevices/firmware/issues/216){target="_blank" rel="noopener"}.
+* Даже если сигнал декодируется корректно, устройства могут использовать [плавающие коды](https://en.m.wikipedia.org/wiki/Rolling_code){target="_blank" rel="noopener"} или другие механизмы защиты от повторов.
 
 
-## How do I customize Bruce?
+## В моём устройстве нет функции X
 
-You can choose a startup image other than Bruce's default by adding your image as 'boot.jpg' or 'boot.gif' on the root of the filesystems, you can also choose a startup sound if you have a file named 'boot.wav' for it.
-Also its possible to render images on the Bruce itself via the LittleFS or SD Card manager.
+Посмотрите таблицу совместимых устройств внизу [главной страницы Bruce](https://bruce.computer){target="_blank" rel="noopener"}.
+
+Например, BadUSB доступен только на устройствах с ESP32-S3.
+
+
+## Моя плата не поддерживается
+
+Для неподдерживаемых плат Bruce нужно портировать самостоятельно.
+
+Подробнее — в документации [Портирование на новые устройства](development/porting-to-devices.md).
+
+
+## Какие файлы можно положить на SD-карту?
+
+Примеры файлов есть [здесь](https://github.com/BruceDevices/firmware/tree/main/sd_files){target="_blank" rel="noopener"}.
+
+В том числе:
+
+* [Evil Portal](https://github.com/BruceDevices/firmware/tree/main/sd_files/portals){target="_blank" rel="noopener"}
+* [NFC](https://github.com/BruceDevices/firmware/tree/main/sd_files/nfc){target="_blank" rel="noopener"}
+* [Инфракрасные коды](https://github.com/BruceDevices/firmware/tree/main/sd_files/infrared){target="_blank" rel="noopener"}
+
+Ещё два очень полезных внешних источника:
+
+* [RF `.sub`-файлы](https://github.com/Zero-Sploit/FlipperZero-Subghz-DB/tree/main/subghz){target="_blank" rel="noopener"}
+* [ИК `.ir`-файлы](https://github.com/Lucaslhm/Flipper-IRDB){target="_blank" rel="noopener"}
+
+
+## Как настроить Bruce под себя?
+
+Вместо стандартной заставки можно поставить свою: положите изображение `boot.jpg` или `boot.gif` в корень файловой системы. Там же можно положить `boot.wav` — он будет звучать при запуске.
+Кроме того, изображения можно отрисовывать на самом Bruce через менеджер LittleFS или SD-карты.

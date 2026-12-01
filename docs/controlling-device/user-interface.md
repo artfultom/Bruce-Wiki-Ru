@@ -5,46 +5,46 @@ todo: Document other device navigation methods
       Explain more about the interface
 ---
 
-# User Interface
+# Интерфейс пользователя
 
 
-## Main Menu
+## Главное меню
 
-![Main Menu](main-menu.png)
+![Главное меню](main-menu.png)
 
-At the top is the status bar.
+Сверху расположена строка состояния.
 
-This shows (from left to right):
+Она показывает (слева направо):
 
-* The time (if available)
-* WireGuard connected/disconnected
-* GPS active
-* Bluetooth connected
-* WebUI active
-* WiFi connected
-* SD card mounted
-* Battery level %, indicator bar and green border charging indication (if available)
+* Время (если доступно)
+* Подключён ли WireGuard
+* Активен ли GPS
+* Подключён ли Bluetooth
+* Активен ли WebUI
+* Подключён ли WiFi
+* Смонтирована ли SD-карта
+* Заряд батареи в %, индикатор и зелёная рамка при зарядке (если доступно)
 
-The lower part of the screen will show the main user interface.
+Нижняя часть экрана отводится под основной интерфейс.
 
 
-## Navigation
+## Навигация
 
-Depending on your device the way you interact with Bruce may differ.
+Способ управления Bruce зависит от устройства.
 
-The common methods include:
+Чаще всего встречаются такие варианты:
 
 * M5Stack Sticks
-    * Side buttons - left/right next/previous
-        * Long hold previous button to power off device
-    * M5 button - enter/select
+    * Боковые кнопки — влево/вправо, следующий/предыдущий пункт
+        * Долгое удержание кнопки «назад» выключает устройство
+    * Кнопка M5 — вход/выбор
 * T-Embed
-    * Encoder wheel - left/right next/previous
-    * Encoder button - enter/select
-    * Side button - back
-        * Long hold to put device into deep sleep
+    * Колесо энкодера — влево/вправо, следующий/предыдущий пункт
+    * Кнопка энкодера — вход/выбор
+    * Боковая кнопка — назад
+        * Долгое удержание переводит устройство в глубокий сон
 * M5Stack Cardputer
-    * Direction buttons - left/right next/previous
-    * Enter - enter/select
-    * Esc - back
-    * [Keyboard Shortcuts](keyboard-shortcuts.md)
+    * Кнопки направления — влево/вправо, следующий/предыдущий пункт
+    * Enter — вход/выбор
+    * Esc — назад
+    * [Сочетания клавиш](keyboard-shortcuts.md)

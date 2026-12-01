@@ -6,107 +6,107 @@ todo: Formatting
 ---
 # BLE
 
-![BLE Main Menu](ble-main-menu.png)
+![Главное меню BLE](ble-main-menu.png)
 
-Features relating to BLE.
+Функции, связанные с BLE.
 
 ![BLE](ble.png)
 
 
 ## Disconnect BLE
 
-If BLE is currently active, use this option to disconnect. No further explanation needed.
+Если BLE сейчас активно, этот пункт отключит его. Тут всё понятно без пояснений.
 
 
 ## Media Commands
 
-Control your smartphone’s media functions(works with mostly all Android devices):
+Управление медиафункциями смартфона (работает почти со всеми устройствами на Android):
 
-* Take screenshots
-* Play/pause music
-* Stop playback, and more!
+* делать снимки экрана
+* включать и ставить музыку на паузу
+* останавливать воспроизведение и многое другое!
 
 
 ## BLE Scan
 
-Scan for nearby Bluetooth Low Energy (BLE) devices effortlessly.
+Поиск находящихся рядом устройств Bluetooth Low Energy (BLE).
 
 
 ## BadBLE
 
-Simulate a keyboard to deploy DuckyScripts to paired devices.
+Эмуляция клавиатуры для доставки DuckyScript-скриптов на сопряжённые устройства.
 
 !!! note
 
-    * The device **must be previously paired** for this feature to work.
-    * After disconnecting BLE, you need to restart the device to enable this functionality again.
+    * Чтобы функция работала, устройство **должно быть заранее сопряжено**.
+    * После отключения BLE нужно перезагрузить устройство, иначе функция снова не заработает.
 
-## BLE Spam Features
+## Возможности BLE-спама
 
-iOS Spams
-- AirPods Pro and Apple TV popup spam
-- Legacy SourApple (iOS crash exploit)
-- Legacy AppleJuice (iOS pairing spam)
+iOS Spam
+- всплывающие окна AirPods Pro и Apple TV
+- устаревший SourApple (эксплойт, роняющий iOS)
+- устаревший AppleJuice (спам запросами на сопряжение в iOS)
 
 Windows Spam
-- SwiftPair pairing notifications with custom name support
+- уведомления сопряжения SwiftPair с поддержкой своего имени
 
 Android Spam
-- Google FastPair pairing notifications
+- уведомления сопряжения Google FastPair
 
 Samsung Spam
-- Galaxy Watch/Galaxy Buds pairing notifications
+- уведомления сопряжения Galaxy Watch и Galaxy Buds
 
 Spam All
-- Cycles through all protocols sequentially (Android → Samsung → Windows → AppleTV → AirPods → SourApple → AppleJuice)
+- поочерёдно перебирает все протоколы (Android → Samsung → Windows → AppleTV → AirPods → SourApple → AppleJuice)
 
 Custom Spam
-- Advertise any device name with HID service
+- реклама устройства с произвольным именем и HID-сервисом
 
 iBeacon
-- Simulate an Apple iBeacon/AirTag. Can be tracked with an app like Beacon Locator, which also provides an estimation of the distance
+- эмуляция Apple iBeacon/AirTag. Метку можно отслеживать приложением вроде Beacon Locator, которое ещё и оценивает расстояние
 
 # BLE Suite
 
-BLE Suite is a comprehensive Bluetooth Low Energy security testing platform.
-It provides reconnaissance, protocol exploitation, and post-exploitation capabilities.
+BLE Suite — это полноценная платформа для тестирования безопасности Bluetooth Low Energy.
+Она даёт возможности разведки, эксплуатации протоколов и постэксплуатации.
 
-Success varies by target device firmware and patch level. Modern/patched devices resist most attacks.
-
-
-What You Can Do
-
-Reconnaissance:
-- **Quick Vulnerability Scan** - Tests HFP (CVE-2025-36911) and FastPair vulnerabilities
-- **Deep Device Profiling** - Full service enumeration with characteristic analysis
-
-Attack Suites:
-- **FastPair Suite** - Memory corruption, state confusion, crypto overflow attacks, popup spam
-- **HFP Suite** - CVE-2025-36911 testing, connection establishment, full attack chain, HID pivoting
-- **Audio Suite** - AVRCP hijacking, audio stack crashing, telephony injection
-- **HID Suite** - Keystroke injection, DuckyScript support, OS-specific exploits
-
-Advanced Attacks:
-- **Memory Corruption** - Multiple FastPair exploitation techniques
-- **DoS Attacks** - Connection flooding, advertising spam, protocol fuzzing
-- **Payload Delivery** - DuckyScript injection, PIN brute force, auth bypass
-
-Chain Attacks:
-- **Universal Attack Chain** - Automatically attempts HFP → HID → FastPair based on detected services
-
-Smart Features:
-- Auto-detects HFP/FastPair services during scan
-- Context-aware attack suggestions
-- Seamless pivot chains (HFP → HID)
-- RSSI-based device sorting
+Результат зависит от прошивки целевого устройства и уровня патчей. Современные устройства с обновлениями устойчивы к большинству атак.
 
 
-Usage
+Что здесь есть
 
-1. Navigate to BLE Suite from main menu
-2. Select attack type
-3. Scan for nearby BLE devices
-4. Select target
-5. Execute attack
+Разведка:
+- **Quick Vulnerability Scan** — проверка уязвимостей HFP (CVE-2025-36911) и FastPair
+- **Deep Device Profiling** — полное перечисление сервисов с анализом характеристик
 
-Results are displayed on screen and logged to SD if available.
+Наборы атак:
+- **FastPair Suite** — повреждение памяти, путаница состояний, атаки на криптографию с переполнением, спам всплывающих окон
+- **HFP Suite** — тестирование CVE-2025-36911, установка соединения, полная цепочка атаки, переход на HID
+- **Audio Suite** — перехват AVRCP, обрушение аудиостека, внедрение в телефонию
+- **HID Suite** — внедрение нажатий с клавиатуры, поддержка DuckyScript, эксплойты под конкретные ОС
+
+Продвинутые атаки:
+- **Memory Corruption** — несколько техник эксплуатации FastPair
+- **DoS-атаки** — флуд соединениями, спам рекламными пакетами, фаззинг протокола
+- **Payload Delivery** — внедрение DuckyScript, перебор PIN, обход аутентификации
+
+Цепочки атак:
+- **Universal Attack Chain** — автоматически пробует HFP → HID → FastPair в зависимости от обнаруженных сервисов
+
+Умные функции:
+- автоматическое обнаружение сервисов HFP/FastPair во время сканирования
+- подсказки атак с учётом контекста
+- бесшовные цепочки переходов (HFP → HID)
+- сортировка устройств по RSSI
+
+
+Как пользоваться
+
+1. Откройте BLE Suite в главном меню
+2. Выберите тип атаки
+3. Просканируйте окрестности на BLE-устройства
+4. Выберите цель
+5. Запустите атаку
+
+Результаты выводятся на экран и, если есть SD-карта, пишутся в лог.

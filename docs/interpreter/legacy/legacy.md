@@ -40,10 +40,10 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Sets the script to be executed next when the current script ends.
 
-**Parameters**:
+**Параметры**:
 * `script` (string): The JavaScript code as a string to be loaded.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -59,10 +59,10 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Pauses execution for the specified number of milliseconds.
 
-**Parameters**:
+**Параметры**:
 * `ms` (number): The number of milliseconds to delay.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -70,11 +70,11 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Sets the digital value (HIGH or LOW) for a specified pin.
 
-**Parameters**:
+**Параметры**:
 * `pin` (number): The pin number.
 * `value` (boolean): The value to write (true for HIGH, false for LOW).
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -100,24 +100,24 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Configures the specified pin to behave as an input or an output.
 
-**Parameters**:
+**Параметры**:
 * `pin` (number): The pin number.
 * `mode` (number): The mode to set (INPUT, OUTPUT, etc.).
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
 ## Get some board information
 
 ### `getBattery`
-**Description**: Get and integer from 0 to 100 relative to the battery level.
+**Описание**: возвращает целое число от 0 до 100 — уровень заряда батареи.
 
 **Returns**: `number`: 0-100 battery level.
 
 ---
 ### `getBoard`
-**Description**: Get and integer from 0 to 100 relative to the battery level.
+**Описание**: возвращает целое число от 0 до 100 — уровень заряда батареи.
 
 **Returns**: `string[]`: "StickCPlus", "StickCPlus2", "Cardputer", "Core2", "Core", "CoreS3/SE".
 
@@ -137,7 +137,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Connects to the specified WiFi network (without opening any menu).
 
-**Parameters**:
+**Параметры**:
 * `ssid` (string): Network name.
 * `timeout_in_seconds` (number): retry connecting. Defaults to 10 seconds if unspecified.
 * `pwd` (string): Network password (optional for open networks)
@@ -167,7 +167,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Performs an HTTP GET request to the specified URL. Optionally includes headers.
 
-**Parameters**:
+**Параметры**:
 * `url` (string): The URL to send the GET request to.
 * `headers` (string[]): An array of headers to include in the request. Headers should be provided as key-value pairs in the array. Example: `[
     "Content-Type", "application/json",
@@ -187,7 +187,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Creates a color from the given RGB values.
 
-**Parameters**:
+**Параметры**:
 * `r` (number): The red component (0-255).
 * `g` (number): The green component (0-255).
 * `b` (number): The blue component (0-255).
@@ -200,10 +200,10 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Sets the text color for drawing operations.
 
-**Parameters**:
-* `color` (number): The color value in 16-bit RGB format.
+**Параметры**:
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -211,10 +211,10 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Sets the text size for drawing operations.
 
-**Parameters**:
+**Параметры**:
 * `size` (number): The text size multiplier.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -222,14 +222,14 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Draws a rectangle with the specified parameters.
 
-**Parameters**:
-* `x` (number): The x-coordinate of the top-left corner.
-* `y` (number): The y-coordinate of the top-left corner.
-* `width` (number): The width of the rectangle.
+**Параметры**:
+* `x` (number): координата X левого верхнего угла.
+* `y` (number): координата Y левого верхнего угла.
+* `width` (number): ширина прямоугольника.
 * `height` (number): The height of the rectangle.
-* `color` (number): The color value in 16-bit RGB format.
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -237,14 +237,14 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Draws a filled rectangle with the specified parameters.
 
-**Parameters**:
-* `x` (number): The x-coordinate of the top-left corner.
-* `y` (number): The y-coordinate of the top-left corner.
-* `width` (number): The width of the rectangle.
+**Параметры**:
+* `x` (number): координата X левого верхнего угла.
+* `y` (number): координата Y левого верхнего угла.
+* `width` (number): ширина прямоугольника.
 * `height` (number): The height of the rectangle.
-* `color` (number): The color value in 16-bit RGB format.
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -252,12 +252,12 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Draws the specified text at the given coordinates.
 
-**Parameters**:
+**Параметры**:
 * `text` (string): The text to draw.
 * `x` (number): The x-coordinate where the text starts.
 * `y` (number): The y-coordinate where the text starts.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -281,15 +281,15 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Draws a line with the specified parameters.
 
-**Parameters**:
+**Параметры**:
 
 * `x` (number): The x-coordinate of the starting point.
 * `y` (number): The y-coordinate of the starting point.
 * `x2` (number): The x-coordinate of the final point.
 * `y2` (number): The y-coordinate of the final point.
-* `color` (number): The color value in 16-bit RGB format.
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -297,24 +297,24 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Draws a single pixel on screen.
 
-**Parameters**:
+**Параметры**:
 
 * `x` (number): The x-coordinate of the pixel.
 * `y` (number): The y-coordinate of the pixel.
-* `color` (number): The color value in 16-bit RGB format.
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 
 ### `fillScreen(color: number)`
 
 **Description**: Fill the screen with the specified color.
 
-**Parameters**:
+**Параметры**:
 
-* `color` (number): The color value in 16-bit RGB format.
+* `color` (number): значение цвета в 16-битном формате RGB.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -322,11 +322,11 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show a message dialog.
 
-**Parameters**:
+**Параметры**:
 
 * `msg` (string): The message text.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -334,11 +334,11 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show an error message dialog.
 
-**Parameters**:
+**Параметры**:
 
 * `msg` (string): The message text.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -346,7 +346,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show a file picker dialog.
 
-**Parameters**:
+**Параметры**:
 
 * `path` (string): Root path (optional, defaults to SDcard root if unspecified)
 
@@ -358,7 +358,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show a dialog with multiple choices.
 
-**Parameters**:
+**Параметры**:
 
 * `choices`: an all the choices to show.  Choices should be provided as key-value pairs in the array. Example: `[ "choice1", "return_val1", "choice2", "return_val2", ...]`
 
@@ -369,11 +369,11 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show a file viewer dialog.
 
-**Parameters**:
+**Параметры**:
 
 * `path` (string): file pathname to view.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 ---
 
@@ -384,7 +384,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Show a text input dialog.
 
-**Parameters**:
+**Параметры**:
 
 * `initval` (string): initial text field value (optional).
 * `maxlen` (number): max input string lenght (optional).
@@ -408,14 +408,14 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Return the current state of 'Previous' button;
 
-**Returns**: `boolean`: Returns `true` if pressed and `false` if not pressed
+**Возвращает**: `boolean` — `true`, если нажато, иначе `false`
 
 ---
 ### `getSelPress()`
 
 **Description**: Return the current state of 'Select' button;
 
-**Returns**: `boolean`: Returns `true` if pressed and `false` if not pressed
+**Возвращает**: `boolean` — `true`, если нажато, иначе `false`
 
 ---
 
@@ -423,7 +423,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Return the current state of 'Next' button;
 
-**Returns**: `boolean`: Returns `true` if pressed and `false` if not pressed
+**Возвращает**: `boolean` — `true`, если нажато, иначе `false`
 
 ---
 ### `getKeysPressed()`
@@ -443,7 +443,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Read a small text file with a single call (<4kb).
 
-**Parameters**:
+**Параметры**:
 
 * `filename` (string): file pathname to read.
 
@@ -456,7 +456,7 @@ API Reference for Native Functions Accessible from JS:
 **Description**: Write a small text file. Append if file exist.
 
 
-**Parameters**:
+**Параметры**:
 
 * `filename` (string): path of the file to write.
 * `data` (string): string to write.
@@ -471,17 +471,17 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Prints the given message to the Serial monitor.
 
-**Parameters**:
+**Параметры**:
 * `message` (string): The message to print.
 
-**Returns**: `void`
+**Возвращает**: `void`
 
 
 ### `serialReadln(timeout_in_ms : number)`
 
 **Description**: Read a single line from the serial terminal;
 
-**Parameters**:
+**Параметры**:
 
 * `timeout_in_ms` (number): timeout in milli-seconds. Defaults to 10s if unspecified.
 
@@ -493,7 +493,7 @@ API Reference for Native Functions Accessible from JS:
 
 **Description**: Execute a supported serial command (see the [list here](../../controlling-device/serial.md));
 
-**Parameters**:
+**Параметры**:
 
 * `cmd` (string): serial command to execute.
 

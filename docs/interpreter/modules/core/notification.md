@@ -2,17 +2,17 @@
 
 The Notification module provides visual feedback through display notifications for user alerts and status updates.
 
-## Functions
+## Функции
 
 ### `notification.ledOn()`
 
 Turns on the device LED indicator.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Turn on LED for visual indication
@@ -23,20 +23,20 @@ notification.ledOn();
 
 Turns off the device LED indicator.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Turn off LED
 notification.ledOff();
 ```
 
-## LED Control Patterns
+## Типовые сценарии управления LED
 
-### Basic LED Operations
+### Базовые операции с подсветкой
 
 ```javascript linenums="1"
 var notification = require("notification");
@@ -75,7 +75,7 @@ function ledFlash(count, onTime, offTime) {
 }
 ```
 
-### Status Indication Patterns
+### Типовые схемы индикации
 
 ```javascript linenums="1"
 var notification = require("notification");
@@ -143,7 +143,7 @@ statusIndicator("info");      // Informational message
 statusIndicator("processing");// Long operation in progress
 ```
 
-### Advanced LED Patterns
+### Продвинутые эффекты подсветки
 
 ```javascript linenums="1"
 var notification = require("notification");
@@ -276,7 +276,7 @@ function progressIndicator(totalSteps) {
 }
 ```
 
-## Notification System
+## Система уведомлений
 
 ```javascript linenums="1"
 var notification = require("notification");
@@ -393,7 +393,7 @@ function demonstrateNotifications() {
 }
 ```
 
-### System Status Monitor
+### Монитор состояния системы
 
 ```javascript linenums="1"
 var dialog = require("dialog");
@@ -530,7 +530,7 @@ function formatUptime(ms) {
 }
 ```
 
-### Alert System
+### Система оповещений
 
 ```javascript linenums="1"
 var dialog = require("dialog");
@@ -788,7 +788,7 @@ function monitorAlerts(alerts) {
 }
 ```
 
-## LED Hardware Integration
+## Работа с аппаратной подсветкой
 
 ```javascript linenums="1"
 var notification = require("notification");

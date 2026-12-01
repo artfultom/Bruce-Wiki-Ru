@@ -8,43 +8,43 @@ todo: Formatting
 ---
 # TypeScript
 
-## Manual for Coding in TypeScript to Bruce
+## Как писать для Bruce на TypeScript
 
-To create a new Bruce application with **TypeScript support** and **modern JavaScript (ES6+) features**, use the interactive setup wizard (you need to have [node.js](https://nodejs.org/en){target="_blank" rel="noopener"} installed):
+Чтобы создать новое приложение для Bruce с **поддержкой TypeScript** и **современного JavaScript (ES6+)**, воспользуйтесь интерактивным мастером настройки (нужен установленный [node.js](https://nodejs.org/en){target="_blank" rel="noopener"}):
 
 ```sh
 npx create-bruce-app@latest
 ```
 
-Once the setup is complete, navigate to your project folder and start the application:
+Когда настройка завершена, перейдите в папку проекта и запустите приложение:
 
 ```sh
 cd my-bruce-app
 npm run start
 ```
 
-You can use `pnpm` or `yarn` instead of `npm` if preferred.
+Вместо `npm` при желании можно использовать `pnpm` или `yarn`.
 
-### Important: JavaScript Compatibility
+### Важно: совместимость с JavaScript
 
-If you **use the setup wizard (`npx create-bruce-app@latest`)**, your project will support **TypeScript** and **modern JavaScript features** like:
+Если вы **используете мастер настройки (`npx create-bruce-app@latest`)**, проект будет поддерживать **TypeScript** и **современные возможности JavaScript**:
 
-* ✅ **TypeScript support** – Write safer, more maintainable code.
-* ✅ **Function IntelliSense** – See available functions, expected parameters, and documentation directly in your editor.
-* ✅ **Error checking** – Get warnings and errors when using functions incorrectly.
-* ✅ **Modern JavaScript features** like:
-    * ✅ `let` and `const`.
-    * ✅ `for...of` loops.
-    * ✅ Arrow functions (`() => {}`).
-    * ✅ External npm module imports (`import isEven from "is-even";`).
-    * ❌ **No** `Object.entries()`, `Promise`, `async/await`, `setInterval`, `setTimeout` (for now).
+* ✅ **Поддержка TypeScript** — код безопаснее и проще в поддержке.
+* ✅ **IntelliSense для функций** — доступные функции, ожидаемые параметры и документация видны прямо в редакторе.
+* ✅ **Проверка ошибок** — при неправильном использовании функций вы получаете предупреждения и ошибки.
+* ✅ **Современные возможности JavaScript**, в том числе:
+    * ✅ `let` и `const`.
+    * ✅ циклы `for...of`.
+    * ✅ стрелочные функции (`() => {}`).
+    * ✅ импорт внешних npm-модулей (`import isEven from "is-even";`).
+    * ❌ **Нет** `Object.entries()`, `Promise`, `async/await`, `setInterval`, `setTimeout` (пока).
 
-### Uploading Your Scripts to Bruce
+### Как загрузить свои скрипты в Bruce
 
-When uploading scripts to Bruce, keep in mind:
+При загрузке скриптов в Bruce учитывайте:
 
-* **Only JavaScript (`.js`) files can be uploaded.**
-* If you have **TypeScript (`.ts`)** files, you must first **compile it to JavaScript** (`.js`).
-* The setup wizard automatically compiles TypeScript to JavaScript when you build your project. The `.js` file will be in `bundle/` folder.
+* **Загружать можно только файлы JavaScript (`.js`).**
+* Если у вас **файлы TypeScript (`.ts`)**, их сначала нужно **скомпилировать в JavaScript** (`.js`).
+* Мастер настройки компилирует TypeScript в JavaScript при сборке проекта. Итоговый `.js` лежит в папке `bundle/`.
 
-If you need **TypeScript** or **modern JavaScript features**, always create your project using the setup wizard.
+Если вам нужны **TypeScript** или **современные возможности JavaScript**, всегда создавайте проект через мастер настройки.

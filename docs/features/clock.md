@@ -1,12 +1,12 @@
-# Clock
+# Часы
 
-![Clock Main Menu](clock-main-menu.png)
+![Главное меню часов](clock-main-menu.png)
 
-Shows the clock on screen with the current time if synced over WiFi.
+Показывает на экране часы с текущим временем — при условии, что время синхронизировано по WiFi.
 
-![Clock](clock.png)
+![Часы](clock.png)
 
 
-## Settings
+## Настройки
 
-The time format and sync settings can be changed in the [Config](config.md) menu.
+Формат времени и параметры синхронизации меняются в меню [Config](config.md).

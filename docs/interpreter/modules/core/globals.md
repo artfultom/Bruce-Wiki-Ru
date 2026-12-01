@@ -2,21 +2,21 @@
 
 The Global module provides core JavaScript utilities and global functions that are available throughout the Bruce firmware JavaScript environment.
 
-## Global Utility Functions
+## Глобальные вспомогательные функции
 
 ### `delay(ms)`
 
 Pauses script execution for the specified number of milliseconds.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------- |
 | `ms`      | `number` | Delay time in milliseconds |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Simple delay
@@ -43,11 +43,11 @@ for (var i = 1; i <= 5; i++) {
 
 Returns the current timestamp in milliseconds since epoch (similar to `Date.now()`).
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `number` - Current timestamp in milliseconds
+**Возвращает:** `number` - Current timestamp in milliseconds
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Timing operations
@@ -80,22 +80,22 @@ measureFunction(function() {
 
 Generates random numbers with various parameter combinations.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | -------------------------- |
 | `min`     | `number, optional` | Minimum value (inclusive)  |
 | `max`     | `number, optional` | Maximum value (exclusive)  |
 
-**Returns:** `number` - Random number
+**Возвращает:** `number` - Random number
 
-**Overloads:**
+**Перегрузки:**
 
 - `random()` - Random value from 0 to RAND_MAX
 - `random(max)` - Random value from 0 to max (exclusive)
 - `random(min, max)` - Random value from min (inclusive) to max (exclusive)
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Random between 0 and RAND_MAX
@@ -137,15 +137,15 @@ function randomDelay() {
 
 Converts a value to an integer (similar to JavaScript's parseInt but simplified).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                        | Description       |
+| Параметр | Тип | Описание |
 | --------- | --------------------------  | ----------------- |
 | `value`   | `string\|number\|boolean`   | Value to convert  |
 
-**Returns:** `number` - Integer value or NaN if conversion fails
+**Возвращает:** `number` - Integer value or NaN if conversion fails
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // String to integer
@@ -188,15 +188,15 @@ if (userAge !== null) {
 
 Converts any value to its string representation.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description                       |
+| Параметр | Тип | Описание |
 | --------- | ------ | --------------------------------- |
 | `value`   | `any`  | Value to convert to string        |
 
-**Returns:** `string` - String representation of the value
+**Возвращает:** `string` - String representation of the value
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Number to string
@@ -224,15 +224,15 @@ console.log(formatMessage("ERROR", 404, "Not found"));
 
 Converts a numeric value to its hexadecimal string representation.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                        | Description       |
+| Параметр | Тип | Описание |
 | --------- | --------------------------- | ----------------- |
 | `value`   | `number\|string\|boolean`   | Value to convert  |
 
-**Returns:** `string` - Hexadecimal representation
+**Возвращает:** `string` - Hexadecimal representation
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Decimal to hex
@@ -263,15 +263,15 @@ console.log(formatColor(255, 128, 64)); // "#FF8040"
 
 Converts a string to lowercase.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description         |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------- |
-| `string`  | `string` | String to convert   |
+| `string` | `string` | Строка для преобразования |
 
-**Returns:** `string` - Lowercase string
+**Возвращает:** `string` - Lowercase string
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Basic conversion
@@ -313,15 +313,15 @@ processCommand("Stop");     // Works with any case
 
 Converts a string to uppercase.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description         |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------- |
-| `string`  | `string` | String to convert   |
+| `string` | `string` | Строка для преобразования |
 
-**Returns:** `string` - Uppercase string
+**Возвращает:** `string` - Uppercase string
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Basic conversion
@@ -359,18 +359,18 @@ displayTitle("System Status");
 
 Validates a condition and throws an error if it fails. Useful for debugging and testing.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter   | Type               | Description          |
+| Параметр | Тип | Описание |
 | ----------- | ------------------ | -------------------- |
 | `condition` | `boolean`          | Condition to test    |
 | `message`   | `string, optional` | Custom error message |
 
-**Returns:** `boolean` - Returns true if assertion passes
+**Возвращает:** `boolean` - Returns true if assertion passes
 
-**Throws:** TypeError if assertion fails
+**Исключения:** TypeError if assertion fails
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Basic assertions
@@ -412,15 +412,15 @@ function getArrayElement(arr, index) {
 
 Provides access to global objects/modules by name. A simplified module system.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter    | Type     | Description                            |
+| Параметр | Тип | Описание |
 | ------------ | -------- | -------------------------------------- |
 | `moduleName` | `string` | Name of the module/object to access    |
 
-**Returns:** The requested global object
+**Возвращает:** The requested global object
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Access modules dynamically
@@ -461,15 +461,15 @@ function loadPlugin(pluginName) {
 
 Terminates the current script execution. Available via `runtime.exit()` as well.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description               |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ------------------------- |
-| `code`    | `number, optional` | Exit code (default: 0)    |
+| `code` | `number, optional` | Код выхода (по умолчанию 0) |
 
-**Returns:** Does not return
+**Возвращает:** Does not return
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Simple exit
@@ -505,18 +505,18 @@ function gracefulExit() {
 }
 ```
 
-## Global Constants
+## Глобальные константы
 
 These constants are automatically available in the global scope:
 
-### Device Information
+### Сведения об устройстве
 
 - `BRUCE_VERSION` (string): Current Bruce firmware version
 - `BRUCE_PRICOLOR` (number): Primary UI color
 - `BRUCE_SECCOLOR` (number): Secondary UI color
 - `BRUCE_BGCOLOR` (number): Background color
 
-### GPIO Constants
+### Константы GPIO
 
 - `HIGH` (number): High logic level (1)
 - `LOW` (number): Low logic level (0)
@@ -527,12 +527,12 @@ These constants are automatically available in the global scope:
 - `PULLDOWN` (number): Pull-down resistor mode
 - `INPUT_PULLDOWN` (number): Input with pull-down
 
-### File Path Constants
+### Константы путей к файлам
 
 - `__filepath` (string): Full path to current script file
 - `__dirpath` (string): Directory path of current script
 
-**Example:**
+**Пример:**
 
 ```javascript
 // Using device constants
@@ -560,9 +560,9 @@ try {
 }
 ```
 
-## Utility Applications
+## Вспомогательные приложения
 
-### Timing and Benchmarking
+### Замеры времени и бенчмарки
 
 ```javascript
 // Uses global functions: now(), console.log(), random()
@@ -592,7 +592,7 @@ const results = benchmarkFunction(() => {
 }, 5000);
 ```
 
-### Random Data Generation
+### Генерация случайных данных
 
 ```javascript
 // Uses global functions: random(), now()
@@ -629,7 +629,7 @@ console.log("Random sensor data:", generateRandomData());
 console.log("Random ID:", randomString(8));
 ```
 
-### String Processing
+### Обработка строк
 
 ```javascript
 function formatText(text, options = {}) {
@@ -662,7 +662,7 @@ console.log(formatText("status", {
 }));
 ```
 
-### Validation and Testing
+### Проверка и тестирование
 
 ```javascript
 function validate(value, rules) {

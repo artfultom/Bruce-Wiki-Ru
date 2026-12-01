@@ -65,7 +65,7 @@ When uploading scripts to Bruce, keep in mind:
 
 Global variables and functions available in bruce js.
 
-### Example
+### Пример
 
 ```js
 console.log(now()); // console.log prints to serial monitor
@@ -104,18 +104,18 @@ println(__dirname); // prints current dirname
 
 ## Path
 
-Represents a file path along with its storage location.
+Представляет путь к файлу вместе с местом его хранения.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.pickFile({ fs: "user", path: "/" });
 ```
 
-### Properties
+### Свойства
 
-| Property | Type | Description |
+| Свойство | Тип | Описание |
 | -------------------------- | --------------------------- | ------------------------------------------------ |
 | <a id="fs"></a> `fs` | [`FileSystem`](#filesystem) | The storage medium where the file is located |
 | <a id="path-1"></a> `path` | `string` | The file path within the selected storage medium |
@@ -128,7 +128,7 @@ dialog.pickFile({ fs: "user", path: "/" });
 type FileSystem = "sd" | "littlefs" | null;
 ```
 
-Represents the storage medium where a file is located.
+Представляет носитель, на котором находится файл.
 
 * `'sd'` - File stored on SD card.
 * `'littlefs'` - File stored on LittleFS.
@@ -204,7 +204,7 @@ now(): number;
 
 Returns the current time in milliseconds since the epoch
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -220,13 +220,13 @@ delay(ms: number): void;
 
 Pauses execution for the specified number of milliseconds
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------- |
 | `ms` | `number` | The number of milliseconds to delay |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -238,15 +238,15 @@ Pauses execution for the specified number of milliseconds
 parse_int(text: string): number;
 ```
 
-Converts a string to a number
+Преобразует строку в число
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------------- |
-| `text` | `string` | The string to convert to a number |
+| `text` | `string` | Строка, которую нужно преобразовать в число |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -260,13 +260,13 @@ to_string(value: any): string;
 
 Converts a value to a string
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ----- | -------------------------------- |
 | `value` | `any` | The value to convert to a string |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -280,13 +280,13 @@ to_hex_string(text: string): string;
 
 Converts a hex string to a number
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------- |
 | `text` | `string` | The hex string to convert to a number |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -298,15 +298,15 @@ Converts a hex string to a number
 to_lower_case(text: string): string;
 ```
 
-Converts a string to a number
+Преобразует строку в число
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------------- |
-| `text` | `string` | The string to convert to a number |
+| `text` | `string` | Строка, которую нужно преобразовать в число |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -318,15 +318,15 @@ Converts a string to a number
 to_upper_case(text: string): string;
 ```
 
-Converts a string to a number
+Преобразует строку в число
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------------- |
-| `text` | `string` | The string to convert to a number |
+| `text` | `string` | Строка, которую нужно преобразовать в число |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -334,40 +334,40 @@ Converts a string to a number
 
 ## random()
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 random(min: number, max: number): number;
 ```
 
-Returns a pseudo-random number
+Возвращает псевдослучайное число
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------- |
 | `min` | `number` | Lower bound of the random value, inclusive (optional) |
-| `max` | `number` | Upper bound of the random value, exclusive |
+| `max` | `number` | Верхняя граница случайного значения, не включая её |
 
-#### Returns
+#### Возвращаемое значение
 
 `number`
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 random(max: number): number;
 ```
 
-Returns a pseudo-random number
+Возвращает псевдослучайное число
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------ |
-| `max` | `number` | Upper bound of the random value, exclusive |
+| `max` | `number` | Верхняя граница случайного значения, не включая её |
 
-#### Returns
+#### Возвращаемое значение
 
 `number`
 
@@ -381,13 +381,13 @@ println(...args: any[]): void;
 
 Prints text to serial monitor and display. Alias to [display.println](#displayprintln)().
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------- | ------------- |
-| ...`args` | `any`[] | Text content. |
+| ...`args` | `any`[] | Текст. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -401,20 +401,20 @@ require(module: string): any;
 
 Loads a module. List of modules: [modules](#modules).
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.message("Test.");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------ |
 | `module` | `string` | The name of the module to load |
 
-### Returns
+### Возвращаемое значение
 
 `any`
 
@@ -428,20 +428,20 @@ assert(assertion: boolean, message?: string): boolean;
 
 Throws an error if the assertion is false.
 
-### Example
+### Пример
 
 ```js
 assert(2 + 2 === 5); // Throws an error
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------- | --------- | --------------------------------------- |
 | `assertion` | `boolean` | Any boolean expression |
 | `message`? | `string` | The Error message if assertion is false |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -452,7 +452,7 @@ assert(2 + 2 === 5); // Throws an error
 
 Controls the audio.
 
-### Example
+### Пример
 
 ```js
 const audio = require("audio");
@@ -475,13 +475,13 @@ audio.playFile(filename: string): void;
 
 Plays an audio file from storage.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ------------------------------------------------ |
 | `filename` | `string` | The path to the audio file (e.g., "/sound.wav"). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -499,15 +499,15 @@ audio.tone(
 
 Plays a tone at the specified frequency for a given duration.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | -------------- | --------- | ------------------------------------------------------------------------- |
 | `frequency` | `number` | Frequency in Hz. |
 | `durationMs` | `number` | Duration in milliseconds. |
 | `nonBlocking`? | `boolean` | If true, the function will not play the tone if it would block execution. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -518,7 +518,7 @@ Plays a tone at the specified frequency for a given duration.
 
 Simulates USB keyboard input.
 
-### Example
+### Пример
 
 ```js
 const badusb = require("badusb");
@@ -551,7 +551,7 @@ badusb.setup(): void;
 
 Initializes the BadUSB module.
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -565,13 +565,13 @@ badusb.press(keycode: number): void;
 
 Simulates pressing a key using a keycode.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------- |
 | `keycode` | `number` | HID keycode of the key to press. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -585,13 +585,13 @@ badusb.pressRaw(hid_key: number): void;
 
 Simulates pressing a key using a raw HID key value.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------ |
 | `hid_key` | `number` | Raw HID key value. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -605,13 +605,13 @@ badusb.hold(keycode: number): void;
 
 Simulates holding down a key.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------- |
 | `keycode` | `number` | HID keycode of the key to hold. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -625,13 +625,13 @@ badusb.release(keycode: number): void;
 
 Releases a previously pressed key.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------- |
 | `keycode` | `number` | HID keycode of the key to release. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -645,7 +645,7 @@ badusb.releaseAll(): void;
 
 Releases all currently held keys.
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -659,13 +659,13 @@ badusb.print(message: string): void;
 
 Types a string as keyboard input.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------- |
-| `message` | `string` | The text to type. |
+| `message` | `string` | Текст для ввода. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -679,13 +679,13 @@ badusb.println(message: string): void;
 
 Types a string followed by an "Enter" key press.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------- |
-| `message` | `string` | The text to type. |
+| `message` | `string` | Текст для ввода. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -699,13 +699,13 @@ badusb.runFile(filename: string): void;
 
 Executes a script file from storage.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ---------------------------- |
 | `filename` | `string` | The path to the script file. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -716,7 +716,7 @@ Executes a script file from storage.
 
 Show device information.
 
-### Example
+### Пример
 
 ```js
 const device = require("device");
@@ -749,7 +749,7 @@ device.getName(): string;
 
 Retrieves the device's name.
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -765,7 +765,7 @@ device.getBoard(): string;
 
 Retrieves the board type.
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -781,7 +781,7 @@ device.getModel(): string;
 
 Retrieves the model name.
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -797,7 +797,7 @@ device.getBatteryCharge(): number;
 
 Retrieves the current battery charge level.
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -820,7 +820,7 @@ device.getFreeHeapSize(): {
 
 Retrieves information about the device's memory usage.
 
-### Returns
+### Возвращаемое значение
 
 ```ts
 {
@@ -842,7 +842,7 @@ An object containing RAM and PSRAM statistics:
 * `psram_free`: Free PSRAM available (in bytes).
 * `psram_size`: Total PSRAM size (in bytes).
 
-| Name | Type |
+| Имя | Тип |
 | ------------------------ | -------- |
 | `ram_free` | `number` |
 | `ram_min_free` | `number` |
@@ -858,7 +858,7 @@ An object containing RAM and PSRAM statistics:
 
 Displays dialog messages and user interactions.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -898,7 +898,7 @@ dialog.drawStatusBar(): void;
 
 Draws Bruce's status bar
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -919,7 +919,7 @@ dialog.message(
 
 Displays a message dialog with up to three choices.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -933,9 +933,9 @@ const choice = dialog.message("Choose:", {
 if (choice === "right") console.log("User chose Yes!");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `message` | `string` | The message to display. |
 | `buttons`? | \{ `left`: `string`; `center`: `string`; `right`: `string`; \} | If `true`, waits for a key press before closing (default: `false`). If an object, displays up to three buttons with custom labels. |
@@ -943,7 +943,7 @@ if (choice === "right") console.log("User chose Yes!");
 | `buttons.center`? | `string` | - |
 | `buttons.right`? | `string` | - |
 
-### Returns
+### Возвращаемое значение
 
 `void` \| `"left"` \| `"center"` \| `"right"`
 
@@ -959,21 +959,21 @@ dialog.info(message: string, waitForKeyPress?: boolean): void;
 
 Displays an info notification (Blue background).
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.info("Operation completed successfully.");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------ | --------- | ------------------------------------------------------------------- |
 | `message` | `string` | The info message to display. |
-| `waitForKeyPress`? | `boolean` | If `true`, waits for a key press before closing (default: `false`). |
+| `waitForKeyPress`? | `boolean` | Если `true`, перед закрытием ждёт нажатия клавиши (по умолчанию `false`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -987,21 +987,21 @@ dialog.success(message: string, waitForKeyPress?: boolean): void;
 
 Displays an success notification (Green background).
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.success("Operation completed successfully.");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------ | --------- | ------------------------------------------------------------------- |
 | `message` | `string` | The success message to display. |
-| `waitForKeyPress`? | `boolean` | If `true`, waits for a key press before closing (default: `false`). |
+| `waitForKeyPress`? | `boolean` | Если `true`, перед закрытием ждёт нажатия клавиши (по умолчанию `false`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1015,21 +1015,21 @@ dialog.warning(message: string, waitForKeyPress?: boolean): void;
 
 Displays an warning notification (Yellow background).
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.warning("Warning!");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------ | --------- | ------------------------------------------------------------------- |
 | `message` | `string` | The warning message to display. |
-| `waitForKeyPress`? | `boolean` | If `true`, waits for a key press before closing (default: `false`). |
+| `waitForKeyPress`? | `boolean` | Если `true`, перед закрытием ждёт нажатия клавиши (по умолчанию `false`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1043,21 +1043,21 @@ dialog.error(message: string, waitForKeyPress?: boolean): void;
 
 Displays an error notification (Red background).
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.error("An error occurred!", true);
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------ | --------- | ------------------------------------------------------------------- |
 | `message` | `string` | The error message to display. |
-| `waitForKeyPress`? | `boolean` | If `true`, waits for a key press before closing (default: `false`). |
+| `waitForKeyPress`? | `boolean` | Если `true`, перед закрытием ждёт нажатия клавиши (по умолчанию `false`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1073,7 +1073,7 @@ dialog.choice(
 
 Displays a choice dialog and returns the selected option.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -1094,13 +1094,13 @@ const selectedObject = dialog.choice(optionsObject);
 console.log("selectedObject:", selectedObject); // it should print "go_back", "cancel" or "quit"
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `values` | `string`[] \| \[`string`, `string`\][] \| \{\} \| `string`[][] | An array of options to choose from. Can also be nested array or object. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -1116,7 +1116,7 @@ dialog.pickFile(path?: string, extension?: string): string;
 
 Opens a file picker dialog and returns the selected file path.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -1124,14 +1124,14 @@ const filePath = dialog.pickFile("/documents", "txt");
 dialog.viewFile(filePath);
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------ | -------- | -------------------------------------- |
 | `path`? | `string` | The initial directory path (optional). |
 | `extension`? | `string` | The file extension filter (optional). |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -1145,21 +1145,21 @@ The selected file path or `null` if no file is chosen.
 dialog.prompt(title?: string, valueLength?: number, value?: string): string;
 ```
 
-Opens an on-screen keyboard for user input.
+Открывает экранную клавиатуру для ввода.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | -------------- | -------- | ---------------------------------- |
 | `title`? | `string` | Title of the keyboard prompt. |
 | `valueLength`? | `number` | Maximum length of the input value. |
 | `value`? | `string` | Initial value to display. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
-User input.
+Ввод пользователя.
 
 ---
 
@@ -1170,10 +1170,10 @@ dialog.viewFile(path: string): void;
 ```
 
 Opens and displays a file in a viewer.
-Displays a window where the user can scroll and exit.
-Blocks execution until the user exits.
+Показывает окно, в котором пользователь может прокручивать содержимое и выходить.
+Блокирует выполнение, пока пользователь не выйдет.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -1181,13 +1181,13 @@ const filePath = dialog.pickFile("/documents", "txt");
 dialog.viewFile(filePath);
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------- |
 | `path` | `string` | The file path to view. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1200,24 +1200,24 @@ dialog.viewText(text: string, title?: string): void;
 ```
 
 Opens and displays text in a viewer.
-Displays a window where the user can scroll and exit.
-Blocks execution until the user exits.
+Показывает окно, в котором пользователь может прокручивать содержимое и выходить.
+Блокирует выполнение, пока пользователь не выйдет.
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
 dialog.viewText("text to display");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------------- |
-| `text` | `string` | The text to view. |
+| `text` | `string` | Текст для просмотра. |
 | `title`? | `string` | The optional title of the viewer window. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1247,7 +1247,7 @@ follow links in text, and much more.
 You can find example of the implementation here:
 https://github.com/Tawank/bruce-js-tooling/tree/master/examples/browser-bruce
 
-### Example
+### Пример
 
 ```js
 const dialog = require("dialog");
@@ -1264,11 +1264,11 @@ while (true) {
 }
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `text` | `string` | The text to view. |
+| `text` | `string` | Текст для просмотра. |
 | `options`? | \{ `fontSize`: `number`; `startX`: `number`; `startY`: `number`; `width`: `number`; `height`: `number`; `indentWrappedLines`: `boolean`; \} | The text viewer options. |
 | `options.fontSize`? | `number` | - |
 | `options.startX`? | `number` | - |
@@ -1277,7 +1277,7 @@ while (true) {
 | `options.height`? | `number` | - |
 | `options.indentWrappedLines`? | `boolean` | - |
 
-### Returns
+### Возвращаемое значение
 
 `TextViewer`
 
@@ -1290,7 +1290,7 @@ A `TextViewer` instance with manual controls.
 
 Controls the TFT Display
 
-### Example
+### Пример
 
 ```js
 const display = require("display");
@@ -1344,15 +1344,15 @@ display.color(r: number, g: number, b: number): number;
 
 Converts RGB values to a display-compatible color format.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
 | `r` | `number` | Red (0-255) |
 | `g` | `number` | Green (0-255) |
 | `b` | `number` | Blue (0-255) |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -1366,15 +1366,15 @@ A numeric representation of the color.
 display.fill(color: number): void;
 ```
 
-Fills the entire screen with the specified color.
+Заливает весь экран указанным цветом.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------------- |
 | `color` | `number` | Color value (use `display.color(r, g, b)` to generate one). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1388,14 +1388,14 @@ display.setCursor(x: number, y: number): void;
 
 Sets the cursor position for text rendering.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1408,15 +1408,15 @@ display.print(...args: any[]): void;
 ```
 
 Prints text at the current cursor position.
-It also prints text to the Serial Monitor for devices without screen.
+Текст также выводится в монитор порта на устройствах без экрана.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------- | ------------- |
-| ...`args` | `any`[] | Text content. |
+| ...`args` | `any`[] | Текст. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1429,15 +1429,15 @@ display.println(...args: any[]): void;
 ```
 
 Prints text followed by a newline at the current cursor position.
-It also prints text to the Serial Monitor for devices without screen.
+Текст также выводится в монитор порта на устройствах без экрана.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------- | ------------- |
-| ...`args` | `any`[] | Text content. |
+| ...`args` | `any`[] | Текст. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1451,13 +1451,13 @@ display.setTextColor(color: number): void;
 
 Sets the text color.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------------------------------- |
 | `color` | `number` | Text color (use `display.color(r, g, b)` to generate one). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1474,21 +1474,21 @@ display.setTextAlign(
 
 Sets the text alignment and baseline for rendering text.
 
-### Example
+### Пример
 
 ```js
 display.setTextAlign(1, 2); // Center align, bottom baseline
 display.drawText(50, 50, "Hello!");
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------- | ----------------------------------------------------------------- | --------------------------------- |
 | `align` | `number` \| `"left"` \| `"center"` \| `"right"` | Horizontal alignment of the text. |
 | `baseline`? | `number` \| `"top"` \| `"middle"` \| `"bottom"` \| `"alphabetic"` | Vertical alignment of the text. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1502,13 +1502,13 @@ display.setTextSize(size: number): void;
 
 Sets the text size.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
 | `size` | `number` | Text size. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1522,15 +1522,15 @@ display.drawText(text: string | number | boolean, x: number, y: number): void;
 
 Draws text at the specified position.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------------------------------- | -------------------- |
 | `text` | `string` \| `number` \| `boolean` | The text to display. |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1548,15 +1548,15 @@ display.drawString(
 
 Draws a string at the specified position (alias for `drawText`).
 
-### Parameters
+### Параметры
 
-| Parameter | Type |
+| Параметр | Тип |
 | --------- | --------------------------------- |
 | `text` | `string` \| `number` \| `boolean` |
 | `x` | `number` |
 | `y` | `number` |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1570,15 +1570,15 @@ display.drawPixel(x: number, y: number, color: number): void;
 
 Draws a single pixel on the display.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
 | `color` | `number` | Pixel color (use `display.color(r, g, b)` to generate one). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1596,11 +1596,11 @@ display.drawLine(
 ): void;
 ```
 
-Draws a line between two points.
+Рисует линию между двумя точками.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------------------------------- |
 | `x` | `number` | Start X-coordinate. |
 | `y` | `number` | Start Y-coordinate. |
@@ -1608,7 +1608,7 @@ Draws a line between two points.
 | `y2` | `number` | End Y-coordinate. |
 | `color` | `number` | Line color (use `display.color(r, g, b)` to generate one). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1626,19 +1626,19 @@ display.drawRect(
 ): void;
 ```
 
-Draws a rectangle outline.
+Рисует контур прямоугольника.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `width` | `number` | Rectangle width. |
-| `height` | `number` | Rectangle height. |
-| `color` | `number` | Outline color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `width` | `number` | Ширина прямоугольника. |
+| `height` | `number` | Высота прямоугольника. |
+| `color` | `number` | Цвет контура (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1656,19 +1656,19 @@ display.drawFillRect(
 ): void;
 ```
 
-Draws a filled rectangle.
+Рисует залитый прямоугольник.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `width` | `number` | Rectangle width. |
-| `height` | `number` | Rectangle height. |
-| `color` | `number` | Color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `width` | `number` | Ширина прямоугольника. |
+| `height` | `number` | Высота прямоугольника. |
+| `color` | `number` | Цвет (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1690,19 +1690,19 @@ display.drawFillRectGradient(
 
 Draws a filled gradient rectangle.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------- | ------------------------------ | ------------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `width` | `number` | Rectangle width. |
-| `height` | `number` | Rectangle height. |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `width` | `number` | Ширина прямоугольника. |
+| `height` | `number` | Высота прямоугольника. |
 | `color1` | `number` | Color 1 (use `display.color(r, g, b)` to generate one). |
 | `color2` | `number` | Color 2 (use `display.color(r, g, b)` to generate one). |
 | `direction` | `"horizontal"` \| `"vertical"` | `'horizontal'` or `'vertical'`. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1723,18 +1723,18 @@ display.drawRoundRect(
 
 Draws a round rectangle.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `width` | `number` | Rectangle width. |
-| `height` | `number` | Rectangle height. |
-| `radius` | `number` | Rectangle radius. |
-| `color` | `number` | Outline color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `width` | `number` | Ширина прямоугольника. |
+| `height` | `number` | Высота прямоугольника. |
+| `radius` | `number` | Радиус скругления прямоугольника. |
+| `color` | `number` | Цвет контура (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1755,18 +1755,18 @@ display.drawFillRoundRect(
 
 Draws a filled round rectangle.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `width` | `number` | Rectangle width. |
-| `height` | `number` | Rectangle height. |
-| `radius` | `number` | Rectangle radius. |
-| `color` | `number` | Color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `width` | `number` | Ширина прямоугольника. |
+| `height` | `number` | Высота прямоугольника. |
+| `radius` | `number` | Радиус скругления прямоугольника. |
+| `color` | `number` | Цвет (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1780,16 +1780,16 @@ display.drawCircle(x: number, y: number, r: number, color: number): void;
 
 Draws a circle.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `r` | `number` | Circle radius. |
-| `color` | `number` | Outline color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `r` | `number` | Радиус окружности. |
+| `color` | `number` | Цвет контура (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1801,18 +1801,18 @@ Draws a circle.
 display.drawFillCircle(x: number, y: number, r: number, color: number): void;
 ```
 
-Draws a filled circle.
+Рисует залитую окружность.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------------------- |
-| `x` | `number` | X-coordinate. |
-| `y` | `number` | Y-coordinate. |
-| `r` | `number` | Circle radius. |
-| `color` | `number` | Color (use `display.color(r, g, b)` to generate one). |
+| `x` | `number` | Координата X. |
+| `y` | `number` | Координата Y. |
+| `r` | `number` | Радиус окружности. |
+| `color` | `number` | Цвет (можно получить через `display.color(r, g, b)`). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1836,19 +1836,19 @@ Draws a monochrome bitmap (XBM Bitmap) at the specified position on the screen.
 You can convert images to this format using this online converter:
 https://www.online-utility.org/image/convert/to/XBM
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------- | ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `x` | `number` | X-coordinate for the bitmap. |
-| `y` | `number` | Y-coordinate for the bitmap. |
+| `x` | `number` | Координата X для битмапа. |
+| `y` | `number` | Координата Y для битмапа. |
 | `bitmap` | `ArrayBuffer` | The bitmap data stored in an ArrayBuffer (1-bit per pixel). |
-| `width` | `number` | The width of the bitmap in pixels. |
-| `height` | `number` | The height of the bitmap in pixels. |
+| `width` | `number` | Ширина битмапа в пикселях. |
+| `height` | `number` | Высота битмапа в пикселях. |
 | `fgColor` | `number` | The foreground color (used for `1` bits in the bitmap). |
 | `bgColor`? | `number` | (Optional) The background color (used for `0` bits in the bitmap). If not provided then the background is transparent. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1870,19 +1870,19 @@ display.drawBitmap(
 
 Draws a bitmap at the specified position on the screen.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `x` | `number` | X-coordinate for the bitmap. |
-| `y` | `number` | Y-coordinate for the bitmap. |
+| `x` | `number` | Координата X для битмапа. |
+| `y` | `number` | Координата Y для битмапа. |
 | `bitmap` | `ArrayBuffer` | The bitmap data stored in an `ArrayBuffer`. The format depends on `bpp`: - `16 bpp`: Each pixel is a 16-bit color value (RGB565). - `8 bpp`: Each pixel is an 8-bit color value (RGB332). - `4 bpp`: Each pixel is a 4-bit index into `palette` (2 pixels per byte). - `1 bpp`: Each pixel is a 1-bit index into `palette` (8 pixels per byte). |
-| `width` | `number` | The width of the bitmap in pixels. |
-| `height` | `number` | The height of the bitmap in pixels. |
+| `width` | `number` | Ширина битмапа в пикселях. |
+| `height` | `number` | Высота битмапа в пикселях. |
 | `bpp` | `1` \| `4` \| `8` \| `16` | Bits per pixel (16, 8, 4, or 1). |
 | `palette`? | `ArrayBuffer` | A color palette used **only** when `bpp` is 4 or 1. Each entry is a 16-bit color (RGB565). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1901,16 +1901,16 @@ display.drawJpg(
 
 Draws a JPG image on the display.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the JPG file. Supports: - A string path (e.g., "/images/photo.jpg"). - A `Path` object specifying storage \{ fs: "sd", path: "/images/photo.jpg" \}. |
-| `x`? | `number` | X-coordinate. |
-| `y`? | `number` | Y-coordinate. |
+| `x`? | `number` | Координата X. |
+| `y`? | `number` | Координата Y. |
 | `center`? | `boolean` | - |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1930,17 +1930,17 @@ display.drawGif(
 
 Draws a GIF image on the display.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the GIF file. Supports: - A string path (e.g., "/images/anim.gif"). - A `Path` object specifying storage \{ fs: "sd", path: "/images/anim.gif" \}. |
-| `x`? | `number` | X-coordinate. |
-| `y`? | `number` | Y-coordinate. |
+| `x`? | `number` | Координата X. |
+| `y`? | `number` | Координата Y. |
 | `center`? | `boolean` | Whether to center the image. |
 | `playDurationMs`? | `number` | Duration to play the GIF. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -1954,13 +1954,13 @@ display.gifOpen(path: string | Path): Gif;
 
 Opens a GIF for manual frame playback.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the GIF file. Supports: - A string path (e.g., "/images/anim.gif"). - A `Path` object specifying storage \{ fs: "sd", path: "/images/anim.gif" \}. |
 
-### Returns
+### Возвращаемое значение
 
 `Gif`
 
@@ -1976,7 +1976,7 @@ display.width(): number;
 
 Gets the display width.
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -1992,7 +1992,7 @@ display.height(): number;
 
 Gets the display height.
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -2005,7 +2005,7 @@ Display height in pixels.
 
 GPIO (General Purpose Input/Output) ports
 
-### Example
+### Пример
 
 ```js
 const gpio = require("gpio");
@@ -2042,14 +2042,14 @@ gpio.pinMode(pin: string | number, mode: Mode): void;
 
 Configures the specified pin mode.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ---------------------------------------------- |
 | `pin` | `string` \| `number` | GPIO pin number or name (e.g., `26` or "G26"). |
 | `mode` | `Mode` | Pin mode (`INPUT`, `OUTPUT`, `PULLUP`, etc.). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2061,16 +2061,16 @@ Configures the specified pin mode.
 gpio.digitalWrite(pin: string | number, value: boolean | PinValue): void;
 ```
 
-Writes a digital value to a pin.
+Записывает цифровое значение на вывод.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ----------------------- | ------------------------------- |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 | `value` | `boolean` \| `PinValue` | `HIGH`/`LOW` or `true`/`false`. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2084,13 +2084,13 @@ gpio.digitalRead(pin: string | number): number;
 
 Reads the digital state of a pin.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ------------------------ |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -2104,16 +2104,16 @@ Reads the digital state of a pin.
 gpio.analogWrite(pin: string | number, value: number): void;
 ```
 
-Writes an analog value (PWM) to a pin.
+Записывает аналоговое значение (ШИМ) на вывод.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ------------------------ |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 | `value` | `number` | PWM duty cycle (0-255). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2127,13 +2127,13 @@ gpio.analogRead(pin: string | number): number;
 
 Reads the analog value from a pin.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ------------------------ |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -2149,13 +2149,13 @@ gpio.touchRead(pin: string | number): number;
 
 Reads the capacitive touch sensor value from a pin.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ------------------------ |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -2171,14 +2171,14 @@ gpio.dacWrite(pin: string | number, value: number): void;
 
 Writes a DAC (Digital-to-Analog) value to a pin.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------------------- | ------------------------ |
-| `pin` | `string` \| `number` | GPIO pin number or name. |
+| `pin` | `string` \| `number` | Номер или имя вывода GPIO. |
 | `value` | `number` | DAC value (0-255). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2196,15 +2196,15 @@ gpio.ledcSetup(
 
 Configures an LEDC (PWM) channel with a specific frequency and resolution.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------- | -------- | -------------------------------------------------- |
-| `channel` | `number` | LEDC channel number (0–15). |
+| `channel` | `number` | Номер канала LEDC (0–15). |
 | `freq` | `number` | PWM frequency in Hz. |
 | `resolution_bits` | `number` | Resolution (1–16 bits, defining duty cycle range). |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
@@ -2220,18 +2220,18 @@ gpio.ledcAttachPin(pin: number, channel: number): number;
 
 Attaches a GPIO pin to an LEDC (PWM) channel.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------- |
 | `pin` | `number` | GPIO pin number. |
-| `channel` | `number` | LEDC channel number (0–15). |
+| `channel` | `number` | Номер канала LEDC (0–15). |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
-`0` on success, non-zero on failure.
+`0` при успехе, ненулевое значение при ошибке.
 
 ---
 
@@ -2243,18 +2243,18 @@ gpio.ledcWrite(channel: number, duty: number): number;
 
 Sets the PWM duty cycle for a specific LEDC (PWM) channel.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------ |
-| `channel` | `number` | LEDC channel number (0–15). |
+| `channel` | `number` | Номер канала LEDC (0–15). |
 | `duty` | `number` | Duty cycle (0 to `2^resolution_bits - 1`). |
 
-### Returns
+### Возвращаемое значение
 
 `number`
 
-`0` on success, non-zero on failure.
+`0` при успехе, ненулевое значение при ошибке.
 
 
 <a name="irmd"></a>
@@ -2263,7 +2263,7 @@ Sets the PWM duty cycle for a specific LEDC (PWM) channel.
 
 Interacting with infrared (IR) signals.
 
-### Example
+### Пример
 
 ```js
 const ir = require("ir");
@@ -2294,13 +2294,13 @@ ir.read(timeoutSeconds: number): string;
 
 Reads an infrared signal within a given timeout.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------------- | -------- | ---------------------------- |
-| `timeoutSeconds` | `number` | Timeout duration in seconds. |
+| `timeoutSeconds` | `number` | Таймаут в секундах. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -2316,13 +2316,13 @@ ir.readRaw(timeoutSeconds: number): string;
 
 Reads an infrared signal in raw format within a given timeout.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------------- | -------- | ---------------------------- |
-| `timeoutSeconds` | `number` | Timeout duration in seconds. |
+| `timeoutSeconds` | `number` | Таймаут в секундах. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -2338,17 +2338,17 @@ ir.transmitFile(path: string): boolean;
 
 Transmits an infrared signal stored in a file.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------- |
 | `path` | `string` | Path to the IR signal file. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the transmission was successful, otherwise `false`.
+`true`, если передача прошла успешно, иначе `false`.
 
 
 <a name="keyboardmd"></a>
@@ -2357,7 +2357,7 @@ Transmits an infrared signal stored in a file.
 
 Access the keyboard input.
 
-### Example
+### Пример
 
 ```js
 const keyboard = require("keyboard");
@@ -2389,7 +2389,7 @@ keyboard.getKeysPressed(): string[];
 
 Gets a list of currently pressed keys.
 
-### Returns
+### Возвращаемое значение
 
 `string`[]
 
@@ -2405,17 +2405,17 @@ keyboard.getPrevPress(hold?: boolean): boolean;
 
 Checks if the "previous" button was pressed.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hold`? | `boolean` | If `true`, returns `true` as long as any button is held down. If `false` or omitted, returns `true` only on press and repeats every X ms. Default: `false`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the button was pressed, otherwise `false`.
+`true`, если кнопка была нажата, иначе `false`.
 
 ---
 
@@ -2427,17 +2427,17 @@ keyboard.getSelPress(hold?: boolean): boolean;
 
 Checks if the "select" button was pressed.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hold`? | `boolean` | If `true`, returns `true` as long as any button is held down. If `false` or omitted, returns `true` only on press and repeats every X ms. Default: `false`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the button was pressed, otherwise `false`.
+`true`, если кнопка была нажата, иначе `false`.
 
 ---
 
@@ -2449,17 +2449,17 @@ keyboard.getNextPress(hold?: boolean): boolean;
 
 Checks if the "next" button was pressed.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hold`? | `boolean` | If `true`, returns `true` as long as any button is held down. If `false` or omitted, returns `true` only on press and repeats every X ms. Default: `false`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the button was pressed, otherwise `false`.
+`true`, если кнопка была нажата, иначе `false`.
 
 ---
 
@@ -2471,17 +2471,17 @@ keyboard.getEscPress(hold?: boolean): boolean;
 
 Checks if the "esc" button was pressed.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hold`? | `boolean` | If `true`, returns `true` as long as any button is held down. If `false` or omitted, returns `true` only on press and repeats every X ms. Default: `false`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the button was pressed, otherwise `false`.
+`true`, если кнопка была нажата, иначе `false`.
 
 ---
 
@@ -2491,15 +2491,15 @@ Checks if the "esc" button was pressed.
 keyboard.getAnyPress(hold?: boolean): boolean;
 ```
 
-Checks if any button was pressed.
+Проверяет, была ли нажата какая-либо кнопка.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hold`? | `boolean` | If `true`, returns `true` as long as any button is held down. If `false` or omitted, returns `true` only on press and repeats every X ms. Default: `false`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2513,21 +2513,21 @@ Checks if any button was pressed.
 keyboard.keyboard(title: string, valueLength: number, value: string): string;
 ```
 
-Opens an on-screen keyboard for user input.
+Открывает экранную клавиатуру для ввода.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------- | -------- | ---------------------------------- |
 | `title` | `string` | Title of the keyboard prompt. |
 | `valueLength` | `number` | Maximum length of the input value. |
 | `value` | `string` | Initial value to display. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
-User input.
+Ввод пользователя.
 
 
 <a name="notificationmd"></a>
@@ -2536,7 +2536,7 @@ User input.
 
 Controls the notification LED.
 
-### Example
+### Пример
 
 ```js
 const notification = require("notification");
@@ -2569,13 +2569,13 @@ delay(ms);
 digitalWrite(19, LOW);
 ```
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------ | --------------------------------- | ----------------------------------------------------------- |
 | `durationMs` | `number` \| `"short"` \| `"long"` | Duration in milliseconds for how long the LED should blink. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2586,7 +2586,7 @@ digitalWrite(19, LOW);
 
 Serial communication.
 
-### Example
+### Пример
 
 ```js
 const serial = require("serial");
@@ -2613,13 +2613,13 @@ serial.print(...args: any[]): void;
 
 Sends a message over the serial connection without a newline.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------- | -------------------- |
-| ...`args` | `any`[] | The values to print. |
+| ...`args` | `any`[] | Значения для вывода. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2633,13 +2633,13 @@ serial.println(...args: any[]): void;
 
 Sends a message over the serial connection with a newline at the end.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------- | -------------------- |
-| ...`args` | `any`[] | The values to print. |
+| ...`args` | `any`[] | Значения для вывода. |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -2653,13 +2653,13 @@ serial.readln(timeoutInMiliseconds?: number): string;
 
 Reads a line of input from the serial connection.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------- | -------- | ------------------------------------------------------------------ |
 | `timeoutInMiliseconds`? | `number` | The time (in miliseconds) to wait for a connection before failing. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -2675,13 +2675,13 @@ serial.cmd(command: string): boolean;
 
 Executes a serial command list: controlling-device/serial.md.
 
-### Parameters
+### Параметры
 
-| Parameter | Type |
+| Параметр | Тип |
 | --------- | -------- |
 | `command` | `string` |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2696,7 +2696,7 @@ File storage operations.
 
 This module provides functions for reading, writing, listing, renaming, and deleting files on different storage types.
 
-### Example
+### Пример
 
 ```js
 const storage = require("storage");
@@ -2747,7 +2747,7 @@ storage.rmdir("/data/newdir");
 
 Directory entry representing a file or directory.
 
-### Properties
+### Свойства
 
 | Property | Type |
 | -------------------------------------- | --------- |
@@ -2759,50 +2759,50 @@ Directory entry representing a file or directory.
 
 ## storage.read()
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 storage.read(path: string | Path, binary?: false): string;
 ```
 
-Reads the content of a file.
+Читает содержимое файла.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the file. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 | `binary`? | `false` | If `true`, returns the file content as a `Uint8Array` (default: `false`). |
 
-#### Returns
+#### Возвращаемое значение
 
 `string`
 
-The file content as:
+Содержимое файла в виде:
 
 * A `string` if `binary` is `false` or omitted.
 * A `Uint8Array` if `binary` is `true`.
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 storage.read(path: string | Path, binary: true): Uint8Array;
 ```
 
-Reads the content of a file.
+Читает содержимое файла.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the file. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 | `binary` | `true` | If `true`, returns the file content as a `Uint8Array` (default: `false`). |
 
-#### Returns
+#### Возвращаемое значение
 
 `Uint8Array`
 
-The file content as:
+Содержимое файла в виде:
 
 * A `string` if `binary` is `false` or omitted.
 * A `Uint8Array` if `binary` is `true`.
@@ -2822,16 +2822,16 @@ storage.write(
 
 Writes data to a file, optionally inserting at a specific position.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `path` | `string` \| [`Path`](#path) | The file path. Supports: - A string like `"/file.txt"`. - A `Path` object like `{ fs: "sd", path: "/file.txt" }`. |
 | `data` | `string` \| `Uint8Array` | The content to write. Can be a `string` or `Uint8Array`. |
 | `mode`? | `"write"` \| `"append"` | How to write: - `"write"` (default): Replace the file content. - `"append"`: Add to the end of the file. |
 | `position`? | `string` \| `number` | Where to insert the data: - A `number`: Insert at this byte position. - A `string`: Insert **before** the first time this text appears. - `"end"`: Add to the end (default for `"append"` mode). |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2841,7 +2841,7 @@ Writes data to a file, optionally inserting at a specific position.
 
 ## storage.readdir()
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 storage.readdir(
@@ -2852,23 +2852,23 @@ storage.readdir(
 ): string[];
 ```
 
-Lists the contents of a directory.
+Выводит список содержимого каталога.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The directory path. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 | `options`? | \{ `withFileTypes`: `false`; \} | - |
 | `options.withFileTypes`? | `false` | - |
 
-#### Returns
+#### Возвращаемое значение
 
 `string`[]
 
 An array of files and directories names in the directory.
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 storage.readdir(
@@ -2879,17 +2879,17 @@ storage.readdir(
 ): Dirent[];
 ```
 
-Lists the contents of a directory.
+Выводит список содержимого каталога.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The directory path. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 | `options` | \{ `withFileTypes`: `true`; \} | If `{ withFileTypes: true }`, returns an array of `Dirent` objects with file type info. |
 | `options.withFileTypes` | `true` | - |
 
-#### Returns
+#### Возвращаемое значение
 
 [`Dirent`](#storagedirent)[]
 
@@ -2905,14 +2905,14 @@ storage.rename(oldPath: string | Path, newPath: string): boolean;
 
 Renames a file or directory.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `oldPath` | `string` \| [`Path`](#path) | The current path of the file or directory. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 | `newPath` | `string` | The new path. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2928,13 +2928,13 @@ storage.remove(path: string | Path): boolean;
 
 Deletes a file or directory.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path of the file or directory to delete. Supports: - A string path (e.g., `"/file.txt"`). - A `Path` object specifying storage `{ fs: "sd", path: "/file.txt" }`. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2950,13 +2950,13 @@ storage.mkdir(path: string | Path): boolean;
 
 Creates a directory, including parent directories if necessary.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | -------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the directory. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2970,15 +2970,15 @@ Creates a directory, including parent directories if necessary.
 storage.rmdir(path: string | Path): boolean;
 ```
 
-Removes an empty directory.
+Удаляет пустой каталог.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | ------------------------------------- | -------------------------- |
 | `path` | `string` \| [`Path`](#path) | The path to the directory. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -2993,7 +2993,7 @@ Sub-GHz communication.
 
 This module allows interaction with Sub-GHz frequencies for reading and transmitting data.
 
-### Example
+### Пример
 
 ```js
 const subghz = require("subghz");
@@ -3029,13 +3029,13 @@ subghz.setFrequency(freq: number): void;
 
 Sets the frequency for Sub-GHz communication.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------------------------- |
 | `freq` | `number` | Frequency in MHz (e.g., 433 for 433 MHz). |
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -3049,13 +3049,13 @@ subghz.read(timeoutSeconds: number): string;
 
 Reads an incoming signal.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------------- | -------- | --------------------------------------------- |
-| `timeoutSeconds` | `number` | Maximum time in seconds to wait for a signal. |
+| `timeoutSeconds` | `number` | Максимальное время ожидания сигнала в секундах. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -3071,13 +3071,13 @@ subghz.readRaw(timeoutSeconds: number): string;
 
 Reads raw incoming signal data.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------------- | -------- | --------------------------------------------- |
-| `timeoutSeconds` | `number` | Maximum time in seconds to wait for a signal. |
+| `timeoutSeconds` | `number` | Максимальное время ожидания сигнала в секундах. |
 
-### Returns
+### Возвращаемое значение
 
 `string`
 
@@ -3093,17 +3093,17 @@ subghz.transmitFile(filename: string): boolean;
 
 Transmits a saved signal from a file.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ------------------------------------------------------- |
 | `filename` | `string` | The path to the file containing the signal to transmit. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
-`true` if the transmission was successful, otherwise `false`.
+`true`, если передача прошла успешно, иначе `false`.
 
 
 <a name="wifimd"></a>
@@ -3112,7 +3112,7 @@ Transmits a saved signal from a file.
 
 Wi-Fi connection and HTTP requests.
 
-### Example
+### Пример
 
 ```js
 const wifi = require("wifi");
@@ -3150,7 +3150,7 @@ wifi.connected(): boolean;
 
 Checks if the device is connected to a Wi-Fi network.
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -3170,15 +3170,15 @@ wifi.connect(
 
 Connects to a Wi-Fi network.
 
-### Parameters
+### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------ | -------- | -------------------------------------------------------------- |
 | `ssid` | `string` | The name of the Wi-Fi network (SSID). |
 | `timeoutInSeconds` | `number` | The time (in seconds) to wait for a connection before failing. |
 | `password` | `string` | The Wi-Fi password. |
 
-### Returns
+### Возвращаемое значение
 
 `boolean`
 
@@ -3194,7 +3194,7 @@ wifi.connectDialog(): void;
 
 Opens a dialog to select and connect to a Wi-Fi network.
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -3208,7 +3208,7 @@ wifi.disconnect(): void;
 
 Disconnects from the current Wi-Fi network.
 
-### Returns
+### Возвращаемое значение
 
 `void`
 
@@ -3238,7 +3238,7 @@ wifi.scan(): {
 
 Scans for available Wi-Fi networks.
 
-### Returns
+### Возвращаемое значение
 
 \{
 `encryptionType`: \| `"OPEN"`
@@ -3267,7 +3267,7 @@ An array of available networks, each containing:
 
 ## wifi.httpFetch()
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 wifi.httpFetch(
@@ -3294,20 +3294,20 @@ wifi.httpFetch(
 };
 ```
 
-Performs an HTTP request.
+Выполняет HTTP-запрос.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `url` | `string` | The URL to fetch. |
+| `url` | `string` | URL для запроса. |
 | `options`? | \{ `method`: \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"`; `body`: `string`; `binaryResponse`: `false`; `headers`: `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt;; \} | Request options including method, body, and headers. |
 | `options.method`? | \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"` | - |
 | `options.body`? | `string` | - |
 | `options.binaryResponse`? | `false` | - |
 | `options.headers`? | `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt; | - |
 
-#### Returns
+#### Возвращаемое значение
 
 ```ts
 {
@@ -3317,19 +3317,19 @@ Performs an HTTP request.
 }
 ```
 
-An object containing:
+Объект, содержащий:
 
-* `status`: The HTTP response status code (e.g., `200`, `404`).
-* `ok`: `true` if the response status is 200-299, otherwise `false`.
-* `body`: The response body as a string.
+* `status`: код состояния HTTP-ответа (например, `200`, `404`).
+* `ok`: `true`, если код ответа 200–299, иначе `false`.
+* `body`: тело ответа в виде строки.
 
-| Name | Type |
+| Имя | Тип |
 | -------- | --------- |
 | `status` | `number` |
 | `ok` | `boolean` |
 | `body` | `string` |
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 wifi.httpFetch(
@@ -3356,20 +3356,20 @@ wifi.httpFetch(
 };
 ```
 
-Performs an HTTP request.
+Выполняет HTTP-запрос.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `url` | `string` | The URL to fetch. |
+| `url` | `string` | URL для запроса. |
 | `options`? | \{ `method`: \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"`; `body`: `string`; `responseType`: `"string"`; `headers`: `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt;; \} | Request options including method, body, and headers. |
 | `options.method`? | \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"` | - |
 | `options.body`? | `string` | - |
 | `options.responseType`? | `"string"` | - |
 | `options.headers`? | `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt; | - |
 
-#### Returns
+#### Возвращаемое значение
 
 ```ts
 {
@@ -3379,19 +3379,19 @@ Performs an HTTP request.
 }
 ```
 
-An object containing:
+Объект, содержащий:
 
-* `status`: The HTTP response status code (e.g., `200`, `404`).
-* `ok`: `true` if the response status is 200-299, otherwise `false`.
-* `body`: The response body as a string.
+* `status`: код состояния HTTP-ответа (например, `200`, `404`).
+* `ok`: `true`, если код ответа 200–299, иначе `false`.
+* `body`: тело ответа в виде строки.
 
-| Name | Type |
+| Имя | Тип |
 | -------- | --------- |
 | `status` | `number` |
 | `ok` | `boolean` |
 | `body` | `string` |
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 wifi.httpFetch(
@@ -3418,20 +3418,20 @@ wifi.httpFetch(
 };
 ```
 
-Performs an HTTP request.
+Выполняет HTTP-запрос.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `url` | `string` | The URL to fetch. |
+| `url` | `string` | URL для запроса. |
 | `options`? | \{ `method`: \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"`; `body`: `string`; `responseType`: `"binary"`; `headers`: `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt;; \} | Request options including method, body, and headers. |
 | `options.method`? | \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"` | - |
 | `options.body`? | `string` | - |
 | `options.responseType`? | `"binary"` | - |
 | `options.headers`? | `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt; | - |
 
-#### Returns
+#### Возвращаемое значение
 
 ```ts
 {
@@ -3441,19 +3441,19 @@ Performs an HTTP request.
 }
 ```
 
-An object containing:
+Объект, содержащий:
 
-* `status`: The HTTP response status code (e.g., `200`, `404`).
-* `ok`: `true` if the response status is 200-299, otherwise `false`.
-* `body`: The response body as a string.
+* `status`: код состояния HTTP-ответа (например, `200`, `404`).
+* `ok`: `true`, если код ответа 200–299, иначе `false`.
+* `body`: тело ответа в виде строки.
 
-| Name | Type |
+| Имя | Тип |
 | -------- | ------------ |
 | `status` | `number` |
 | `ok` | `boolean` |
 | `body` | `Uint8Array` |
 
-### Call Signature
+### Сигнатура вызова
 
 ```ts
 wifi.httpFetch(
@@ -3480,20 +3480,20 @@ wifi.httpFetch(
 };
 ```
 
-Performs an HTTP request.
+Выполняет HTTP-запрос.
 
-#### Parameters
+#### Параметры
 
-| Parameter | Type | Description |
+| Параметр | Тип | Описание |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `url` | `string` | The URL to fetch. |
+| `url` | `string` | URL для запроса. |
 | `options`? | \{ `method`: \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"`; `body`: `string`; `responseType`: `"string"` \| `"binary"`; `headers`: `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt;; \} | Request options including method, body, and headers. |
 | `options.method`? | \| `"GET"` \| `"POST"` \| `"DELETE"` \| `"PATCH"` \| `"PUT"` \| `"HEAD"` \| `"OPTIONS"` \| `"TRACE"` \| `"CONNECT"` | - |
 | `options.body`? | `string` | - |
 | `options.responseType`? | `"string"` \| `"binary"` | - |
 | `options.headers`? | `string`[] \| \[`string`, `string`\][] \| `Record`&lt;`string`, `string`&gt; | - |
 
-#### Returns
+#### Возвращаемое значение
 
 ```ts
 {
@@ -3503,13 +3503,13 @@ Performs an HTTP request.
 }
 ```
 
-An object containing:
+Объект, содержащий:
 
-* `status`: The HTTP response status code (e.g., `200`, `404`).
-* `ok`: `true` if the response status is 200-299, otherwise `false`.
-* `body`: The response body as a string.
+* `status`: код состояния HTTP-ответа (например, `200`, `404`).
+* `ok`: `true`, если код ответа 200–299, иначе `false`.
+* `body`: тело ответа в виде строки.
 
-| Name | Type |
+| Имя | Тип |
 | -------- | ------------------------ |
 | `status` | `number` |
 | `ok` | `boolean` |

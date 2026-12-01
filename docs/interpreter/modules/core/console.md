@@ -2,21 +2,21 @@
 
 The Console module provides standard console output functionality for debugging and logging, similar to browser console APIs.
 
-## Console Object
+## Объект console
 
 ### `console.log(...args)`
 
 Outputs messages to both the serial console and display (depending on configuration). The primary logging function for debugging.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description                     |
+| Параметр | Тип | Описание |
 | --------- | ------ | ------------------------------- |
-| `...args` | `any`  | Any number of values to output  |
+| `...args` | `any` | Любое количество значений для вывода |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Basic logging
@@ -37,21 +37,21 @@ console.log("Sum:", x + y);
 console.log("Result:", x * y > 100 ? "Large" : "Small");
 ```
 
-## Global Print Functions
+## Глобальные функции вывода
 
 ### `print(...args)`
 
 Outputs values without a newline. Useful for building output line by line.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description                     |
+| Параметр | Тип | Описание |
 | --------- | ------ | ------------------------------- |
-| `...args` | `any`  | Any number of values to output  |
+| `...args` | `any` | Любое количество значений для вывода |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Single line output
@@ -74,15 +74,15 @@ print("] " + progress + "%");
 
 Outputs values followed by a newline. Equivalent to `console.log()`.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type   | Description                     |
+| Параметр | Тип | Описание |
 | --------- | ------ | ------------------------------- |
-| `...args` | `any`  | Any number of values to output  |
+| `...args` | `any` | Любое количество значений для вывода |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Line-by-line output
@@ -96,10 +96,10 @@ var timestamp = Date.now();
 println("[" + timestamp + "] Application started");
 ```
 
-## Console Applications
+## Приложения на консоли
 
 
-### System Monitor
+### Монитор системы
 
 ```javascript
 var display = require("display");
@@ -150,7 +150,7 @@ function formatUptime(ms) {
 systemMonitor();
 ```
 
-### Data Table Formatter
+### Форматирование таблиц данных
 
 ```javascript linenums="1"
 function TableFormatter(headers) {
@@ -237,7 +237,7 @@ networkStatus();
 ```
 
 
-### Log Analysis
+### Анализ логов
 
 ```javascript
 function logAnalyzer(logData) {
@@ -335,9 +335,9 @@ var sampleLog =
 var analysis = logAnalyzer(sampleLog);
 ```
 
-## Output Formatting
+## Форматирование вывода
 
-### Formatting Utilities
+### Вспомогательные функции форматирования
 
 ```javascript
 /* String formatting helpers */

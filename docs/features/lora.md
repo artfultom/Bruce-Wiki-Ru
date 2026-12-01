@@ -5,18 +5,18 @@ todo: Properly document each menu feature
 ---
 # LoRa
 
-![LoRa Main Menu](lora-main-menu.png)
+![Главное меню LoRa](lora-main-menu.png)
 
-Simple chat function between Bruce LoRa enabled devices.
+Простой чат между устройствами Bruce с поддержкой LoRa.
 
 ![LoRa](lora.png)
 
-> This feature does require a LoRa module to be connected to your device.
+> Для этой функции нужен подключённый модуль LoRa.
 >
-> You can only communicate with other Bruce devices and not other LoRa communication implementations like Meshtastic and Meshcore.
+> Общаться можно только с другими устройствами Bruce, но не с иными реализациями LoRa, такими как Meshtastic и Meshcore.
 
 
-## Supported Modules
+## Поддерживаемые модули
 
 * SX1276
 * SX1262

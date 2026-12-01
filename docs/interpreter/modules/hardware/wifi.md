@@ -2,17 +2,17 @@
 
 The WiFi module provides WiFi connectivity and HTTP request functionality.
 
-## Connection Management
+## Управление подключением
 
 ### `wifi.connected()`
 
 Checks if WiFi is currently connected.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `boolean` - Connection status
+**Возвращает:** `boolean` - Connection status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -28,17 +28,17 @@ if (wifi.connected()) {
 
 Connects to a WiFi network.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description                     |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ------------------------------- |
 | `ssid`     | `string` | Network name                    |
 | `timeout`  | `number` | Connection timeout in seconds   |
 | `password` | `string` | Network password                |
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -53,11 +53,11 @@ if (success) {
 
 Shows WiFi connection dialog for user to select network.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `boolean` - Success status
+**Возвращает:** `boolean` - Success status
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -71,11 +71,11 @@ if (wifi.connectDialog()) {
 
 Disconnects from the current WiFi network.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -87,11 +87,11 @@ wifi.disconnect();
 
 Scans for available WiFi networks.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `array` - Array of network objects
+**Возвращает:** `array` - Array of network objects
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -102,22 +102,22 @@ networks.forEach(network => {
 });
 ```
 
-## HTTP Requests
+## HTTP-запросы
 
 ### `wifi.httpFetch(url, options)`
 
-Performs an HTTP request.
+Выполняет HTTP-запрос.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                                        |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------------------------- |
 | `url`     | `string` | Request URL                                        |
 | `options` | `object` | Request options including method, headers, body    |
 
-**Returns:** `object` - Response object with status, headers, body
+**Возвращает:** `object` - Response object with status, headers, body
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -142,17 +142,17 @@ const postResponse = wifi.httpFetch("https://api.example.com/submit", {
 });
 ```
 
-## Network Information
+## Сведения о сети
 
 ### `wifi.macAddress()`
 
 Returns the device MAC address.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `string` - MAC address
+**Возвращает:** `string` - MAC address
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -165,11 +165,11 @@ console.log("MAC Address:", mac);
 
 Returns the current IP address.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `string` - IP address
+**Возвращает:** `string` - IP address
 
-**Example:**
+**Пример:**
 
 ```javascript
 var wifi = require("wifi");
@@ -180,7 +180,7 @@ if (wifi.connected()) {
 }
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 var wifi = require("wifi");

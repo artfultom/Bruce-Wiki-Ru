@@ -2,21 +2,21 @@
 
 The Sub-GHz module provides functionality for transmitting and receiving signals on sub-gigahertz radio frequencies, commonly used for IoT devices, remote controls, and various wireless protocols.
 
-## Functions
+## Функции
 
 ### `subghz.transmitFile(filePath)`
 
 Transmits a Sub-GHz signal from a file containing the signal data.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type     | Description                                     |
+| Параметр | Тип | Описание |
 | ---------- | -------- | ----------------------------------------------- |
 | `filePath` | `string` | Path to the file containing Sub-GHz signal data |
 
-**Returns:** `boolean` - True if transmission was successful, false otherwise
+**Возвращает:** `boolean` - True if transmission was successful, false otherwise
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var subghz = require("subghz");
@@ -51,16 +51,16 @@ for (var i = 0; i < signals.length; i++) {
 
 Transmits raw Sub-GHz data on a specified frequency.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter   | Type     | Description                                      |
+| Параметр | Тип | Описание |
 | ----------- | -------- | ------------------------------------------------ |
 | `frequency` | `number` | Frequency in Hz (e.g., 433920000 for 433.92 MHz) |
 | `data`      | `string` | Raw signal data in appropriate format            |
 
-**Returns:** `boolean` - True if transmission was successful, false otherwise
+**Возвращает:** `boolean` - True if transmission was successful, false otherwise
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 // Transmit on 433.92 MHz
@@ -105,9 +105,9 @@ function generateTestPattern() {
 }
 ```
 
-## Sub-GHz Applications
+## Приложения Sub-GHz
 
-### Remote Control Cloner
+### Клонирование пультов
 
 ```javascript
 var subghz = require("subghz");
@@ -330,7 +330,7 @@ function addToSignalLibrary(filepath, metadata) {
 }
 ```
 
-### Signal Library Management
+### Управление библиотекой сигналов
 
 ```javascript
 function manageSignalLibrary() {
@@ -540,7 +540,7 @@ function deleteSignal(entry) {
 }
 ```
 
-### Raw Signal Transmitter
+### Передатчик сырых сигналов
 
 ```javascript
 function rawTransmitter() {
@@ -763,7 +763,7 @@ function frequencySweep() {
 }
 ```
 
-### Signal Analysis and Utilities
+### Анализ сигналов и утилиты
 
 ```javascript
 function analyzeSignal(signal) {
@@ -970,23 +970,23 @@ ${freq >= 902000000 && freq <= 928000000 ? '✓' : '○'} 915 MHz (US/Canada)`;
 }
 ```
 
-## Technical Specifications
+## Технические характеристики
 
-### Frequency Ranges
+### Диапазоны частот
 
 - **315 MHz**: 315.000 - 315.250 MHz (US/Canada)
 - **433 MHz**: 433.050 - 434.790 MHz (ISM Band, Global)
 - **868 MHz**: 868.000 - 868.600 MHz (Europe)
 - **915 MHz**: 902.000 - 928.000 MHz (US/Canada)
 
-### Supported Protocols
+### Поддерживаемые протоколы
 
 - **OOK** (On-Off Keying)
 - **ASK** (Amplitude Shift Keying)
 - **FSK** (Frequency Shift Keying)
 - **MSK** (Minimum Shift Keying)
 
-### Signal Format
+### Формат сигнала
 
 Sub-GHz files typically use Flipper Zero format:
 

@@ -1,14 +1,14 @@
 ---
 title: NRF24
 ---
-# M5StickS3 - NRF24
+# M5StickS3 — NRF24
 
-## Items Needed
+## Что понадобится
 
-* [NRF24](../../external-modules/nrf24.md#modules)
+* [NRF24](../../external-modules/nrf24.md#модули)
 
 
-### Pins
+### Выводы
 
 | NRF24 | M5StickS3 |
 | -: | - |
@@ -19,11 +19,11 @@ title: NRF24
 | SCK - 5 | G5 |
 | MOSI - 6 | G6 |
 | MISO/GDO1 - 7 | G4 |
-| DGO2 - 8 | Not Connected |
+| DGO2 - 8 | Не подключён |
 
 
-### Wiring Diagram
+### Схема подключения
 
-[View on Cirkit Designer](https://app.cirkitdesigner.com/project/92e447e5-b033-42a2-82e4-acce995139ff){target="_blank" rel="noopener"}
+[Открыть в Cirkit Designer](https://app.cirkitdesigner.com/project/92e447e5-b033-42a2-82e4-acce995139ff){target="_blank" rel="noopener"}
 
-![M5StickS3 - NRF24](m5sticks3-nrf24.png){ width="400" }
+![M5StickS3 — NRF24](m5sticks3-nrf24.png){ width="400" }

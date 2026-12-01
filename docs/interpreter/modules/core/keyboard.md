@@ -2,24 +2,24 @@
 
 The Keyboard module provides on-screen keyboard input functionality for user interaction.
 
-## Keyboard Types
+## Типы клавиатуры
 
 ### `keyboard.keyboard(prompt, initialText, minLength, maxLength)`
 
 Shows a full QWERTY keyboard for text input.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter     | Type     | Description                       |
+| Параметр | Тип | Описание |
 | ------------- | -------- | --------------------------------- |
 | `prompt`      | `string` | Prompt message displayed to user  |
 | `initialText` | `string` | Pre-filled text in input field    |
 | `minLength`   | `number` | Minimum required text length      |
 | `maxLength`   | `number` | Maximum allowed text length       |
 
-**Returns:** `string` - User input text, or empty string if cancelled
+**Возвращает:** `string` - User input text, or empty string if cancelled
 
-**Example:**
+**Пример:**
 
 ```javascript
 var keyboard = require("keyboard");
@@ -34,18 +34,18 @@ if (username) {
 
 Shows a numeric keyboard for number input.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter     | Type     | Description      |
+| Параметр | Тип | Описание |
 | ------------- | -------- | ---------------- |
-| `prompt`      | `string` | Prompt message   |
-| `initialText` | `string` | Pre-filled text  |
-| `minLength`   | `number` | Minimum length   |
-| `maxLength`   | `number` | Maximum length   |
+| `prompt` | `string` | Текст запроса |
+| `initialText` | `string` | Предзаполненный текст |
+| `minLength` | `number` | Минимальная длина |
+| `maxLength` | `number` | Максимальная длина |
 
-**Returns:** `string` - Numeric input string
+**Возвращает:** `string` - Numeric input string
 
-**Example:**
+**Пример:**
 
 ```javascript
 var keyboard = require("keyboard");
@@ -58,18 +58,18 @@ const ageNumber = parseInt(age);
 
 Shows a hexadecimal keyboard for hex value input.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter     | Type     | Description      |
+| Параметр | Тип | Описание |
 | ------------- | -------- | ---------------- |
-| `prompt`      | `string` | Prompt message   |
-| `initialText` | `string` | Pre-filled text  |
-| `minLength`   | `number` | Minimum length   |
-| `maxLength`   | `number` | Maximum length   |
+| `prompt` | `string` | Текст запроса |
+| `initialText` | `string` | Предзаполненный текст |
+| `minLength` | `number` | Минимальная длина |
+| `maxLength` | `number` | Максимальная длина |
 
-**Returns:** `string` - Hexadecimal input string
+**Возвращает:** `string` - Hexadecimal input string
 
-**Example:**
+**Пример:**
 
 ```javascript
 var keyboard = require("keyboard");
@@ -78,17 +78,17 @@ const hexValue = keyboard.hexKeyboard("Enter hex value:", "0x", 3, 8);
 console.log("Hex input:", hexValue);
 ```
 
-## Button State Functions
+## Функции состояния кнопок
 
 ### `keyboard.getKeysPressed()`
 
 Returns currently pressed keys state.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `object` - Key state information
+**Возвращает:** `object` - Key state information
 
-**Example:**
+**Пример:**
 
 ```javascript
 var keyboard = require("keyboard");
@@ -101,83 +101,83 @@ console.log("Keys pressed:", keys);
 
 Checks if the previous/up button was pressed.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `timeout` | `number, optional` | Timeout in milliseconds      |
 
-**Returns:** `boolean` - True if button was pressed
+**Возвращает:** `boolean` - True if button was pressed
 
 ### `keyboard.getSelPress(timeout)`
 
 Checks if the select/enter button was pressed.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `timeout` | `number, optional` | Timeout in milliseconds      |
 
-**Returns:** `boolean` - True if button was pressed
+**Возвращает:** `boolean` - True if button was pressed
 
 ### `keyboard.getEscPress(timeout)`
 
 Checks if the escape/back button was pressed.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `timeout` | `number, optional` | Timeout in milliseconds      |
 
-**Returns:** `boolean` - True if button was pressed
+**Возвращает:** `boolean` - True if button was pressed
 
 ### `keyboard.getNextPress(timeout)`
 
 Checks if the next/down button was pressed.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `timeout` | `number, optional` | Timeout in milliseconds      |
 
-**Returns:** `boolean` - True if button was pressed
+**Возвращает:** `boolean` - True if button was pressed
 
 ### `keyboard.getAnyPress(timeout)`
 
-Checks if any button was pressed.
+Проверяет, была ли нажата какая-либо кнопка.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description                  |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ---------------------------- |
 | `timeout` | `number, optional` | Timeout in milliseconds      |
 
-**Returns:** `boolean` - True if any button was pressed
+**Возвращает:** `boolean` - True if any button was pressed
 
-## Configuration
+## Настройка
 
 ### `keyboard.setLongPress(enabled)`
 
 Enables or disables long press functionality.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type      | Description                |
+| Параметр | Тип | Описание |
 | --------- | --------- | -------------------------- |
 | `enabled` | `boolean` | Enable long press if true  |
 
-**Returns:** `undefined`
+**Возвращает:** `undefined`
 
-**Example:**
+**Пример:**
 
 ```javascript
 keyboard.setLongPress(true); // Enable long press detection
 ```
 
-## Usage Examples
+## Примеры использования
 
 ```javascript
 // User registration form

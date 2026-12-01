@@ -1,99 +1,99 @@
-# Assembly - Case
+# Сборка — корпус
 
-![3D Printed Case](images/40-3d-printed-case.jpg){ width="400" }
+![Корпус на 3D-принтере](images/40-3d-printed-case.jpg){ width="400" }
 
-Once the PCB assembly is complete, the case can be fitted.
+Когда плата собрана, можно устанавливать корпус.
 
-## Final Connections
+## Финальные подключения
 
-Connect the U.FL-to-SMA cables to the connectors on the E01 and E07 modules.
+Подключите кабели U.FL-SMA к разъёмам на модулях E01 и E07.
 
-![SMA to E01-E07](images/41-sma-to-e01-e07.jpg){ width="200" }
+![SMA к E01-E07](images/41-sma-to-e01-e07.jpg){ width="200" }
 
-> **Important:** Take note of which SMA connector is connected to each module. You will need to fit the correct antenna to each connector later in the build.
+> **Важно:** запомните, какой SMA-разъём подключён к какому модулю. Позже при сборке нужно будет поставить правильную антенну на каждый разъём.
 >
-> In this guide, the **centre antenna is the Sub-GHz antenna**, while the two outer antennas are the **2.4 GHz antennas**.
+> В этом руководстве **центральная антенна — Sub-GHz**, а две внешние — **антенны 2,4 ГГц**.
 
-### Fitting the SMA Connectors
+### Установка SMA-разъёмов
 
-Remove the nut and two washers from each SMA connector.
+Снимите гайку и две шайбы с каждого SMA-разъёма.
 
-Feed the SMA connectors through the corresponding holes in the top of the case. Secure each connector using the **split washer and nut**.
+Проденьте SMA-разъёмы в соответствующие отверстия в верхней части корпуса. Закрепите каждый разъём **пружинной шайбой и гайкой**.
 
-The additional flat washer is not required.
+Дополнительная плоская шайба не нужна.
 
-Slide the top section of the case into the top of the PCB assembly.
+Вставьте верхнюю часть корпуса в верхнюю часть сборки платы.
 
-![Top SMA Fitted](images/42-top-sma-fitted.jpg){ width="200" }
+![SMA в верхней части установлены](images/42-top-sma-fitted.jpg){ width="200" }
 
-## Power-On Test
+## Тест включения
 
-At this point, you can power on the device and perform an initial test.
+На этом этапе устройство можно включить и провести первую проверку.
 
-Check that:
+Проверьте, что:
 
-* The screen powers on and displays correctly.
-* The buttons are responding correctly.
-* There are no obvious signs of a short circuit or other assembly problem.
+* экран включается и показывает изображение правильно;
+* кнопки реагируют правильно;
+* нет явных признаков короткого замыкания или других проблем сборки.
 
-> **Important:** Do **not** use any feature that transmits using Wi-Fi, the E01, or the E07 modules at this stage. The antennas have not yet been fitted, and transmitting without a suitable antenna connected can damage the RF modules.
+> **Важно:** **не** используйте на этом этапе функции передачи через Wi-Fi, модули E01 и E07. Антенны ещё не установлены, а передача без подходящей антенны может повредить RF-модули.
 
-![First Power On](images/43-first-power-on.jpg){ width="200" }
+![Первое включение](images/43-first-power-on.jpg){ width="200" }
 
-If you encounter any problems, switch the device off and backtrack through the guide to check the relevant assembly steps.
+Если возникли проблемы, выключите устройство и вернитесь по руководству к соответствующим шагам сборки.
 
-## Attaching the Case
+## Установка корпуса
 
-### Front
+### Передняя часть
 
-To fit the front of the case, carefully lift the edge of the screen assembly and feed the screen through the opening in the front of the case.
+Чтобы надеть переднюю часть корпуса, аккуратно приподнимите край экрана и проденьте экран в отверстие в передней части корпуса.
 
-You may need to flex the front of the case slightly to allow it to slide fully over the screen. Take care not to apply excessive force to the screen or PCB.
+Возможно, переднюю часть корпуса придётся немного отогнуть, чтобы она полностью села на экран. Только не прикладывайте чрезмерных усилий к экрану и плате.
 
-![Case Front Screen Bend](images/44-case-front-screen-bend.jpg){ width="200" }
+![Отгибание передней части корпуса под экран](images/44-case-front-screen-bend.jpg){ width="200" }
 
-Once the front of the case is in position, make sure the GPS antenna cable is routed through the cutout in the case.
+Когда передняя часть корпуса встала на место, убедитесь, что кабель GPS-антенны проложен через вырез в корпусе.
 
-![Screen GPS Antenna](images/45-screen-gps-antenna.jpg){ width="200" }
+![GPS-антенна на экране](images/45-screen-gps-antenna.jpg){ width="200" }
 
-The screen section of the case fits over the screen and can be secured to the front case using four M2 **8 mm** [socket head cap](ordering.md#socket-head-cap) or [button head](ordering.md#button-head) bolts/self-tapping screws.
+Часть корпуса с экраном надевается на экран и крепится к передней части корпуса четырьмя болтами или саморезами M2 **8 мм** [socket head cap](ordering.md#socket-head-cap) либо [button head](ordering.md#button-head).
 
-![Case Front](images/46-case-front.jpg){ width="200" }
+![Передняя часть корпуса](images/46-case-front.jpg){ width="200" }
 
-### Back
+### Задняя часть
 
-Fit the bottom end piece into the PCB assembly first, with the **logo facing towards the front of the device**.
+Сначала поставьте нижнюю торцевую деталь на сборку платы так, чтобы **логотип смотрел в сторону передней части устройства**.
 
-Then fit the back cover over the PCB assembly.
+Затем наденьте заднюю крышку на сборку платы.
 
-The back cover can be secured using four M2 **4–6 mm** [socket head cap](ordering.md#socket-head-cap) or [button head](ordering.md#button-head) bolts/self-tapping screws.
+Задняя крышка крепится четырьмя болтами или саморезами M2 **4–6 мм** [socket head cap](ordering.md#socket-head-cap) либо [button head](ordering.md#button-head).
 
-![Case Back](images/47-case-back.jpg){ width="200" }
+![Задняя часть корпуса](images/47-case-back.jpg){ width="200" }
 
-### Sides
+### Боковины
 
-Both side panels are fitted in the same way.
+Обе боковые панели устанавливаются одинаково.
 
-Secure each side panel using two M2 **4–6 mm** [socket head cap](ordering.md#socket-head-cap) or [button head](ordering.md#button-head) bolts/self-tapping screws.
+Каждая боковая панель крепится двумя болтами или саморезами M2 **4–6 мм** [socket head cap](ordering.md#socket-head-cap) либо [button head](ordering.md#button-head).
 
-![Case LED Side](images/48-case-led-side.jpg){ width="200" }
-![Side IR Emitter](images/49-side-ir-emitter.jpg){ width="200" }
+![Боковина с LED](images/48-case-led-side.jpg){ width="200" }
+![Боковина с ИК-излучателем](images/49-side-ir-emitter.jpg){ width="200" }
 
-When fitting the side panels, check that:
+При установке боковых панелей проверьте, что:
 
-* The LED and IR emitter are correctly positioned in their openings.
-* No cables are trapped between the case and PCB.
-* The case is sitting correctly against the PCB assembly.
-* No components are being pressed or forced against the case.
+* LED и ИК-излучатель стоят в своих отверстиях правильно;
+* между корпусом и платой не защемлены кабели;
+* корпус плотно прилегает к сборке платы;
+* никакие компоненты не прижаты и не вдавлены в корпус.
 
-## Final Power-On
+## Финальное включение
 
-The case is now fully assembled.
+Корпус полностью собран.
 
-Power on the device and check that the screen and buttons are still working correctly.
+Включите устройство и проверьте, что экран и кнопки по-прежнему работают правильно.
 
-![Case Power On](images/50-case-power-on.jpg){ width="300" }
+![Включение в корпусе](images/50-case-power-on.jpg){ width="300" }
 
-Your Reaper RF is now assembled and ready for antenna, flashing and testing!
+Ваш Reaper RF собран и готов к установке антенн, прошивке и тестированию!
 
-[Next: Flashing and Testing →](flashing-testing.md){ .md-button .md-button--primary }
+[Далее: прошивка и тестирование →](flashing-testing.md){ .md-button .md-button--primary }

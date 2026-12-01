@@ -2,23 +2,23 @@
 
 The Math module provides extended mathematical functions beyond the standard JavaScript Math object.
 
-## Functions
+## Функции
 
 ### `math.acosh(x)`
 
 Calculates the inverse hyperbolic cosine (arccosine hyperbolic) of a number.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                            |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------------- |
 | `x`       | `number` | A number greater than or equal to 1    |
 
-**Returns:** `number` - The inverse hyperbolic cosine of x in radians
+**Возвращает:** `number` - The inverse hyperbolic cosine of x in radians
 
-**Formula:** `acosh(x) = ln(x + √(x² - 1))`
+**Формула:** `acosh(x) = ln(x + √(x² - 1))`
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var math = require("math");
@@ -37,17 +37,17 @@ console.log("acosh(0.5) =", math.acosh(0.5)); // NaN
 
 Calculates the inverse hyperbolic sine (arcsine hyperbolic) of a number.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description     |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------- |
 | `x`       | `number` | Any real number |
 
-**Returns:** `number` - The inverse hyperbolic sine of x in radians
+**Возвращает:** `number` - The inverse hyperbolic sine of x in radians
 
-**Formula:** `asinh(x) = ln(x + √(x² + 1))`
+**Формула:** `asinh(x) = ln(x + √(x² + 1))`
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var math = require("math");
@@ -66,17 +66,17 @@ console.log("asinh(0) =", math.asinh(0)); // = 0
 
 Calculates the inverse hyperbolic tangent (arctangent hyperbolic) of a number.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                              |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------------------- |
 | `x`       | `number` | A number between -1 and 1 (exclusive)    |
 
-**Returns:** `number` - The inverse hyperbolic tangent of x in radians
+**Возвращает:** `number` - The inverse hyperbolic tangent of x in radians
 
-**Formula:** `atanh(x) = 0.5 * ln((1 + x) / (1 - x))`
+**Формула:** `atanh(x) = 0.5 * ln((1 + x) / (1 - x))`
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var math = require("math");
@@ -97,17 +97,17 @@ console.log("atanh(2) =", math.atanh(2)); // NaN
 
 Compares two floating-point numbers for equality within a specified tolerance.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                                      |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------------------------------ |
 | `a`       | `number` | First number to compare                          |
 | `b`       | `number` | Second number to compare                         |
 | `epsilon` | `number` | Tolerance for equality (default: typically 1e-9) |
 
-**Returns:** `boolean` - True if |a - b| < epsilon
+**Возвращает:** `boolean` - True if |a - b| < epsilon
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var math = require("math");
@@ -125,23 +125,23 @@ console.log("fequal(1.001, 1.002, 0.01):", math.fequal(1.001, 1.002, 0.01)); // 
 console.log("fequal(1.001, 1.002, 0.0001):", math.fequal(1.001, 1.002, 0.0001)); // false
 ```
 
-## Hyperbolic Functions Overview
+## Обзор гиперболических функций
 
 Hyperbolic functions are analogs of trigonometric functions but for hyperbolas rather than circles.
 
-### Regular Hyperbolic Functions (available in standard Math)
+### Обычные гиперболические функции (есть в стандартном Math)
 
 - `Math.sinh(x)` - Hyperbolic sine: `(e^x - e^(-x)) / 2`
 - `Math.cosh(x)` - Hyperbolic cosine: `(e^x + e^(-x)) / 2`
 - `Math.tanh(x)` - Hyperbolic tangent: `sinh(x) / cosh(x)`
 
-### Inverse Hyperbolic Functions (provided by this module)
+### Обратные гиперболические функции (реализованы в этом модуле)
 
 - `math.asinh(x)` - Inverse hyperbolic sine
 - `math.acosh(x)` - Inverse hyperbolic cosine
 - `math.atanh(x)` - Inverse hyperbolic tangent
 
-## Usage Examples
+## Примеры использования
 
 ```javascript linenums="1"
 // Scientific calculations
@@ -449,7 +449,7 @@ Within tolerance: ${difference < epsilon}`;
 }
 ```
 
-## Mathematical Constants
+## Математические константы
 
 While not provided directly by this module, here are useful constants for scientific calculations:
 

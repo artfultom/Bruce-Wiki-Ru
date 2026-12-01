@@ -5,170 +5,170 @@ todo: Properly document each menu feature
 ---
 # WiFi
 
-![WiFi Main Menu](wifi-main-menu.png)
+![Главное меню WiFi](wifi-main-menu.png)
 
-Various WiFi functions including attacks, evil portal, telnet, SSH and Brudcegotchi.
+Разные WiFi-функции: атаки, Evil Portal, telnet, SSH и Brucegotchi.
 
 ![WiFi](wifi.png)
 
 
 ## Connect to Wifi
 
-Connects into a chosen network, it will allow you to use **TCP Listener**, **ARP Poisoning**, **Station Deauth**, **TelNet**, **SSH** and **Scan Hosts** functions.
+Подключается к выбранной сети. После этого становятся доступны функции **TCP Listener**, **ARP Poisoning**, **Station Deauth**, **TelNET**, **SSH** и **Scan Hosts**.
 
 
 ## Start WiFi AP
 
-Launches an Access point, so you can connect up to 4 guests to share information between each other.
+Запускает точку доступа: к ней могут подключиться до 4 гостей и обмениваться данными между собой.
 
 
 ## Turn Off WiFi
 
-Disconnects and shuts the radio down.
+Отключается от сети и выключает радио.
 
-> This entry only appears while WiFi is on.
+> Этот пункт появляется только когда WiFi включён.
 
 
 ## AP info
 
-Shows details of the network Bruce is connected to: SSID, the saved password, whether the internet is reachable, the supported PHY modes, signal strength, gateway and local IP, channel and channel width, BSSID, the manufacturer looked up from the BSSID, auth mode, WPS state and the unicast and group ciphers.
+Показывает сведения о сети, к которой подключён Bruce: SSID, сохранённый пароль, доступность интернета, поддерживаемые режимы PHY, уровень сигнала, шлюз и локальный IP, канал и его ширину, BSSID, производителя по BSSID, режим аутентификации, состояние WPS, а также шифры unicast и group.
 
-> This entry only appears while Bruce is connected to a network as a station.
+> Этот пункт появляется только когда Bruce подключён к сети как клиент.
 
 
 ## Wifi Atks
 
 ### Target Atks
 
-Scans for a WiFi AP to either:
+Сканирует WiFi-точки доступа, чтобы затем:
 
-* Get more information of it (MAC and channel),
-* Send Deauth frames
-* Clone AP name and make a Evil Portal
-* Deauth + Clone
-* Deauth + Clone and verify, in case you are trying to get password of a WiFi network.
+* получить о ней больше информации (MAC и канал),
+* отправить Deauth-кадры,
+* склонировать имя точки доступа и поднять Evil Portal,
+* выполнить Deauth + клонирование,
+* выполнить Deauth + клонирование с проверкой — если вы пытаетесь получить пароль от WiFi-сети.
 
 
 ### Karma Attack
 
-The Karma attack tricks devices into connecting to your ESP32 by impersonating WiFi networks they're looking for.
+Атака Karma заставляет устройства подключаться к вашему ESP32: он выдаёт себя за сети, которые эти устройства ищут.
 
-When your phone/device wants to connect to WiFi, it constantly broadcasts "probe requests" - basically shouting "Hey, is Starbucks WiFi here?" (or whatever networks it remembers). The Karma attack listens for these probes, then immediately responds saying "Yes, I'm that network!" - even though it's not.
+Когда телефон или другое устройство хочет подключиться к WiFi, оно постоянно рассылает «probe requests» — по сути кричит: «Эй, тут есть сеть Starbucks?» (или любая другая из сохранённых). Атака Karma слушает эти запросы и сразу отвечает: «Да, это я!» — хотя на самом деле это не так.
 
-What the New Code Does
+Что делает новый код
 
-1. Sniffs for probe requests - Captures devices asking for SSIDs like "Home WiFi," "Starbucks," etc.
-2. Intelligent response system - Instead of just responding to everything, it:
-   · Tracks clients by fingerprint (not just MAC, since modern devices randomize MACs)
-   · Prioritizes vulnerable clients (devices that have probed for multiple networks)
-   · Rate-limits responses to avoid flooding
-3. Auto Portal Launch - When a device shows interest in an SSID, it can automatically spin up an Evil Portal (fake login page) to capture credentials.
-4. Clone Detection - If it sees many devices probing for the same popular SSID (like "xfinitywifi"), it will clone that network to catch more victims.
-5. Tiered Attack System - Prioritizes attacks based on:
-   · Signal strength (closer devices get higher priority)
-   · How many networks they've probed for
-   · How recently they were seen
-6. Broadcast Mode - Can actively advertise common SSIDs from a database (instead of just waiting for probes), making devices connect without them even asking.
+1. Перехват probe-запросов — ловит устройства, которые ищут SSID вроде «Home WiFi», «Starbucks» и т. п.
+2. Умная система ответов — вместо ответа на всё подряд она:
+   · отслеживает клиентов по отпечатку (не только по MAC, ведь современные устройства рандомизируют MAC)
+   · отдаёт приоритет уязвимым клиентам (устройствам, которые искали несколько сетей)
+   · ограничивает частоту ответов, чтобы не залить эфир
+3. Автозапуск портала — когда устройство проявляет интерес к SSID, Bruce может сам поднять Evil Portal (поддельную страницу входа) и собрать учётные данные.
+4. Обнаружение клонов — если много устройств ищут один популярный SSID (например, «xfinitywifi»), Bruce клонирует эту сеть, чтобы поймать больше жертв.
+5. Многоуровневая система атак — приоритеты зависят от:
+   · уровня сигнала (близкие устройства в приоритете)
+   · количества сетей, которые искало устройство
+   · того, как давно оно было замечено
+6. Режим Broadcast — можно активно рекламировать популярные SSID из базы (вместо ожидания запросов), и устройства подключаются, даже ничего не спрашивая.
 
-SSID Database for Broadcast Mode
+База SSID для режима Broadcast
 
-When using Broadcast or Full mode, place ssid_list.txt on SD card root or LittleFS root (one SSID per line). A pre-made list with ~15,000 SSIDs is available at:
+В режимах Broadcast и Full положите ssid_list.txt в корень SD-карты или LittleFS (по одному SSID в строке). Готовая база примерно на 15 000 SSID есть здесь:
 https://github.com/BruceDevices/firmware/tree/main/sd_files
 
-Key Defenses It Handles
+Какие защиты она обходит
 
-· MAC randomization - Uses behavioral fingerprinting (probe patterns, supported rates, etc.) to track devices even when MAC changes
-· Modern security - Can mimic WPA2/WPA3 networks, not just open ones
+· Рандомизация MAC — используется поведенческий отпечаток (шаблоны probe-запросов, поддерживаемые скорости и т. п.), поэтому устройство отслеживается даже при смене MAC
+· Современная защита — можно имитировать сети WPA2/WPA3, а не только открытые
 
-The Result
+Результат
 
-The device thinks "Oh, this ESP32 is the network I'm looking for" and tries to connect. Once connected, you can redirect them to a captive portal to steal passwords or just monitor traffic.
-
----
-
-Main Karma Modes
-
-· Passive Just listens for probes, no responses.
-· Broadcast Actively advertises SSIDs from database.
-· Full Both listens AND broadcasts.
-
-Attack Settings (Toggle ON/OFF)
-
-· Auto Karma - Automatically responds to probe requests
-· Auto Portal - Launches Evil Portal automatically for interested devices
-· Deauth - Sends deauth packets to disconnect clients
-· Beaconing - Sends beacon frames to advertise networks
-· HS Capture - Captures WPA handshakes (for cracking later)
-
-Attack Strategy
-
-· Clone Mode - Detects popular SSIDs and clones them
-· Tiered Attack - Prioritizes by signal strength & activity (High → Medium → Fast)
-· Clone Detection - Automatically identifies & mimics frequently-probed networks
-
-Channel Controls
-
-· Manual channel selection (Next/Prev)
-· Auto channel hopping (interval: 500-3000ms)
-· Smart hop based on activity
-
-Active Broadcast Attack
-
-· Start/Stop broadcasting SSIDs from database
-· Speed: Fast (200ms), Normal (300ms), Slow (500ms)
-· Shows progress & stats
-
-Portal Template
-
-· Select from HTML templates (Google, Router, etc.)
-· Load custom files from SD/LittleFS
-· Password verification option
-
-Other Features
-
-· Rotate MAC - Changes your BSSID periodically
-· Save Probes - Exports captured data to CSV/PCAP
-· View Captures - Check saved portal creds & handshakes
-· Clear Probes - Reset all captured data
+Устройство думает: «О, этот ESP32 — та сеть, которая мне нужна», — и пытается подключиться. После подключения трафик можно перенаправить на captive-портал, чтобы украсть пароли, или просто наблюдать за ним.
 
 ---
 
-The attack listens for what devices want, responds pretending to be that network, then optionally launches a fake login page to steal credentials.
+Основные режимы Karma
+
+· Passive — только слушает probe-запросы, ничего не отвечает.
+· Broadcast — активно рекламирует SSID из базы.
+· Full — и слушает, и вещает.
+
+Настройки атаки (переключатели)
+
+· Auto Karma — автоматически отвечает на probe-запросы
+· Auto Portal — автоматически поднимает Evil Portal для заинтересованных устройств
+· Deauth — отправляет deauth-пакеты, отключая клиентов
+· Beaconing — рассылает beacon-кадры с рекламой сетей
+· HS Capture — перехватывает WPA-рукопожатия (для последующего взлома)
+
+Стратегия атаки
+
+· Clone Mode — находит популярные SSID и клонирует их
+· Tiered Attack — приоритет по уровню сигнала и активности (High → Medium → Fast)
+· Clone Detection — автоматически определяет и имитирует часто запрашиваемые сети
+
+Управление каналами
+
+· Ручной выбор канала (Next/Prev)
+· Автоматическое переключение каналов (интервал 500–3000 мс)
+· Умное переключение с учётом активности
+
+Активная broadcast-атака
+
+· Запуск и остановка вещания SSID из базы
+· Скорость: Fast (200 мс), Normal (300 мс), Slow (500 мс)
+· Показывает прогресс и статистику
+
+Шаблон портала
+
+· Выбор из HTML-шаблонов (Google, роутер и т. п.)
+· Загрузка своих файлов с SD-карты или из LittleFS
+· Опция проверки пароля
+
+Другие возможности
+
+· Rotate MAC — периодически меняет ваш BSSID
+· Save Probes — выгружает собранные данные в CSV/PCAP
+· View Captures — просмотр сохранённых данных портала и рукопожатий
+· Clear Probes — сброс всех собранных данных
+
+---
+
+Атака слушает, чего хотят устройства, отвечает, притворяясь нужной сетью, и при необходимости поднимает поддельную страницу входа, чтобы собрать учётные данные.
 
 
 ### Beacon SPAM
 
-Spams SSID frames in the air.
+Заливает эфир кадрами SSID.
 
 #### Funny SSID
 
-Spams a list of funny hardcoded SSID names.
+Вещает список забавных SSID, зашитых в прошивку.
 
 
 #### Ricky Roll
 
-Spams Rick Roll lyrics in SSID names.
+Вещает текст песни Rick Roll в виде имён SSID.
 
 
 #### Random SSID
 
-Spams random SSIDs, composed by random numbers and letters.
+Вещает случайные SSID, составленные из случайных букв и цифр.
 
 
 #### Single SSID
 
-Spams a single SSID name that you type in.
+Вещает одно имя SSID, которое вы вводите сами.
 
 
 #### Custom SSIDs
 
-Spams a list of SSIDs writen in a **.txt** file.
+Вещает список SSID, записанных в **.txt**-файле.
 
-There must be:
+Требования к файлу:
 
-* One SSID per line
-* Up to 32 characters per SSID
-* as many SSID you want
+* по одному SSID в строке
+* до 32 символов в SSID
+* SSID может быть сколько угодно
 
 ```txt
 My SSID
@@ -180,62 +180,62 @@ etc...
 
 ### Deauth Flood
 
-Floods Deauth packets to all Access Points it can find.
+Заливает Deauth-пакетами все точки доступа, которые удаётся найти.
 
 
 ### Enhanced Deauth
 
-Deauth with target selection, instead of flooding everything in range.
+Deauth с выбором цели вместо заливки всего, что в радиусе.
 
 #### Station Deauth (Single)
 
-Scans for networks, lists them with signal strength and channel, then deauths the one you pick.
+Сканирует сети, показывает их с уровнем сигнала и каналом, а затем отключает выбранную.
 
 
 #### Deauth All Clients
 
-Deauths every client on a chosen AP. You can pick the AP from a scan or select a channel directly.
+Отключает всех клиентов выбранной точки доступа. Точку можно выбрать при сканировании или указать канал вручную.
 
 
 #### Deauth Target List
 
-Scans for clients on a chosen AP, then lets you pick which of those clients to deauth.
+Сканирует клиентов выбранной точки доступа и позволяет выбрать, кого из них отключать.
 
 
 ## Evil Portal
 
-In Evil Portal mode, Bruce creates a open WiFi, with DNS, DHCP and web server for captive portal.
+В режиме Evil Portal Bruce создаёт открытую WiFi-сеть с DNS, DHCP и веб-сервером для captive-портала.
 
-* Evil Portal serves a fake login page that claims to provide internet access if you log in.
-* This is a social engineering attack, and will log the username and passwords entered on the page.
-* You can type the SSID before and change the current SSID by connecting to the portal from your own device and browsing to [http://172.0.0.1/creds](http://172.0.0.1/creds){target="_blank" rel="noopener"} or [http://172.0.0.1/ssid](http://172.0.0.1/ssid){target="_blank" rel="noopener"}
-* If your device has an SD Card the usernames and passwords will be logged to Bruce_creds.csv on the SD Card for you to view.
+* Evil Portal отдаёт поддельную страницу входа, которая обещает доступ в интернет после авторизации.
+* Это атака социальной инженерии: логины и пароли, введённые на странице, записываются.
+* SSID можно задать заранее, а поменять текущий — подключившись к порталу со своего устройства и открыв [http://172.0.0.1/creds](http://172.0.0.1/creds){target="_blank" rel="noopener"} или [http://172.0.0.1/ssid](http://172.0.0.1/ssid){target="_blank" rel="noopener"}
+* Если в устройстве есть SD-карта, логины и пароли сохраняются в Bruce_creds.csv на этой карте — их можно посмотреть.
 
-### Example Portals
+### Примеры порталов
 
-For examples of portals you can check [here](https://github.com/BruceDevices/firmware/tree/main/sd_files){target="_blank" rel="noopener"}
+Примеры порталов есть [здесь](https://github.com/BruceDevices/firmware/tree/main/sd_files){target="_blank" rel="noopener"}
 
-### Setting AP Name from HTML
+### Имя точки доступа из HTML
 
-#### Overview
+#### Общий принцип
 
-The `EvilPortal` system supports the ability to define an Access Point (AP) name directly within your HTML files.
+Система `EvilPortal` умеет брать имя точки доступа (AP) прямо из HTML-файла.
 
-By including a specific tag in the first line of your HTML file, Bruce will automatically extract and set the AP name, streamlining the setup process.
-
-
-#### How It Works
-
-1. Add the following tag in the **first line** of your HTML file `<!-- AP="YourCustomAPName" -->`
-    * Replace `YourCustomAPName` with the desired name for your Access Point
-2. When the HTML file is loaded, the system will
-    * Parse the first line of the file.
-    * Detect the `AP="..."` tag.
-    * Extract the value and set it as the AP name
-3. If the tag is not present it will ask you for AP name
+Достаточно указать специальный тег в первой строке HTML-файла, и Bruce сам извлечёт из него имя точки доступа — настройка упрощается.
 
 
-#### Example HTML File
+#### Как это работает
+
+1. Добавьте в **первую строку** HTML-файла тег `<!-- AP="YourCustomAPName" -->`
+    * Вместо `YourCustomAPName` подставьте нужное имя точки доступа
+2. При загрузке HTML-файла система
+    * читает первую строку файла;
+    * находит тег `AP="..."`;
+    * извлекает значение и использует его как имя точки доступа
+3. Если тега нет, имя точки доступа будет запрошено у вас
+
+
+#### Пример HTML-файла
 
 ```html
 <!-- AP="MyCoolNetwork" -->
@@ -250,258 +250,258 @@ By including a specific tag in the first line of your HTML file, Bruce will auto
 </html>
 ```
 
-> In this example, the AP name will automatically be set to **MyCoolNetwork**.
+> В этом примере имя точки доступа автоматически станет **MyCoolNetwork**.
 
 
-#### Benefits
+#### Что это даёт
 
-* **Dynamic Configuration** Easily customize AP names without modifying code
-* **Ease of Use** Set up AP names directly in your HTML files for faster deployment
+* **Гибкая настройка** — имена точек доступа меняются без правки кода
+* **Простота** — имя задаётся прямо в HTML-файле, разворачивать портал быстрее
 
 
 !!! note
 
-    * Ensure the `<!-- AP="..." -->` tag is in the **very first line** of the file.
-    * The feature does not affect the functionality of other HTML content
+    * Тег `<!-- AP="..." -->` должен стоять в **самой первой строке** файла.
+    * На работу остального HTML-содержимого это не влияет
 
 
 ## NetCut
 
-Cuts individual hosts off the network you are connected to by poisoning their ARP cache, and restores them again on demand.
+Отрезает отдельные хосты от сети, к которой подключён Bruce, отравляя их ARP-кэш, и по запросу возвращает их обратно.
 
-A scan runs first and lists every host it finds, tagged `*VIP`, `[CUT]` or `[TRL]` to show its current state. Selecting a host gives you:
+Сначала выполняется сканирование и выводится список всех найденных хостов с метками `*VIP`, `[CUT]` или `[TRL]`, показывающими их состояние. При выборе хоста доступно:
 
-* **Cut** - poisons the host so it loses the gateway.
-* **Resume** - restores the host's ARP cache.
-* **Troll Mode** - cuts and restores the host on a repeating cycle, so its connection drops in and out.
-* **Toggle VIP** - marks the host as protected so the bulk actions skip it. VIP marks are saved to LittleFS and survive a reboot.
-* **Info** - shows the host IP, MAC and current state.
+* **Cut** — отравляет хост, и он теряет шлюз.
+* **Resume** — восстанавливает ARP-кэш хоста.
+* **Troll Mode** — попеременно отрезает и возвращает хост, из-за чего его соединение пропадает и появляется.
+* **Toggle VIP** — помечает хост как защищённый, чтобы массовые действия его не затрагивали. Метки VIP сохраняются в LittleFS и не теряются после перезагрузки.
+* **Info** — показывает IP, MAC и текущее состояние хоста.
 
-The actions at the bottom of the list apply to every host that is not marked VIP:
+Действия внизу списка применяются ко всем хостам без метки VIP:
 
 * **Cut All**
 * **Troll All**
 * **Resume All**
-* **Troll Timing** - sets how long each troll cycle stays offline and online, 1 to 300 seconds each.
+* **Troll Timing** — задаёт, сколько каждый цикл троллинга длится offline и online, от 1 до 300 секунд.
 * **Re-Scan**
 
-This needs a WiFi connection, so you will be prompted to connect if you are not already.
+Для работы нужно подключение к WiFi, поэтому при его отсутствии Bruce предложит подключиться.
 
 
 ## Listen TCP
 
-Listen for incoming TCP connections on a specified port.
+Слушает входящие TCP-подключения на заданном порту.
 
-It waits for client connections, allowing the device to act as a server and handle communication with connected clients.
+Bruce ждёт подключений клиентов и работает как сервер, обслуживая связь с ними.
 
 
 ## Client TCP
 
-The ESP32 can connect to a remote server as a client over TCP.
+ESP32 может подключаться к удалённому серверу как TCP-клиент.
 
-You can configure the target server's IP address and port, enabling data transmission to and from the server.
+Можно указать IP-адрес и порт сервера и передавать данные в обе стороны.
 
 
 ## SOCKS4 Proxy
 
-Bruce can act as a **SOCKS4 proxy**, default port **1080**. Traffic from your apps goes through the ESP32.
+Bruce умеет работать как **SOCKS4-прокси**, порт по умолчанию — **1080**. Трафик ваших приложений пойдёт через ESP32.
 
-**How to start:** WiFi → **SOCKS4 Proxy**. The screen shows the ESP32 IP and port; press **Esc** to exit.
+**Как запустить:** WiFi → **SOCKS4 Proxy**. На экране будут IP и порт ESP32; выход — клавишей **Esc**.
 
-**Use it from your PC or phone:**
+**Как пользоваться с ПК или телефона:**
 
 - **curl:** `curl -x socks4://<esp32_ip>:1080 http://example.com`
-- **proxychains:** On `proxychains.conf` set `socks4 <esp32_ip> 1080`, then run `proxychains <your_command>`.
+- **proxychains:** в `proxychains.conf` укажите `socks4 <esp32_ip> 1080`, затем запустите `proxychains <ваша команда>`.
 
-Make sure the device running curl/SSH/proxychains is on the same network as the ESP32 (e.g. same Wi‑Fi or hotspot).
+Устройство, с которого запускаются curl/SSH/proxychains, должно быть в той же сети, что и ESP32 (например, в том же Wi-Fi или на той же точке доступа).
 
 ## TelNET
 
-Connect to TelNet servers and execute remote commands.
+Подключение к TelNET-серверам и выполнение удалённых команд.
 
 
 ## SSH
 
-Connect to SSH servers and execute remote commands.
+Подключение к SSH-серверам и выполнение удалённых команд.
 
 
 ## DPWO-ESP32
 
-Searches for default credentials for some router operators [more info here](https://github.com/caioluders/DPWO){target="_blank" rel="noopener"}
+Поиск учётных данных по умолчанию для некоторых операторов роутеров, [подробнее здесь](https://github.com/caioluders/DPWO){target="_blank" rel="noopener"}
 
 
 ## Sniffer
 
-Saves `.pcap` to SD card with raw monitoring, you can also select for it to save only EAPOL/HandShakes and stop spamming deauth packets to detected beacons previously detected.
+Сохраняет `.pcap` на SD-карту с сырым мониторингом. Также можно выбрать сохранение только EAPOL/рукопожатий и остановку заливки deauth-пакетов по ранее обнаруженным beacon-кадрам.
 
 
 ## Channel Analyzer
 
-Hops channels 1 to 11 in promiscuous mode and estimates how busy each one is, drawing a bar per channel with the load percentage, a peak hold and a signal meter.
+Переключается между каналами с 1 по 11 в режиме монитора и оценивает, насколько каждый загружен: для каждого канала рисуется полоса с процентом загрузки, удержанием пика и индикатором сигнала.
 
-Up and Down change the dwell time per channel, between 150 and 1000 ms. A longer dwell is more accurate, a shorter one sweeps faster.
+Кнопки Up и Down меняют время задержки на канале в диапазоне 150–1000 мс. Дольше задержка — точнее измерения, короче — быстрее проход.
 
 
 ## Jam Detect
 
-Watches the rate of deauth and disassociation frames per channel and raises an alert when it crosses a threshold, which is how a jamming or deauth attack against you shows up.
+Следит за частотой кадров deauth и disassociation по каналам и подаёт сигнал тревоги при превышении порога — именно так проявляется атака глушения или deauth против вас.
 
-Up and Down change the threshold, between 5 and 250 deauths per second. The default is 10.
+Кнопки Up и Down меняют порог в диапазоне от 5 до 250 deauth в секунду. По умолчанию — 10.
 
 
 ## Scan Hosts
 
-Does a ARP scan on current network based on the mask (equivalent to arp -a), after that it will list every host online, then you can select some host to have a TCP port scan on selected ports (20, 21, 22, 23, 25, 80, 137, 139, 443, 3389, 8080, 8443, 9090 and more), as seen in "ports" variable on scan_hosts.cpp and let you choose a target host attack such as:
+Выполняет ARP-сканирование текущей сети по маске (аналог `arp -a`), затем показывает список всех хостов в сети. Дальше можно выбрать хост и просканировать TCP-порты из заданного набора (20, 21, 22, 23, 25, 80, 137, 139, 443, 3389, 8080, 8443, 9090 и другие — см. переменную `ports` в scan_hosts.cpp), а также выбрать атаку на выбранный хост:
 
 ### Host Info
 
-Discover open ports (20, 21, 22, 23, 25, 80, 137, 139, 443, 3389, 8080, 8443, 9090 and more) on the Host.
+Определяет открытые порты (20, 21, 22, 23, 25, 80, 137, 139, 443, 3389, 8080, 8443, 9090 и другие) на хосте.
 
 
 ### SSH Connect
 
-Tries to connect into the Host using SSH.
+Пытается подключиться к хосту по SSH.
 
 
 ### Station Deauth
 
-Spams deauth frames targetted to this particular device.
+Заливает deauth-кадрами, адресованными именно этому устройству.
 
 
 ### ARP Spoofing
 
-Sends fake ARP Resonses to the host and to the Gateway, provoking communication interruption.
+Отправляет хосту и шлюзу поддельные ARP-ответы, из-за чего связь нарушается.
 
-This is the fist step of a Man-In-The-Middle attack using the 2nd OSI layer vulnerability.
+Это первый шаг атаки «человек посередине», использующей уязвимость второго уровня модели OSI.
 
 
 ### ARP Poisoning
 
-Sends fake ARP responses to all hosts and to the gateway with random MAC addresses. It can possibly cause CAOS in the network, as all devices won't find the gateway to communicate.
+Отправляет всем хостам и шлюзу поддельные ARP-ответы со случайными MAC-адресами. Это способно устроить в сети полный хаос: ни одно устройство не найдёт шлюз для связи.
 
 
 ### DHCP Starvation
 
-Floods the network with DHCP discover packets from random MAC addresses to exhaust the DHCP pool, so no new client can get a lease.
+Заливает сеть DHCP discover-пакетами со случайных MAC-адресов, чтобы исчерпать пул DHCP — тогда новые клиенты не смогут получить адрес.
 
 
 ### MAC Flooding
 
-Floods the network with frames from random source MAC addresses to fill the switch's MAC address table.
+Заливает сеть кадрами со случайных MAC-адресов, чтобы переполнить таблицу MAC-адресов коммутатора.
 
 
 ## Wireguard
 
-To be able to connect to a WireGuard tunnel with your cardputer easily, you need to have your WireGuard `.conf` file and place on the SD card root directory called `wg.conf`.
+Чтобы легко подключаться к туннелю WireGuard прямо с Cardputer, положите свой `.conf`-файл WireGuard в корень SD-карты под именем `wg.conf`.
 
-If you don't know how to generate a `.conf` file for WireGuard [read here](https://www.wireguard.com/quickstart/){target="_blank" rel="noopener"}.
+Если вы не знаете, как создать `.conf` для WireGuard, [читайте здесь](https://www.wireguard.com/quickstart/){target="_blank" rel="noopener"}.
 
 
 ## Responder
 
-[Responder](https://github.com/lgandx/Responder){target="_blank" rel="noopener"} is a well known tool for exploiting infrastructures, one of the things it does is LLMNR Poisoning, which is what this function in Bruce does (thanks to [7h30th3r0n3](https://github.com/7h30th3r0n3){target="_blank" rel="noopener"}).
+[Responder](https://github.com/lgandx/Responder){target="_blank" rel="noopener"} — известный инструмент для эксплуатации инфраструктур; одна из его возможностей — LLMNR Poisoning, и именно её реализует эта функция в Bruce (спасибо [7h30th3r0n3](https://github.com/7h30th3r0n3){target="_blank" rel="noopener"}).
 
 
 ## Brucegotchi
 
-This feature does a lot of things at the same time, such as:
+Эта функция делает много всего сразу:
 
-* Pwngrid spam
-* Deauth nearby WiFi networks in different channels
-* Collect and save HandShakes (EAPOL)
+* спам в Pwngrid
+* deauth соседних WiFi-сетей на разных каналах
+* сбор и сохранение рукопожатий (EAPOL)
 
 
 ## WiFi Pass Recovery
 
-This feature recovers WiFi passwords using a wordlist of your choice. It attempts to crack a **captured handshake** by testing passwords from the selected wordlist until the correct one is found.
+Функция восстанавливает пароли WiFi по выбранному словарю: она пытается взломать **перехваченное рукопожатие**, перебирая пароли из словаря, пока не найдёт верный.
 
-### Usage
+### Как пользоваться
 
-1. Open **WiFi → Wifi Password Recovery**
-2. Select a **wordlist**
-3. Select a **handshake capture (.pcap/.cap)**
-4. Wait while Bruce tests passwords from the list
-5. If the password is found, it will be displayed on screen
+1. Откройте **WiFi → Wifi Password Recovery**
+2. Выберите **словарь**
+3. Выберите **файл рукопожатия (.pcap/.cap)**
+4. Дождитесь, пока Bruce переберёт пароли из списка
+5. Если пароль найден, он появится на экране
 
-### Notes
+### Замечания
 
-- Requires a **valid captured handshake**
-- Wordlists should be stored in `/wordlists`
-- Handshake captures should be stored in `/BrucePCAP`
-- Press **SEL** to stop the process at any time
-- User should manually put **WORDLIST** inside `/wordlists`
+- Нужно **валидное перехваченное рукопожатие**
+- Словари должны лежать в `/wordlists`
+- Файлы рукопожатий должны лежать в `/BrucePCAP`
+- Нажмите **SEL**, чтобы остановить процесс в любой момент
+- Словарь **WORDLIST** нужно положить в `/wordlists` самостоятельно
 
 
 ## Config
 
 ### Change MAC
 
-Shows the MAC currently in use and whether it is the default or a custom one, then offers:
+Показывает текущий MAC и то, стандартный он или заданный вручную, после чего предлагает:
 
-* **Default MAC** - clears the custom MAC and goes back to the hardware address.
-* **Set MAC** - type a MAC in `XX:YY:ZZ:AA:BB:CC` form.
-* **Random MAC** - generates one.
+* **Default MAC** — сбрасывает свой MAC и возвращается к аппаратному адресу.
+* **Set MAC** — ввести MAC в формате `XX:YY:ZZ:AA:BB:CC`.
+* **Random MAC** — сгенерировать MAC.
 
-A custom MAC is saved to [bruce.conf](../configuration/bruce.conf.md).
+Свой MAC сохраняется в [bruce.conf](../configuration/bruce.conf.md).
 
 
 ### Add Evil Wifi
 
-Adds an SSID into the list so you can choose it with ease when opening an Evil Portal.
+Добавляет SSID в список, чтобы потом удобно выбирать его при запуске Evil Portal.
 
 
 ### Remove Evil Wifi
 
-Deletes a previously added SSID.
+Удаляет ранее добавленный SSID.
 
 
 ### SSH/Telnet Log
 
-Toggles session logging for SSH and TelNET. With it on and an SD card present, each session is written to `/Bruce/Terminal/` as `<protocol>-<host>_<n>.log`, with a header recording the protocol, host, user and port.
+Включает и выключает логирование сессий SSH и TelNET. Если опция включена и есть SD-карта, каждая сессия пишется в `/Bruce/Terminal/` под именем `<protocol>-<host>_<n>.log` с заголовком, где указаны протокол, хост, пользователь и порт.
 
 
 ### Evil Wifi Settings
 
 #### Set Gateway IP
 
-Choose the Evil Portal gateway address: `172.0.0.1`, `192.168.4.1` or a custom one.
+Выбор адреса шлюза Evil Portal: `172.0.0.1`, `192.168.4.1` или свой.
 
 
 #### Password Mode
 
-Choose how much of a captured password is written to the log:
+Насколько полно перехваченный пароль попадает в лог:
 
-* `Save 'password'` - the whole password
-* `Save 'p******d'` - the first and last character only
-* `Save '*hidden*'` - nothing
-* `Save length` - the length only
+* `Save 'password'` — пароль целиком
+* `Save 'p******d'` — только первый и последний символ
+* `Save '*hidden*'` — ничего
+* `Save length` — только длина
 
 
 #### Rename /creds
 
-Changes the endpoint that lists captured credentials, by default `/creds`.
+Изменяет endpoint со списком перехваченных данных, по умолчанию `/creds`.
 
 
 #### Allow /creds access
 
-Allows or disallows reading the credential list through the portal.
+Разрешает или запрещает чтение списка учётных данных через портал.
 
 
 #### Rename /ssid
 
-Changes the endpoint that sets the portal SSID, by default `/ssid`.
+Изменяет endpoint, задающий SSID портала, по умолчанию `/ssid`.
 
 
 #### Allow /ssid access
 
-Allows or disallows changing the SSID through the portal.
+Разрешает или запрещает менять SSID через портал.
 
 
 #### Display endpoints
 
-Toggles whether the endpoints are shown on the device screen while the portal is running.
+Включает и выключает показ endpoint'ов на экране устройства, пока портал запущен.
 
 
 ### Hidden Networks
 
-Toggles whether network scans include hidden SSIDs.
+Включает и выключает показ скрытых SSID при сканировании сетей.

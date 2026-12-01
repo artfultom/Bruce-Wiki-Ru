@@ -1,18 +1,18 @@
 # Microphone
 
-The Microphone module provides audio recording functionality for capturing sound input through the device's built-in microphone.
+Модуль Microphone отвечает за запись звука со встроенного микрофона устройства.
 
-## Functions
+## Функции
 
 ### `mic.recordWav()`
 
-Starts audio recording from the microphone and returns the recorded audio data.
+Начинает запись с микрофона и возвращает записанные аудиоданные.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `ArrayBuffer` - Raw audio data or `null` if recording failed
+**Возвращает:** `ArrayBuffer` — сырые аудиоданные либо `null`, если запись не удалась
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var mic = require("mic");

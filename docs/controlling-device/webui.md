@@ -1,117 +1,117 @@
 # WebUI
 
-## Start WebUI
+## Запуск WebUI
 
-To use the WebUI you first need to start it.
+Чтобы воспользоваться WebUI, его сначала нужно запустить.
 
-* On the main menu goto Files -> WebUI
-* Choose either
-    * My Network - uses the current WiFi network or prompt to connect to one
-    * AP Mode - the device creates its own WiFi network than you can connect to
+* В главном меню перейдите в Files -> WebUI
+* Выберите один из вариантов
+    * My Network — используется текущая WiFi-сеть либо появится предложение подключиться к сети
+    * AP Mode — устройство создаёт собственную WiFi-сеть, к которой можно подключиться
 
-Once you have connected your device to your WiFi or connected to the devices AP you can connect to the WebUI.
+Когда устройство подключено к вашей WiFi-сети или вы подключились к точке доступа устройства, можно открывать WebUI.
 
-### Default Credentials
+### Учётные данные по умолчанию
 
-**Username:** admin
+**Имя пользователя:** admin
 
-**Password:** bruce
+**Пароль:** bruce
 
 ![WebUI](webui.png)
 
 
-## Features
+## Возможности
 
-* View the devices screen using the [Navigator](#navigator)
-* Manage files/folders on the LittleFS partition and SD card if available
-    * Top bar buttons
-        * :material-file-upload-outline: Upload file
-        * :material-folder-upload-outline: Upload folder
-        * :octicons-file-added-24: Add file
-        * :material-folder-plus-outline: Add folder
-    * File/folder action buttons
-        * :material-play: Run file on device
-        * :octicons-download-16: Download file
-        * :material-form-textbox: Rename file/folder
-        * :material-trash-can-outline: Delete file/folder
-* Edit text based files using the [Editor](#editor)
-* Run certian files like .ir/.sub/.js on the device
-* Execute serial commands
+* Просмотр экрана устройства через [Навигатор](#навигатор)
+* Управление файлами и папками в разделе LittleFS и на SD-карте, если она есть
+    * Кнопки верхней панели
+        * :material-file-upload-outline: Загрузить файл
+        * :material-folder-upload-outline: Загрузить папку
+        * :octicons-file-added-24: Создать файл
+        * :material-folder-plus-outline: Создать папку
+    * Кнопки действий с файлами и папками
+        * :material-play: Запустить файл на устройстве
+        * :octicons-download-16: Скачать файл
+        * :material-form-textbox: Переименовать файл или папку
+        * :material-trash-can-outline: Удалить файл или папку
+* Редактирование текстовых файлов во встроенном [редакторе](#редактор)
+* Запуск отдельных файлов — например, .ir/.sub/.js — на устройстве
+* Отправка serial-команд
 
-To access type the hostname `http://bruce.local` or the IP address displayed on screen into your web browser.
+Чтобы открыть WebUI, введите в браузере имя хоста `http://bruce.local` или IP-адрес, отображённый на экране устройства.
 
 
-### Navigator
+### Навигатор
 
-To access the Navigator click the `Navigator` button at the top of the WebUI.
+Чтобы открыть Навигатор, нажмите кнопку `Navigator` в верхней части WebUI.
 
-![Navigator](webui-navigator.png)
+![Навигатор](webui-navigator.png)
 
-The buttons on the right can be used to control the device.
+Кнопки справа управляют устройством.
 
-| Action | Icon |
+| Действие | Значок |
 | --- | --- |
-| Navigation | :octicons-triangle-up-24: :octicons-triangle-down-24: :octicons-triangle-left-24: :octicons-triangle-right-24: |
-| Enter/Select | :fontawesome-solid-circle: |
-| Long Press | :material-circle-double: |
-| Back/Escape | :octicons-undo-24: |
-| Previous/Next | :material-arrow-collapse-down: :material-arrow-collapse-up: |
+| Навигация | :octicons-triangle-up-24: :octicons-triangle-down-24: :octicons-triangle-left-24: :octicons-triangle-right-24: |
+| Вход/выбор | :fontawesome-solid-circle: |
+| Долгое нажатие | :material-circle-double: |
+| Назад/выход | :octicons-undo-24: |
+| Предыдущий/следующий | :material-arrow-collapse-down: :material-arrow-collapse-up: |
 
 
-#### Navigating with Keyboard
+#### Управление с клавиатуры
 
-You can use your PC keyboard for navigating instead of the on-screen buttons.
+Вместо кнопок на экране можно пользоваться клавиатурой компьютера.
 
-| Action | Keys |
+| Действие | Клавиши |
 | --- | --- |
-| Navigating | Arrow Keys |
-| Back | Backspace |
-| OK | Enter |
-| Long Press | M |
-| Page Up | Page Up |
-| Page Down | Page Down |
-| Close Navigator | Escape |
-| Reload Screen | R |
+| Навигация | Стрелки |
+| Назад | Backspace |
+| ОК | Enter |
+| Долгое нажатие | M |
+| Страница вверх | Page Up |
+| Страница вниз | Page Down |
+| Закрыть Навигатор | Escape |
+| Обновить экран | R |
 
 
-### Editor
+### Редактор
 
-Clicking on text based file will load the editor.
+При нажатии на текстовый файл открывается редактор.
 
-![Editor](webui-editor.png)
-
-
-#### Keyboard Shortcuts
-
-Once in the editor you can use a lot of the common text editing shortcuts available in apps like Visual Studio Code.
-
-* **CTRL+S**  Saves the file
-* **ALT+ENTER**  Runs the file on the device
-* **CTRL+/**  Adds/removes comments for the selected line(s)
-* **TAB/SHIFT+TAB**  Increases/decreases intending
+![Редактор](webui-editor.png)
 
 
-### Serial Commands
+#### Горячие клавиши
 
-Using the `Serial Cmd` button on the top menu commands can be sent to the device.
+В редакторе работает большинство привычных сочетаний из таких программ, как Visual Studio Code.
 
-More information on the serial commands can be found [here](serial.md).
-
-
-### Settings
-
-![Settings](webui-settings.png)
-
-* **Change WebUI Credentials** - set the username and password to login to the WebUI
-* **Navigating Overlay** - toggles the 'Navigating...' text over the Navigator when the screen is being updated
-* **Reboot** - reboots the device
+* **CTRL+S**  Сохранить файл
+* **ALT+ENTER**  Запустить файл на устройстве
+* **CTRL+/**  Закомментировать/раскомментировать выбранные строки
+* **TAB/SHIFT+TAB**  Увеличить/уменьшить отступ
 
 
-## Automatically Starting WebUI
+### Serial-команды
 
-You can start the WebUI every time the device boots.
+Кнопка `Serial Cmd` в верхнем меню позволяет отправлять устройству команды.
 
-* Activate WiFi at startup
-    * Goto Config -> Startup WiFi -> Enable
-* Set WebUI as startup app
-    * Goto Config -> Startup App -> WebUI
+Подробнее о serial-командах — [здесь](serial.md).
+
+
+### Настройки
+
+![Настройки](webui-settings.png)
+
+* **Change WebUI Credentials** — задать логин и пароль для входа в WebUI
+* **Navigating Overlay** — включает и выключает надпись «Navigating...» поверх Навигатора, пока обновляется экран
+* **Reboot** — перезагрузка устройства
+
+
+## Автоматический запуск WebUI
+
+WebUI можно запускать при каждой загрузке устройства.
+
+* Включите WiFi при старте
+    * Перейдите в Config -> Startup WiFi -> Enable
+* Назначьте WebUI приложением автозапуска
+    * Перейдите в Config -> Startup App -> WebUI

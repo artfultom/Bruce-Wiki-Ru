@@ -1,12 +1,12 @@
 # bruce.conf
 
-This file is used to persist settings between boots and when swapping firmware on your device when using [Launcher](https://bmorcelli.github.io/Launcher/){target="_blank" rel="noopener"} when you finish running other firmware.
+Этот файл хранит настройки между запусками и при смене прошивки на устройстве, если вы пользуетесь [Launcher](https://bmorcelli.github.io/Launcher/){target="_blank" rel="noopener"} и запускаете другие прошивки.
 
-TODO: Don't store pwd in cleartext :P
+TODO: не хранить пароль в открытом виде :P
 
-If there is no `bruce.conf` file on the LittleFS or SD card (if available) then one will be created.
+Если файла `bruce.conf` нет ни в LittleFS, ни на SD-карте (при её наличии), он будет создан.
 
-## Default bruce.conf
+## bruce.conf по умолчанию
 
 ```json
 {

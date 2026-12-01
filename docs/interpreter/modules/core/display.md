@@ -2,25 +2,25 @@
 
 The Display module provides comprehensive graphics and text rendering capabilities for drawing on the device screen or creating sprite objects for off-screen rendering.
 
-## Basic Display Functions
+## Базовые функции экрана
 
 ### `display.width()`
 
 Returns the width of the display in pixels.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `number` - Display width in pixels
+**Возвращает:** `number` - Display width in pixels
 
 ### `display.height()`
 
 Returns the height of the display in pixels.
 
-**Parameters:** None
+**Параметры:** нет
 
-**Returns:** `number` - Display height in pixels
+**Возвращает:** `number` - Display height in pixels
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -36,24 +36,24 @@ var y = (h - rectH) / 2;
 display.drawRect(x, y, rectW, rectH, 0xFFFF);
 ```
 
-## Color Functions
+## Функции цвета
 
 ### `display.color(r, g, b, [mode])`
 
 Creates a color value from RGB components.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                          |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | ------------------------------------ |
 | `r`       | `number`            | Red component (0-255)                |
 | `g`       | `number`            | Green component (0-255)              |
 | `b`       | `number`            | Blue component (0-255)               |
 | `mode`    | `number, optional`  | Color mode - 16 (default) or 8-bit   |
 
-**Returns:** `number` - Color value for use in drawing functions
+**Возвращает:** `number` - Color value for use in drawing functions
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -76,21 +76,21 @@ var BLACK = display.color(0, 0, 0);
 var GRAY = display.color(128, 128, 128);
 ```
 
-## Drawing Functions
+## Функции рисования
 
 ### `display.fill(color)`
 
-Fills the entire screen with the specified color.
+Заливает весь экран указанным цветом.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------- |
 | `color`   | `number` | Color value |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -109,17 +109,17 @@ display.fill(display.color(64, 64, 128)); // Dark blue
 
 Draws a single pixel at the specified coordinates.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------ |
-| `x`       | `number` | X coordinate |
-| `y`       | `number` | Y coordinate |
-| `color`   | `number` | Color value  |
+| `x` | `number` | Координата X |
+| `y` | `number` | Координата Y |
+| `color` | `number` | Значение цвета |
 
-**Returns:** None
+**Возвращает:** ничего
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -137,46 +137,46 @@ for (var i = 0; i < 100; i++) {
 
 ```
 
-### Rectangle Drawing
+### Рисование прямоугольников
 
 #### `display.drawRect(x, y, w, h, color)`
 
-Draws a rectangle outline.
+Рисует контур прямоугольника.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                      |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------- |
-| `x`       | `number` | X coordinate of top-left corner  |
-| `y`       | `number` | Y coordinate of top-left corner  |
-| `w`       | `number` | Width                            |
-| `h`       | `number` | Height                           |
-| `color`   | `number` | Color value                      |
+| `x` | `number` | Координата X левого верхнего угла |
+| `y` | `number` | Координата Y левого верхнего угла |
+| `w` | `number` | Ширина |
+| `h` | `number` | Высота |
+| `color` | `number` | Значение цвета |
 
 #### `display.drawFillRect(x, y, w, h, color)`
 
-Draws a filled rectangle.
+Рисует залитый прямоугольник.
 
 #### `display.drawRoundRect(x, y, w, h, r, color)`
 
 Draws a rounded rectangle outline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                      |
+| Параметр | Тип | Описание |
 | --------- | -------- | -------------------------------- |
-| `x`       | `number` | X coordinate of top-left corner  |
-| `y`       | `number` | Y coordinate of top-left corner  |
-| `w`       | `number` | Width                            |
-| `h`       | `number` | Height                           |
+| `x` | `number` | Координата X левого верхнего угла |
+| `y` | `number` | Координата Y левого верхнего угла |
+| `w` | `number` | Ширина |
+| `h` | `number` | Высота |
 | `r`       | `number` | Corner radius                    |
-| `color`   | `number` | Color value                      |
+| `color` | `number` | Значение цвета |
 
 #### `display.fillRoundRect(x, y, w, h, r, color)`
 
 Draws a filled rounded rectangle.
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -192,15 +192,15 @@ display.fillRoundRect(70, 50, 50, 30, 5, display.color(0, 255, 0));
 
 ```
 
-### Circle Drawing
+### Рисование окружностей
 
 #### `display.drawCircle(x, y, r, color)`
 
 Draws a circle outline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description             |
+| Параметр | Тип | Описание |
 | --------- | -------- | ----------------------- |
 | `x`       | `number` | X coordinate of center  |
 | `y`       | `number` | Y coordinate of center  |
@@ -209,9 +209,9 @@ Draws a circle outline.
 
 #### `display.fillCircle(x, y, r, color)`
 
-Draws a filled circle.
+Рисует залитую окружность.
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -228,60 +228,60 @@ for (var r = 5; r < 40; r += 5) {
 
 ```
 
-### Line Drawing
+### Рисование линий
 
 #### `display.drawLine(x0, y0, x1, y1, color)`
 
-Draws a line between two points.
+Рисует линию между двумя точками.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description              |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------ |
-| `x0, y0`  | `number` | Start point coordinates  |
-| `x1, y1`  | `number` | End point coordinates    |
-| `color`   | `number` | Color value              |
+| `x0, y0` | `number` | Координаты начальной точки |
+| `x1, y1` | `number` | Координаты конечной точки |
+| `color` | `number` | Значение цвета |
 
 #### `display.drawFastHLine(x, y, w, color)`
 
 Draws a horizontal line (optimized).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------ |
-| `x`       | `number` | X coordinate |
-| `y`       | `number` | Y coordinate |
+| `x` | `number` | Координата X |
+| `y` | `number` | Координата Y |
 | `w`       | `number` | Width        |
-| `color`   | `number` | Color value  |
+| `color` | `number` | Значение цвета |
 
 #### `display.drawFastVLine(x, y, h, color)`
 
 Draws a vertical line (optimized).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------ |
-| `x`       | `number` | X coordinate |
-| `y`       | `number` | Y coordinate |
+| `x` | `number` | Координата X |
+| `y` | `number` | Координата Y |
 | `h`       | `number` | Height       |
-| `color`   | `number` | Color value  |
+| `color` | `number` | Значение цвета |
 
 #### `display.drawWideLine(x0, y0, x1, y1, width, color)`
 
 Draws a line with specified width.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description              |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------ |
-| `x0, y0`  | `number` | Start point coordinates  |
-| `x1, y1`  | `number` | End point coordinates    |
+| `x0, y0` | `number` | Координаты начальной точки |
+| `x1, y1` | `number` | Координаты конечной точки |
 | `width`   | `number` | Line width               |
-| `color`   | `number` | Color value              |
+| `color` | `number` | Значение цвета |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -302,15 +302,15 @@ for (var angle = 0; angle < 360; angle += 30) {
 
 ```
 
-### Triangle Drawing
+### Рисование треугольников
 
 #### `display.drawTriangle(x0, y0, x1, y1, x2, y2, color)`
 
 Draws a triangle outline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description               |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------- |
 | `x0, y0`  | `number` | First vertex coordinates  |
 | `x1, y1`  | `number` | Second vertex coordinates |
@@ -321,7 +321,7 @@ Draws a triangle outline.
 
 Draws a filled triangle.
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -337,22 +337,22 @@ display.fillTriangle(54, 25, 74, 25, 64, 50, green);
 
 ```
 
-### Advanced Drawing
+### Продвинутое рисование
 
 #### `display.drawFillRectGradient(x, y, w, h, color1, color2, [mode])`
 
 Draws a gradient-filled rectangle.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter      | Type               | Description                                      |
+| Параметр | Тип | Описание |
 | -------------- | ------------------ | ------------------------------------------------ |
 | `x, y, w, h`   | `number`           | Rectangle coordinates and size                   |
 | `color1`       | `number`           | Start color                                      |
 | `color2`       | `number`           | End color                                        |
 | `mode`         | `string, optional` | "h" for horizontal (default) or "v" for vertical |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -373,9 +373,9 @@ display.drawFillRectGradient(10, 40, 100, 20, blue, red, "v");
 
 Draws an arc segment.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                  |
+| Параметр | Тип | Описание |
 | --------- | -------- | ---------------------------- |
 | `x, y`    | `number` | Center coordinates           |
 | `r1`      | `number` | Inner radius                 |
@@ -384,7 +384,7 @@ Draws an arc segment.
 | `end`     | `number` | End angle in degrees         |
 | `color`   | `number` | Color value                  |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -400,17 +400,17 @@ display.drawArc(centerX, centerY, 10, 30, 240, 360, display.color(0, 0, 255));
 
 ```
 
-## Text Functions
+## Функции текста
 
-### Text Properties
+### Свойства текста
 
 #### `display.setTextColor(color, [bgcolor])`
 
 Sets the text color and optional background color.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type               | Description         |
+| Параметр | Тип | Описание |
 | --------- | ------------------ | ------------------- |
 | `color`   | `number`           | Text color          |
 | `bgcolor` | `number, optional` | Background color    |
@@ -419,9 +419,9 @@ Sets the text color and optional background color.
 
 Sets the text size multiplier.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description                       |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------------------- |
 | `size`    | `number` | Size multiplier (1, 2, 3, etc.)   |
 
@@ -429,22 +429,22 @@ Sets the text size multiplier.
 
 Sets text alignment and baseline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter  | Type              | Description                                                     |
+| Параметр | Тип | Описание |
 | ---------- | ----------------- | --------------------------------------------------------------- |
 | `align`    | `string\|number`  | "left"/"l"/0, "center"/"c"/1, "right"/"r"/2                     |
 | `baseline` | `string\|number`  | "top"/"t"/0, "middle"/"m"/1, "bottom"/"b"/2, "alphabetic"/"a"/3 |
 
-### Text Drawing
+### Рисование текста
 
 #### `display.drawString(text, x, y)`
 
 Draws text at the specified position using current text settings.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description           |
+| Параметр | Тип | Описание |
 | --------- | -------- | --------------------- |
 | `text`    | `string` | Text to draw          |
 | `x, y`    | `number` | Position coordinates  |
@@ -453,9 +453,9 @@ Draws text at the specified position using current text settings.
 
 Sets the cursor position for print functions.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description        |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------ |
 | `x, y`    | `number` | Cursor coordinates |
 
@@ -463,23 +463,23 @@ Sets the cursor position for print functions.
 
 Prints text at the current cursor position (set by `setCursor`).
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `text`    | `string` | Text to print |
+| `text` | `string` | Текст для вывода |
 
 #### `display.println(text)`
 
 Prints text followed by a newline.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description   |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------- |
-| `text`    | `string` | Text to print |
+| `text` | `string` | Текст для вывода |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -509,15 +509,15 @@ display.println("Line 2");
 
 ```
 
-## Image Functions
+## Функции изображений
 
 ### `display.drawXBitmap(x, y, bitmap, w, h, color, [bgcolor])`
 
 Draws a monochrome bitmap from byte array data.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type                | Description                   |
+| Параметр | Тип | Описание |
 | --------- | ------------------- | ----------------------------- |
 | `x, y`    | `number`            | Position coordinates          |
 | `bitmap`  | `ArrayBuffer`       | Bitmap data                   |
@@ -525,7 +525,7 @@ Draws a monochrome bitmap from byte array data.
 | `color`   | `number`            | Foreground color              |
 | `bgcolor` | `number, optional`  | Background color              |
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -540,7 +540,7 @@ display.drawXBitmap(10, 10, smiley.buffer, 8, 8,
                    display.color(255, 255, 0));
 ```
 
-## Sprite Functions
+## Функции спрайтов
 
 Sprites are off-screen drawing surfaces that can be created, drawn to, and then rendered to the main display.
 
@@ -548,16 +548,16 @@ Sprites are off-screen drawing surfaces that can be created, drawn to, and then 
 
 Creates a new sprite with the specified dimensions.
 
-**Parameters:**
+**Параметры:**
 
-| Parameter | Type     | Description              |
+| Параметр | Тип | Описание |
 | --------- | -------- | ------------------------ |
 | `width`   | `number` | Sprite width in pixels   |
 | `height`  | `number` | Sprite height in pixels  |
 
-**Returns:** Sprite object with all display drawing methods
+**Возвращает:** Sprite object with all display drawing methods
 
-**Example:**
+**Пример:**
 
 ```javascript linenums="1"
 var display = require("display");
@@ -575,9 +575,9 @@ display.fill(0);
 sprite.pushToDisplay(20, 20);
 ```
 
-## Display Applications
+## Приложения с экраном
 
-### Graphics Demo
+### Демонстрация графики
 
 ```javascript linenums="1"
 var display = require("display");
@@ -610,7 +610,7 @@ function graphicsDemo() {
 graphicsDemo();
 ```
 
-### Animated Graphics
+### Анимированная графика
 
 ```javascript linenums="1"
 var display = require("display");
@@ -678,7 +678,7 @@ function animatedClock() {
 }
 ```
 
-### Text Display System
+### Система вывода текста
 
 ```javascript linenums="1"
 var display = require("display");
@@ -727,7 +727,7 @@ logMessage("WiFi connecting...");
 logMessage("Ready!");
 ```
 
-### Data Visualization
+### Визуализация данных
 
 ```javascript linenums="1"
 var display = require("display");
@@ -773,7 +773,7 @@ var sensorLabels = ["A", "B", "C", "D", "E", "F"];
 drawBarChart(sensorData, sensorLabels);
 ```
 
-### Sprite Animation
+### Анимация спрайтов
 
 ```javascript linenums="1"
 var display = require("display");

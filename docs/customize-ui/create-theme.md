@@ -1,23 +1,23 @@
-# Create Theme
+# Создание темы
 
-## Images
+## Изображения
 
-Bruce accepts **.bmp** **.jpg** **.gif** and **.png** (not available on LITE_VERSION) to be used in the Main menu, but the bigger they are, greater will be the time to draw them on screen, **please, try to keep them small**.
+Bruce принимает **.bmp**, **.jpg**, **.gif** и **.png** (последний недоступен в LITE_VERSION) для главного меню, но чем крупнее изображение, тем дольше оно рисуется на экране, **поэтому старайтесь держать файлы небольшими**.
 
-The recommended height of the images is:
+Рекомендуемая высота изображений:
 
-| Device | Display Size | Height |
+| Устройство | Размер экрана | Высота |
 | --- | --- | --- |
-| Cardputer and StickCPlus | 240x135 | 105px |
+| Cardputer и StickCPlus | 240x135 | 105px |
 | Lilygo T-Embed | 320x170 | 140px |
 | Core / CYD | 320x240 | 180px |
 | Lilygo T-LoRa Pager | 480×222 | 192px |
-| Custom | Any | 30px less than screen height |
+| Своё разрешение | Любое | на 30px меньше высоты экрана |
 
 
-## Theme File
+## Файл темы
 
-Theme settings are stored in a `.json` file, following this structure:
+Настройки темы хранятся в `.json`-файле такой структуры:
 
 ```
 {
@@ -51,12 +51,12 @@ Theme settings are stored in a `.json` file, following this structure:
 }
 ```
 
-* **Colors (excluding LED):** Codes are in **RGB565**, 16bit pattern, so you need to convert it using [this tool](https://rgbcolorpicker.com/565){target="_blank" rel="noopener"}.
-* **LED Colors:** Codes are in HEX.
-* **border:** 0 or 1, 1 to keep UI Borders
-* **label:** 0 or 1, 1 to use UI Labels (Use 50px smaller images in this case)
+* **Цвета (кроме LED):** коды задаются в **RGB565** — это 16-битный формат, поэтому переводите цвет с помощью [этого инструмента](https://rgbcolorpicker.com/565){target="_blank" rel="noopener"}.
+* **Цвета LED:** коды задаются в HEX.
+* **border:** 0 или 1; 1 — оставить рамки интерфейса
+* **label:** 0 или 1; 1 — показывать подписи интерфейса (в этом случае используйте изображения на 50px меньше)
 
 
-## Theme Builder
+## Конструктор тем
 
-You can use [Bruce Theme Builder](https://bruce.computer/build_theme.html){target="_blank" rel="noopener"} to setup and prepare your images, settings and .json file, it will give you a .zip file that you **need to unzip** somewhere on your device, LittleFS or SD Card.
+[Bruce Theme Builder](https://bruce.computer/build_theme.html){target="_blank" rel="noopener"} поможет подготовить изображения, настройки и `.json`-файл. На выходе вы получите `.zip`, который **нужно распаковать** на устройстве — в LittleFS или на SD-карте.

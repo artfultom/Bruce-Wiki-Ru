@@ -1,40 +1,40 @@
-# How to Install
+# Установка
 
-## Official Web Flasher
+## Официальный веб-прошивальщик
 
-The easiest way to install Bruce is using the official [Web Flasher](https://bruce.computer/flasher){target="_blank" rel="noopener"}.
+Самый простой способ установить Bruce — официальный [Web Flasher](https://bruce.computer/flasher){target="_blank" rel="noopener"}.
 
 
 ## Bruce App
 
-The [Bruce App](companion-apps.md) flashes the firmware from your desktop (Linux, Windows, macOS) or Android phone. See [Companion Apps](companion-apps.md) for downloads and install steps.
+[Приложение Bruce App](companion-apps.md) прошивает устройство с компьютера (Linux, Windows, macOS) или с телефона на Android. Ссылки на загрузку и шаги установки описаны в разделе [Сопутствующие приложения](companion-apps.md).
 
 
 ## Launcher
 
-Use [Launcher](https://bmorcelli.github.io/Launcher/){target="_blank" rel="noopener"}, once this is flashed to your device you can do over-the-air updates of Bruce and many other firmwares.
+Воспользуйтесь [Launcher](https://bmorcelli.github.io/Launcher/){target="_blank" rel="noopener"}: после его прошивки вы сможете обновлять Bruce и многие другие прошивки по воздуху.
 
 
 ## M5Stack M5Burner
 
-Flash it directly using the [M5Burner tool](https://docs.m5stack.com/en/download){target="_blank" rel="noopener"}, just search for 'Bruce' within the device category you want and click `Burn`.
+Прошивку можно записать напрямую через [M5Burner](https://docs.m5stack.com/en/download){target="_blank" rel="noopener"}: найдите «Bruce» в нужной категории устройств и нажмите `Burn`.
 
-> The official builds will be uploaded by "owner" and have photos
+> Официальные сборки публикует пользователь «owner», у них есть скриншоты
 
 
-## Manual Flashing
+## Ручная прошивка
 
-### Command Line
+### Командная строка
 
-Download the latest binary from official [Web Flasher](https://bruce.computer/flasher){target="_blank" rel="noopener"} and flash locally using esptool.py
+Скачайте свежий бинарный файл с официального [Web Flasher](https://bruce.computer/flasher){target="_blank" rel="noopener"} и прошейте его локально с помощью esptool.py
 
 ```sh
 esptool.py --port /dev/ttyACM0 write_flash 0x00000 Bruce_device_version.bin
 ```
 
-### Web Based Flashers
+### Веб-прошивальщики
 
-These are useful if the official flasher does not work for you, or you want to flash a .bin you have created yourself.
+Пригодятся, если официальный прошивальщик не работает или нужно записать `.bin`, собранный вами вручную.
 
 [ESPWebTool](https://esptool.spacehuhn.com/){target="_blank" rel="noopener"}
 

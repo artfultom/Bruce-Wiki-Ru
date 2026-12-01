@@ -1,60 +1,60 @@
 # GPS
 
-![GPS Main Menu](gps-main-menu.png)
+![Главное меню GPS](gps-main-menu.png)
 
-Features to work with a connected GPS module.
+Функции для работы с подключённым GPS-модулем.
 
 ![GPS](gps.png)
 
-## Module
+## Модуль
 
-You will need a [GPS](../external-modules/gps.md) module to use these features, some devices have a built-in GPS module, but you can also use an external one connected to the UART port of the device.
+Для этих функций нужен [GPS](../external-modules/gps.md)-модуль. В некоторых устройствах он встроен, но можно подключить и внешний к UART-порту устройства.
 
 
 ## Wardriving
 
-You can Wardrive using Bruce if you have a GPS module connected to your device.It iwll create a .csv that can be uploaded to WiGLE!
+С подключённым GPS-модулем Bruce умеет заниматься вардрайвингом: он создаст `.csv`-файл, который можно загрузить в WiGLE!
 
-[WiGLE](https://wigle.net/){target="_blank" rel="noopener"} (Wireless Geographic Logging Engine) is an online platform that collects and maps Wi-Fi and cellular network data globally. Users can upload network data they encounter, view coverage maps, and search for specific networks.
+[WiGLE](https://wigle.net/){target="_blank" rel="noopener"} (Wireless Geographic Logging Engine) — онлайн-платформа, которая по всему миру собирает и наносит на карту данные о Wi-Fi и сотовых сетях. Пользователи загружают данные об обнаруженных сетях, смотрят карты покрытия и ищут конкретные сети.
 
-### How to Use WiGLE
+### Зачем нужен WiGLE
 
-1. **Network Mapping:** Find and map Wi-Fi networks in specific areas, useful for wardriving or security studies.
-2. **Coverage Analysis:** Check Wi-Fi coverage in public or commercial locations.
-3. **Security:** Identify insecure or misconfigured networks.
-4. **Research:** Used by researchers to analyze network patterns and security.
-
-
-#### How to Begin
-
-1. Create an Account: [WiGLE.net](https://wigle.net/){target="_blank" rel="noopener"}
-2. Join the Group "Bruce": Search for Bruce and select "Join". [Group Stats](https://wigle.net/stats#groupstats){target="_blank" rel="noopener"}
+1. **Картирование сетей:** поиск и нанесение на карту Wi-Fi-сетей в отдельных районах — полезно для вардрайвинга и исследований безопасности.
+2. **Анализ покрытия:** проверка Wi-Fi-покрытия в общественных и коммерческих местах.
+3. **Безопасность:** поиск незащищённых или неправильно настроенных сетей.
+4. **Исследования:** исследователи используют сервис для анализа сетевых закономерностей и безопасности.
 
 
-#### How to upload
+#### С чего начать
 
-##### Via Bruce Device
-
-1. Go to the website [WiGLE Account](https://wigle.net/account){target="_blank" rel="noopener"}, select the API Token option and copy the entire token from "Encoded for use". (Be careful, this token should not be shared with anyone)
-2. Insert the token copied from your WiGLE account into the "wigleBasicToken" line of the "bruce.conf" file at the root of your SD card
-3. Select menu Others > SD Card > BruceWardriving > timestamp_wardriving.csv
-4. Select the "WiGLE Upload" option.
-5. Select your WiFi network
-6. Wait for the file to be sent. A loading bar should appear with information at the end saying that the file has been uploaded
-7. Shark, you have already collaborated, whenever you find new WiFi networks in wardriving, just upload the file
+1. Заведите аккаунт: [WiGLE.net](https://wigle.net/){target="_blank" rel="noopener"}
+2. Вступите в группу «Bruce»: найдите Bruce и выберите «Join». [Статистика группы](https://wigle.net/stats#groupstats){target="_blank" rel="noopener"}
 
 
-#### Via WiGLE Website
+#### Как загружать данные
 
-1. Get the `.csv` file off your device from the `BruceWardriving` folder.
-2. Goto [WiGLE Uploads](https://wigle.net/uploads){target="_blank" rel="noopener"} and upload the `.csv` file. WiGLE.net may take a few hours to process the file is the queue is long
+##### С устройства Bruce
+
+1. Откройте [аккаунт WiGLE](https://wigle.net/account){target="_blank" rel="noopener"}, выберите пункт API Token и скопируйте целиком токен из поля «Encoded for use». (Осторожно: этот токен никому не передавайте)
+2. Вставьте скопированный токен в строку «wigleBasicToken» файла «bruce.conf» в корне SD-карты
+3. Выберите меню Others > SD Card > BruceWardriving > timestamp_wardriving.csv
+4. Выберите пункт «WiGLE Upload».
+5. Выберите свою WiFi-сеть
+6. Дождитесь окончания отправки. Появится полоса загрузки, а в конце — сообщение о том, что файл загружен
+7. Готово: вы уже внесли свой вклад. В дальнейшем при вардрайвинге просто загружайте файл заново
 
 
-### Tip
+#### Через сайт WiGLE
 
-On the "Statistics: Manufacturer > SSID/Manufacturer" page ([SSID Stats](https://wigle.net/stats#ssidstats){target="_blank" rel="noopener"}), you can find a list of the most used Wi-Fi network names globally, which can inspire ideas for Bruce's Evil Portal ([Evil Portal](wifi.md#evil-portal)).
+1. Скачайте `.csv`-файл с устройства из папки `BruceWardriving`.
+2. Перейдите на [WiGLE Uploads](https://wigle.net/uploads){target="_blank" rel="noopener"} и загрузите `.csv`. Если очередь большая, обработка файла на WiGLE.net может занять несколько часов
+
+
+### Подсказка
+
+На странице «Statistics: Manufacturer > SSID/Manufacturer» ([статистика SSID](https://wigle.net/stats#ssidstats){target="_blank" rel="noopener"}) есть список самых распространённых названий Wi-Fi-сетей в мире — он может подсказать идеи для Evil Portal в Bruce ([Evil Portal](wifi.md#evil-portal)).
 
 
 ## GPS Tracker
 
-This function will log the GPS coordinates of your device whenever they change. You can use the generated `.csv` files to extract and plot these coordinates using mapping websites/software.
+Эта функция записывает координаты устройства каждый раз, когда они меняются. По полученным `.csv`-файлам можно извлечь координаты и нанести их на карту с помощью картографических сайтов или программ.

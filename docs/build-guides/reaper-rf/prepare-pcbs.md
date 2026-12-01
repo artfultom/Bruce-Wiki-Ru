@@ -1,72 +1,72 @@
-# Prepare PCB
+# Подготовка плат
 
-Before beginning assembly, unpack the PCBs and separate the individual boards. Take care when handling the PCBs to avoid damaging components or connectors.
+Перед сборкой распакуйте платы и разделите их. Обращайтесь с платами аккуратно, чтобы не повредить компоненты и разъёмы.
 
-## Unboxing
+## Распаковка
 
-![Elecrow Package](images/01-elecrow-package.jpg){ width="400" }
+![Посылка Elecrow](images/01-elecrow-package.jpg){ width="400" }
 
-The Reaper RF PCB is shipped in a box inside an antistatic bag. The PCBs should also be protected by a layer of bubble wrap inside the box.
+Плата Reaper RF приходит в коробке, внутри — пакет с антистатиком. В коробке платы дополнительно защищены слоем пузырчатой плёнки.
 
-![Antistatic Bag](images/02-antistatic-bag.jpg){ width="200" }
+![Антистатический пакет](images/02-antistatic-bag.jpg){ width="200" }
 
-You may find that some of the PCBs have become separated from each other during shipping. This is normal and should not cause any problems.
+Некоторые платы могли отделиться друг от друга при транспортировке. Это нормально и ни на что не влияет.
 
-## PCB Overview
+## Обзор плат
 
-The Reaper RF is made up of **four PCBs**:
+Reaper RF состоит из **четырёх плат**:
 
-* One front PCB
-* One back PCB
-* Two side PCBs
+* одна передняя плата
+* одна задняя плата
+* две боковые платы
 
-The PCBs are supplied as a single panel, with the four boards connected together using small perforated sections known as **mouse bites**.
+Платы поставляются единой панелью: четыре платы соединены небольшими перфорированными перемычками — **mouse bites**.
 
-The Reaper RF has components on both sides of the front and back PCBs. The two side PCBs are fitted between the front and back PCBs and are connected using the supplied header pins.
+На передней и задней платах компоненты есть с обеих сторон. Две боковые платы устанавливаются между передней и задней и соединяются с ними идущими в комплекте штыревыми разъёмами.
 
-### Remove Foam Padding
+### Снимите защитный поролон
 
-The two sets of male header pins are supplied with foam padding to protect the pins during shipping.
+Два комплекта штыревых разъёмов идут с поролоновыми прокладками, которые защищают штырьки при транспортировке.
 
-Remove the foam padding from both sets of header pins before proceeding.
+Снимите поролон с обоих комплектов, прежде чем продолжать.
 
-![Full PCB Front](images/03-full-pcb-front.jpg){ width="200" }
-![Full PCB Back](images/04-full-pcb-back.jpg){ width="200" }
+![Передняя сторона панели](images/03-full-pcb-front.jpg){ width="200" }
+![Задняя сторона панели](images/04-full-pcb-back.jpg){ width="200" }
 
-### Separate the PCBs
+### Разделите платы
 
-The four PCBs are connected using small perforated sections called **mouse bites**. These are designed to make it easy to separate the individual PCBs.
+Четыре платы соединены небольшими перфорированными участками — **mouse bites**. Они и рассчитаны на то, чтобы платы легко отделялись.
 
-You can separate the PCBs by carefully bending them over the edge of a table or workbench. Alternatively, you can use a pair of pliers to gently snap the boards apart.
+Разделить их можно, аккуратно перегибая панель через край стола или верстака. Как вариант — осторожно отломить платы плоскогубцами.
 
-> **Take care when separating the PCBs.** Avoid bending the boards excessively or applying force to components, tracks, or connectors.
+> **Будьте осторожны при разделении плат.** Не перегибайте их чрезмерно и не прикладывайте силу к компонентам, дорожкам и разъёмам.
 
-![PCB Front Combined](images/05-pcb-front-combined.jpg){ width="200" }
-![PCB Front Split](images/06-pcb-front-split.jpg){ width="200" }
+![Передняя панель целиком](images/05-pcb-front-combined.jpg){ width="200" }
+![Передняя панель разделена](images/06-pcb-front-split.jpg){ width="200" }
 
-Once separated, you should have four individual PCBs:
+После разделения у вас должно получиться четыре отдельные платы:
 
-* **Front PCB** - the larger front board
-* **Back PCB** - the larger rear board
-* **Side PCB × 2** - the smaller boards that connect to front and back PCBs
+* **Передняя плата** — крупная передняя плата
+* **Задняя плата** — крупная задняя плата
+* **Боковые платы × 2** — небольшие платы, соединяющие переднюю и заднюю
 
-The side PCBs will be fitted to the front and back PCBs later in the assembly process.
+Боковые платы устанавливаются на переднюю и заднюю позже, в процессе сборки.
 
-### Clean Up the Edges
+### Обработайте края
 
-After separating the PCBs, you may find small pieces of PCB material remaining where the mouse bites were attached.
+После разделения на платах могут остаться небольшие заусенцы в местах, где были перемычки.
 
-Carefully remove any remaining material using a pair of pliers, side cutters, or a small file. Smooth any rough edges before continuing with the build.
+Уберите остатки плоскогубцами, бокорезами или небольшим напильником. Сгладьте острые края, прежде чем продолжать сборку.
 
-![PCB Main Front](images/07-pcb-main-front.jpg){ width="200" }
-![PCB Main Back](images/08-pcb-main-back.jpg){ width="200" }
+![Основная передняя плата](images/07-pcb-main-front.jpg){ width="200" }
+![Основная задняя плата](images/08-pcb-main-back.jpg){ width="200" }
 
-![PCB Rear Back](images/09-pcb-rear-back.jpg){ width="200" }
-![PCB Rear Front](images/10-pcb-rear-front.jpg){ width="200" }
+![Задняя плата с обратной стороны](images/09-pcb-rear-back.jpg){ width="200" }
+![Задняя плата с лицевой стороны](images/10-pcb-rear-front.jpg){ width="200" }
 
-![PCB Side 1](images/11-pcb-side-1.jpg){ width="200" }
-![PCB Side 2](images/12-pcb-side-2.jpg){ width="200" }
+![Боковая плата 1](images/11-pcb-side-1.jpg){ width="200" }
+![Боковая плата 2](images/12-pcb-side-2.jpg){ width="200" }
 
-You should now have four clean, separate PCBs ready for assembly.
+Теперь у вас четыре чистые отдельные платы, готовые к сборке.
 
-[Next: Assembly - Components →](assembly-components.md){ .md-button .md-button--primary }
+[Далее: сборка — компоненты →](assembly-components.md){ .md-button .md-button--primary }
