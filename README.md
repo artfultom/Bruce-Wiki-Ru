@@ -1,69 +1,83 @@
-# Editing Wiki
+# Редактирование Wiki
 
-## Prerequisites
+## Предварительные требования
 
-### Install Python (if not already installed)
+### Установка Python (если он ещё не установлен)
 
-* Download Python from:
-https://www.python.org/downloads/windows/
+- Скачайте Python с официального сайта: [https://www.python.org/downloads/windows/](<https://www.python.org/downloads/windows/>)
 
-During install, check “Add Python to PATH”
+Во время установки установите флажок **«Add Python to PATH»** (Добавить Python в PATH).
 
-OR
+**ИЛИ**
 
-* Install from the Windows Store
+- Установите Python через Microsoft Store.
 
-### Clone or Open Wiki Repository
+### Клонирование или открытие репозитория Wiki
 
-```
+bash
+
+```bash
 git clone https://github.com/your/repo.git
 cd repo
 ```
 
-### Create a Virtual Environment (recommended)
+### Создание виртуального окружения (рекомендуется)
 
-```
+bash
+
+```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-You should see (venv) in the prompt.
+В командной строке должно появиться обозначение `(venv)`.
 
-### Install Requirements
+### Установка зависимостей
 
-```
+bash
+
+```bash
 pip install -r requirements.txt
 ```
 
+## Локальный запуск сайта
 
-## Serve the Site Locally
+Выполните команду:
 
-```
+bash
+
+```bash
 python -m mkdocs serve --livereload
 ```
 
-You should see output like:
+В результате вы должны увидеть примерно следующее сообщение:
 
-```
+text
+
+```text
 INFO     - Serving on http://127.0.0.1:8000/
 ```
 
+### Открытие сайта в браузере
 
-### Open in Your Browser
+Перейдите по адресу:
 
-http://localhost:8000
+[http://localhost:8000](<http://localhost:8000>)
 
-Edits to Markdown files will auto-reload.
+При изменении Markdown-файлов сайт будет автоматически обновляться.
 
+## Сборка статических файлов (необязательно)
 
-## Build Static Files (optional)
+Чтобы сгенерировать статическую версию сайта в папке `site/`, выполните команду:
 
-To generate the site into a site/ folder run:
+bash
 
-```
+```bash
 mkdocs build
 ```
 
-## Social Cards
+## Карточки для социальных сетей (Social Cards)
 
-You will need to install Cairo Graphics which you can read about [here]([git rebase --abort](https://squidfunk.github.io/mkdocs-material/plugins/requirements/image-processing/#cairo-graphics))
+Для работы с карточками социальных сетей необходимо установить **Cairo Graphics**.
+
+Инструкцию по установке можно найти [здесь](<https://squidfunk.github.io/mkdocs-material/plugins/requirements/image-processing/#cairo-graphics>).
